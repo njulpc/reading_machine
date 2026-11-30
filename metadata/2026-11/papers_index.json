@@ -1,0 +1,32 @@
+{
+  "collection_date": "2026-11-30",
+  "date_range": "2026-11-27 ~ 2026-11-29",
+  "query_window": "3 days",
+  "query_keywords": [
+    "quantization",
+    "model compression",
+    "pruning",
+    "distillation",
+    "efficient inference",
+    "low-bit",
+    "sparsity"
+  ],
+  "source": "arxiv.org official HTML pages",
+  "total_papers": 0,
+  "new_papers_count": 0,
+  "dedup_source_branches": 55,
+  "historical_analyzed_ids_count": 76,
+  "excluded_duplicate_ids": [],
+  "papers": [],
+  "window_evidence": {
+    "cs.LG_new_latest_date": "2026-11-26",
+    "cs.CL_new_latest_date": "2026-11-26",
+    "cs.CV_new_latest_date": "2026-11-26",
+    "cs.AI_new_latest_date": "2026-11-26",
+    "cs.AR_new_latest_date": "2026-11-26",
+    "date_url_261127": "404 Not Found",
+    "date_url_261128": "404 Not Found",
+    "date_url_261129": "404 Not Found",
+    "reason": "arXiv weekend no posting; Friday submissions not yet published"
+  }
+}
