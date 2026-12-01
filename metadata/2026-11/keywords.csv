@@ -1,0 +1,61 @@
+keyword,occurrence,paper_ids
+knowledge distillation,6,2611.37711|2611.37727|2611.37799|2611.37828|2611.37899|2611.37909
+model compression,5,2611.37705|2611.37710|2611.37838|2611.37870|2611.37942
+mixed precision,2,2611.37751|2611.37942
+reinforcement learning,2,2611.37710|2611.37909
+sparsity,2,2611.37838|2611.37952
+4-bit rounding remainder,1,2611.37942
+activation-weighted codebook,1,2611.37751
+Adam,1,2611.37942
+audio-video generation,1,2611.37711
+autonomous driving,1,2611.37909
+auxiliary decoders,1,2611.37870
+auxiliary spins,1,2611.37899
+Best-of-N,1,2611.37705
+depth-wise pruning,1,2611.37705
+dictionary sharing,1,2611.37838
+diffusion,1,2611.37711
+diffusion caching,1,2611.37710
+DocLang,1,2611.37727
+early exit,1,2611.37705
+energy model,1,2611.37899
+explanation distillation,1,2611.37828
+feature caching,1,2611.37710
+feature distillation,1,2611.37799
+few-step distillation,1,2611.37711
+flow matching,1,2611.37870
+fused kernel,1,2611.37952
+GPTQ,1,2611.37751
+gradient compression,1,2611.37942
+human demonstrations,1,2611.37909
+humanoid robot,1,2611.37799
+Ising model,1,2611.37899
+KV cache,1,2611.37870
+latent action,1,2611.37799
+layer pruning,1,2611.37727
+linear attention,1,2611.37711
+LLM,1,2611.37838
+LLM judge,1,2611.37828
+logit distillation,1,2611.37727
+long context,1,2611.37952
+low-bit,1,2611.37751
+low-rank,1,2611.37942
+MoE,1,2611.37751
+MXFP8,1,2611.37711
+on-policy distillation,1,2611.37909
+online ensemble,1,2611.37828
+position reindexing,1,2611.37952
+preconditioned conjugate gradient,1,2611.37838
+quantization,1,2611.37751
+quantum annealing,1,2611.37899
+reward model,1,2611.37705
+RLHF,1,2611.37828
+RLVR,1,2611.37942
+robot manipulation,1,2611.37870
+RoPE,1,2611.37952
+scheduling,1,2611.37710
+sparse attention,1,2611.37952
+speculative decoding,1,2611.37727
+termination-aware,1,2611.37751
+vision-language model,1,2611.37727
+VLA,1,2611.37799

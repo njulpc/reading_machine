@@ -1,0 +1,711 @@
+{
+  "collection_date": "2026-11-30",
+  "run_date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "date_range": "2026-11-28 ~ 2026-11-30",
+  "query_window": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "daily_raw_relevant_counts": {
+    "2026-11-28": 13,
+    "2026-11-29": 0,
+    "2026-11-30": 0
+  },
+  "query_keywords": [
+    "quantization",
+    "quantize",
+    "low-bit",
+    "model compression",
+    "compress",
+    "pruning",
+    "sparsity",
+    "knowledge distillation",
+    "distill",
+    "teacher/student",
+    "KV cache compression",
+    "mixed precision",
+    "GPTQ",
+    "AWQ"
+  ],
+  "source": "arxiv.org official HTML new/recent/abs/full text; no arXiv official API",
+  "source_categories": [
+    "cs.LG",
+    "cs.CL",
+    "cs.CV",
+    "cs.AI",
+    "cs.AR"
+  ],
+  "new_page_displayed_totals": {
+    "cs.LG": 635,
+    "cs.CL": 301,
+    "cs.CV": 604,
+    "cs.AI": 656,
+    "cs.AR": 26
+  },
+  "recent_coverage": "skip=0&show=2000; Monday 30 Nov 2026 through Monday 23 Nov 2026 for all five categories",
+  "total_papers": 13,
+  "new_papers_count": 13,
+  "category_counts": {
+    "quantization": 1,
+    "pruning": 2,
+    "knowledge_distillation": 6,
+    "other": 4
+  },
+  "dedup_source_branch_count": 56,
+  "dedup_source_branches": [
+    "origin/feature/arxiv-daily-2026-07-29",
+    "origin/feature/arxiv-daily-2026-07-30",
+    "origin/feature/arxiv-daily-2026-07-31",
+    "origin/feature/arxiv-daily-2026-08-01",
+    "origin/feature/arxiv-daily-2026-08-02",
+    "origin/feature/arxiv-daily-2026-08-03",
+    "origin/feature/arxiv-daily-2026-08-04",
+    "origin/feature/arxiv-daily-2026-08-05",
+    "origin/feature/arxiv-daily-2026-08-06",
+    "origin/feature/arxiv-daily-2026-08-07",
+    "origin/feature/arxiv-daily-2026-08-08",
+    "origin/feature/arxiv-daily-2026-08-10",
+    "origin/feature/arxiv-daily-2026-08-12",
+    "origin/feature/arxiv-daily-2026-08-14",
+    "origin/feature/arxiv-daily-2026-08-15",
+    "origin/feature/arxiv-daily-2026-08-16",
+    "origin/feature/arxiv-daily-2026-08-17",
+    "origin/feature/arxiv-daily-2026-08-18",
+    "origin/feature/arxiv-daily-2026-08-19",
+    "origin/feature/arxiv-daily-2026-08-20",
+    "origin/feature/arxiv-daily-2026-08-21",
+    "origin/feature/arxiv-daily-2026-08-22",
+    "origin/feature/arxiv-daily-2026-08-23",
+    "origin/feature/arxiv-daily-2026-08-24",
+    "origin/feature/arxiv-daily-2026-08-25",
+    "origin/feature/arxiv-daily-2026-08-26",
+    "origin/feature/arxiv-daily-2026-08-27",
+    "origin/feature/arxiv-daily-2026-08-28",
+    "origin/feature/arxiv-daily-2026-08-29",
+    "origin/feature/arxiv-daily-2026-08-30",
+    "origin/feature/arxiv-daily-2026-08-31",
+    "origin/feature/arxiv-daily-2026-09-01",
+    "origin/feature/arxiv-daily-2026-09-02",
+    "origin/feature/arxiv-daily-2026-09-03",
+    "origin/feature/arxiv-daily-2026-09-04",
+    "origin/feature/arxiv-daily-2026-09-05",
+    "origin/feature/arxiv-daily-2026-09-06",
+    "origin/feature/arxiv-daily-2026-09-07",
+    "origin/feature/arxiv-daily-2026-09-08",
+    "origin/feature/arxiv-daily-2026-09-09",
+    "origin/feature/arxiv-daily-2026-09-14",
+    "origin/feature/arxiv-daily-2026-09-15",
+    "origin/feature/arxiv-daily-2026-09-21",
+    "origin/feature/arxiv-daily-2026-09-22",
+    "origin/feature/arxiv-daily-2026-09-29",
+    "origin/feature/arxiv-daily-2026-10-12",
+    "origin/feature/arxiv-daily-2026-10-13",
+    "origin/feature/arxiv-daily-2026-10-14",
+    "origin/feature/arxiv-daily-2026-10-19",
+    "origin/feature/arxiv-daily-2026-10-20",
+    "origin/feature/arxiv-daily-2026-10-27",
+    "origin/feature/arxiv-daily-2026-11-02",
+    "origin/feature/arxiv-daily-2026-11-03",
+    "origin/feature/arxiv-daily-2026-11-09",
+    "origin/feature/arxiv-daily-2026-11-24",
+    "origin/feature/arxiv-daily-2026-11-30"
+  ],
+  "historical_analyzed_ids_count": 76,
+  "historical_metadata_ids_count": 272,
+  "historical_metadata_only_not_analyzed_count": 196,
+  "excluded_duplicate_ids": [],
+  "historical_duplicate_count": 0,
+  "final_historical_intersection": [],
+  "papers": [
+    {
+      "id": "2611.37705",
+      "title": "REE-BoN: Efficient Best-of-N Scoring via Depth-wise Retrieve-Rerank",
+      "authors": [
+        "Tianyi Li",
+        "Aditya A. Ramesh",
+        "Nacime Bouziani",
+        "Jens Lehmann",
+        "Stefanos Laskaridis"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T16:27:07+00:00",
+      "v1_local": "2026-11-28T00:27:07+08:00",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.37705",
+      "keywords": [
+        "model compression",
+        "reward model",
+        "early exit",
+        "Best-of-N",
+        "depth-wise pruning"
+      ],
+      "techniques": [
+        "depth-wise retrieve-rerank",
+        "early-exit heads",
+        "Bradley-Terry loss"
+      ],
+      "target_model": "5 reward models / 20 configurations",
+      "highlight": "平均减少41%奖励评分FLOPs，17/20配置选择质量损失不超过1%",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.37705/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37710",
+      "title": "Learning Dual-Continuous-Time Schedules for Diffusion Caching",
+      "authors": [
+        "Ziyu Li",
+        "Zhanyang Jin",
+        "Yingxin Xie",
+        "Shengchao Liu"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T16:30:12+00:00",
+      "v1_local": "2026-11-28T00:30:12+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.37710",
+      "keywords": [
+        "model compression",
+        "diffusion caching",
+        "feature caching",
+        "scheduling",
+        "reinforcement learning"
+      ],
+      "techniques": [
+        "dual-continuous-time simplex",
+        "RLOO",
+        "zero/first-order cache"
+      ],
+      "target_model": "SD3 Medium / SD3.5 Large",
+      "highlight": "八设置均改善LPIPS/SSIM，1.33–2.62×加速",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 9,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.37710/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37711",
+      "title": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+      "authors": [
+        "Junsong Chen",
+        "Shuchen Xue",
+        "Yitong Li",
+        "Jincheng Yu",
+        "Haopeng Li",
+        "Haozhe Liu",
+        "Jingyu Xin",
+        "Daquan Zhou",
+        "Ping Luo",
+        "Song Han",
+        "Enze Xie"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T16:31:37+00:00",
+      "v1_local": "2026-11-28T00:31:37+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.SD"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.37711",
+      "keywords": [
+        "knowledge distillation",
+        "few-step distillation",
+        "diffusion",
+        "linear attention",
+        "audio-video generation",
+        "MXFP8"
+      ],
+      "techniques": [
+        "cross-latent DMD",
+        "Gauss-Newton pullback",
+        "4/8-step generation"
+      ],
+      "target_model": "16B SANA-Video student / 33B MiniMax-H3 teacher",
+      "highlight": "4步学生在单GB200上2.9秒生成5秒768p带声音视频",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 9,
+        "innovation": 9,
+        "reproducibility": 5
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.37711/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37727",
+      "title": "Granite Docling V2: Technical Report",
+      "authors": [
+        "Ahmed Nassar",
+        "Matteo Omenetti",
+        "Christoph Auer",
+        "Cesar Berrospi Ramis",
+        "Michele Dolfi",
+        "Said Gürbüz",
+        "Viktor Kuropiatnyk",
+        "Nikolaos Livathinos",
+        "Maksym Lysak",
+        "Ingmar Meijer",
+        "Tim Strohmeyer",
+        "Panos Vagenas",
+        "Valery Weber",
+        "Ahmetcan Yavuz",
+        "Daniel DeAlcala",
+        "Peter El Hachem",
+        "Vittorio Pippi",
+        "Emmanuele Vivoli",
+        "Peter Staar"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T16:44:26+00:00",
+      "v1_local": "2026-11-28T00:44:26+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.37727",
+      "keywords": [
+        "knowledge distillation",
+        "layer pruning",
+        "logit distillation",
+        "DocLang",
+        "vision-language model",
+        "speculative decoding"
+      ],
+      "techniques": [
+        "40-to-24 layer pruning",
+        "top-k KL",
+        "MTP",
+        "density routing"
+      ],
+      "target_model": "Granite Docling V2 500M / 2B",
+      "highlight": "紧凑文档结构生成与层剪枝蒸馏协同，2B pooled score 95.8",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.37727/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37751",
+      "title": "RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures",
+      "authors": [
+        "Minjae Choi",
+        "Seung-gyeom Kim",
+        "Sukmin Yun",
+        "Insu Han"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T16:55:49+00:00",
+      "v1_local": "2026-11-28T00:55:49+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.37751",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "mixed precision",
+        "GPTQ",
+        "MoE",
+        "termination-aware",
+        "activation-weighted codebook"
+      ],
+      "techniques": [
+        "weighted 1-D DP K-means",
+        "termination expert pinning",
+        "Lagrangian knapsack",
+        "fixed-codebook OBS"
+      ],
+      "target_model": "Qwen/Nemotron routed-MoE；兼容移植目标Qwen3-0.6B",
+      "highlight": "约2-bit下保护终止专家，routed-expert显存降低6.3×",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 9,
+        "innovation": 9,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.37751/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text",
+      "reproduction_path": "scripts/quantization/2611.37751/"
+    },
+    {
+      "id": "2611.37799",
+      "title": "Beyond Decoupled Control: Rethinking Whole-Body Navigation for Humanoid Robots",
+      "authors": [
+        "Haihong Hao",
+        "Hui Zhu",
+        "Tingda Zhuang",
+        "Wenwen Luo",
+        "Chen Liang",
+        "Lei Chen",
+        "Mingfei Han",
+        "Xiaojun Chang",
+        "Zhihui Li"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T17:32:59+00:00",
+      "v1_local": "2026-11-28T01:32:59+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.37799",
+      "keywords": [
+        "knowledge distillation",
+        "latent action",
+        "feature distillation",
+        "humanoid robot",
+        "VLA"
+      ],
+      "techniques": [
+        "V-JEPA-AC teacher",
+        "current/future cosine alignment",
+        "flow matching"
+      ],
+      "target_model": "GR00T humanoid VLA",
+      "highlight": "direct navigation SR 66.7%→86.7%，教师推理时完全移除",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 8,
+        "reproducibility": 5
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.37799/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37828",
+      "title": "Explanation-Guided Distillation for Human-Aligned LLM-Judges",
+      "authors": [
+        "Pouya M. Ghari",
+        "Heinrich Peters",
+        "Jialu Wang",
+        "Navid Hashemi",
+        "Alireza Hashemi",
+        "Asad A. Butt",
+        "Joseph Hoover",
+        "Morteza Dehghani",
+        "James R. Rae"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T17:52:26+00:00",
+      "v1_local": "2026-11-28T01:52:26+08:00",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.37828",
+      "keywords": [
+        "knowledge distillation",
+        "explanation distillation",
+        "LLM judge",
+        "RLHF",
+        "online ensemble"
+      ],
+      "techniques": [
+        "criterion-level explanation SFT",
+        "rating-guided RLHF",
+        "active ensembling"
+      ],
+      "target_model": "Gemma/Qwen 2B–9B judges",
+      "highlight": "结构化解释蒸馏提升多领域人类评分相关性",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.37828/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37838",
+      "title": "GeoGroup: Scalable Geometry-Preserving Dictionary Sharing for LLM Compression",
+      "authors": [
+        "Nikolai Kaliazin",
+        "Magauiya Zhussip",
+        "Baher Mohammad",
+        "Ammar Ali",
+        "Stamatios Lefkimmiatis"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T18:00:24+00:00",
+      "v1_local": "2026-11-28T02:00:24+08:00",
+      "categories": [
+        "cs.CL"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.37838",
+      "keywords": [
+        "model compression",
+        "dictionary sharing",
+        "sparsity",
+        "preconditioned conjugate gradient",
+        "LLM"
+      ],
+      "techniques": [
+        "arbitrary-size projection grouping",
+        "matrix-free PCG",
+        "Jacobi preconditioning"
+      ],
+      "target_model": "Llama/Qwen/Phi/Gemma dense projections",
+      "highlight": "40%名义压缩下保留95.5%/97.7%七任务准确率",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-11/other/2611.37838/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37870",
+      "title": "Parvulus: A 10M-Scale World Action Model for Robot Manipulation",
+      "authors": [
+        "Abdullah Ali Sivas",
+        "Peter Cho-Ho Lam",
+        "Zirui Zhou",
+        "Yong Zhang"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T18:24:59+00:00",
+      "v1_local": "2026-11-28T02:24:59+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.37870",
+      "keywords": [
+        "model compression",
+        "robot manipulation",
+        "auxiliary decoders",
+        "KV cache",
+        "flow matching"
+      ],
+      "techniques": [
+        "detachable world-model heads",
+        "dual-view encoder",
+        "cross-attention KV cache"
+      ],
+      "target_model": "9.9M Parvulus policy",
+      "highlight": "9.9M策略LIBERO 90.88%，C++/CUDA延迟7.79ms",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 9,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/other/2611.37870/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37899",
+      "title": "Generative Ising Models on a Quantum Annealer",
+      "authors": [
+        "Nicolas Armando Cabrera Carpio",
+        "Tiago de Souza Farias",
+        "Gabriel P. L. M. Fernandes",
+        "Antonio Paes",
+        "Celso Jorge Villas-Boas"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T18:44:42+00:00",
+      "v1_local": "2026-11-28T02:44:42+08:00",
+      "categories": [
+        "quant-ph",
+        "cs.LG"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.37899",
+      "keywords": [
+        "knowledge distillation",
+        "energy model",
+        "quantum annealing",
+        "Ising model",
+        "auxiliary spins"
+      ],
+      "techniques": [
+        "fixed pairwise Hamiltonian",
+        "analytic auxiliary-spin marginalization",
+        "QPU negative-sample refinement"
+      ],
+      "target_model": "HyperIsing to 160-spin Ising student",
+      "highlight": "6,362系数约1/508，QPU微调64.39%→85.08%但有采样器依赖",
+      "scores": {
+        "precision_effect": 7,
+        "compression_ratio": 8,
+        "innovation": 9,
+        "reproducibility": 4
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.37899/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37909",
+      "title": "Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving",
+      "authors": [
+        "Daniel Dauner",
+        "Maximilian Igl",
+        "Peter Karkus",
+        "Kashyap Chitta",
+        "Lan Feng",
+        "Yuxiao Chen",
+        "Alexander Naumann",
+        "Jef Packer",
+        "Andreas Geiger",
+        "Boris Ivanovic",
+        "Marco Pavone"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T18:50:21+00:00",
+      "v1_local": "2026-11-28T02:50:21+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.37909",
+      "keywords": [
+        "knowledge distillation",
+        "on-policy distillation",
+        "autonomous driving",
+        "reinforcement learning",
+        "human demonstrations"
+      ],
+      "techniques": [
+        "privileged PPO teacher",
+        "20-step teacher unroll",
+        "Sour human mixing"
+      ],
+      "target_model": "68M TransFuser / 10B FlashDrive",
+      "highlight": "每次违规行驶距离分别提升至约3.1/5.6km",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 6,
+        "innovation": 8,
+        "reproducibility": 4
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.37909/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37942",
+      "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+      "authors": [
+        "Stephen Chung",
+        "Wenyu Du"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T18:58:10+00:00",
+      "v1_local": "2026-11-28T02:58:10+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.37942",
+      "keywords": [
+        "model compression",
+        "gradient compression",
+        "low-rank",
+        "Adam",
+        "mixed precision",
+        "4-bit rounding remainder",
+        "RLVR"
+      ],
+      "techniques": [
+        "ActGRA randomized range finder + QR",
+        "compressed RowAdam",
+        "BF16 + signed 4-bit remainder"
+      ],
+      "target_model": "Qwen2.5-Math 1.5B/7B and Qwen3.8-27B",
+      "highlight": "7B RLVR持久内存113→18GiB，数学效果不低于Dense",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 9,
+        "innovation": 9,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-11/other/2611.37942/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    },
+    {
+      "id": "2611.37952",
+      "title": "Native Position Reindexing for Sparse Attention",
+      "authors": [
+        "Lei Zhu",
+        "Zexuan Qiu",
+        "Zhiwei Li",
+        "Zhongwei Wan",
+        "Tong Che",
+        "Huayang Li",
+        "Tian Liang",
+        "Hao Gu",
+        "Zhijiang Guo",
+        "Irwin King",
+        "Leo Liang"
+      ],
+      "submitted": "2026-11-28",
+      "v1_utc": "2026-11-27T18:59:26+00:00",
+      "v1_local": "2026-11-28T02:59:26+08:00",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.37952",
+      "keywords": [
+        "sparsity",
+        "sparse attention",
+        "position reindexing",
+        "RoPE",
+        "long context",
+        "fused kernel"
+      ],
+      "techniques": [
+        "native query-dependent reindexing",
+        "RiRoPE",
+        "structure-aware rotation reuse"
+      ],
+      "target_model": "OLMo-3-7B sparse attention",
+      "highlight": "64K RULER +6.14，512K保留约90%的64K分数",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 8,
+        "innovation": 9,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.37952/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history + official HTML full text"
+    }
+  ]
+}
