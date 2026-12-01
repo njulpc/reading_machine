@@ -1,0 +1,1452 @@
+{
+  "collection_date": "2026-12-01",
+  "run_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "date_range": "2026-11-29 ~ 2026-12-01",
+  "query_window": [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "daily_raw_relevant_counts": {
+    "2026-11-29": 15,
+    "2026-11-30": 24
+  },
+  "query_keywords": [
+    "quantization",
+    "quantize",
+    "low-bit",
+    "model compression",
+    "compress",
+    "pruning",
+    "sparsity",
+    "knowledge distillation",
+    "distill",
+    "teacher/student",
+    "KV cache compression",
+    "mixed precision",
+    "GPTQ",
+    "AWQ"
+  ],
+  "source": "arxiv.org official HTML new/recent/abs/full text; no arXiv official API",
+  "source_categories": [
+    "cs.LG",
+    "cs.CL",
+    "cs.CV",
+    "cs.AI",
+    "cs.AR"
+  ],
+  "new_page_displayed_totals": {
+    "cs.LG": {
+      "new": 282,
+      "cross": 273,
+      "replacement": 305,
+      "total": 860
+    },
+    "cs.CL": {
+      "new": 142,
+      "cross": 78,
+      "replacement": 124,
+      "total": 344
+    },
+    "cs.CV": {
+      "new": 493,
+      "cross": 83,
+      "replacement": 202,
+      "total": 778
+    },
+    "cs.AI": {
+      "new": 208,
+      "cross": 392,
+      "replacement": 272,
+      "total": 872
+    },
+    "cs.AR": {
+      "new": 30,
+      "cross": 8,
+      "replacement": 11,
+      "total": 49
+    }
+  },
+  "recent_coverage": {
+    "note": "recent 列表中窗口目标组（Tue 2026-12-01 / Mon 2026-11-30）完整覆盖；窗口外分组作为阳性对照可见",
+    "cs.LG": "recent total 1884, groups Tue 555/Mon 394 fully covered",
+    "cs.CL": "recent total 854, groups Tue 220/Mon 188 fully covered",
+    "cs.CV": "recent shown 2070 (show=2000 truncated page); target groups Tue 576/576, Mon 410/410 fully covered",
+    "cs.AI": "recent shown 2043 (show=2000 truncated page); target groups Tue 600/600, Mon 410/410 fully covered",
+    "cs.AR": "recent total 123, groups Tue 38/Mon 20 fully covered"
+  },
+  "abs_fetch": {
+    "fetched": 2549,
+    "failed": 0
+  },
+  "window_v1_counts": {
+    "2026-11-29": 322,
+    "2026-11-30": 598,
+    "2026-12-01": 134
+  },
+  "broad_keyword_candidates": 612,
+  "semantic_relevant_total": 47,
+  "total_papers": 39,
+  "new_papers_count": 39,
+  "category_counts": {
+    "quantization": 10,
+    "pruning": 7,
+    "knowledge_distillation": 9,
+    "other": 13
+  },
+  "dedup_source_branch_count": 57,
+  "dedup_source_branches": [
+    "feature/arxiv-daily-2026-07-29",
+    "feature/arxiv-daily-2026-07-30",
+    "feature/arxiv-daily-2026-07-31",
+    "feature/arxiv-daily-2026-08-01",
+    "feature/arxiv-daily-2026-08-02",
+    "feature/arxiv-daily-2026-08-03",
+    "feature/arxiv-daily-2026-08-04",
+    "feature/arxiv-daily-2026-08-05",
+    "feature/arxiv-daily-2026-08-06",
+    "feature/arxiv-daily-2026-08-07",
+    "feature/arxiv-daily-2026-08-08",
+    "feature/arxiv-daily-2026-08-10",
+    "feature/arxiv-daily-2026-08-12",
+    "feature/arxiv-daily-2026-08-14",
+    "feature/arxiv-daily-2026-08-15",
+    "feature/arxiv-daily-2026-08-16",
+    "feature/arxiv-daily-2026-08-17",
+    "feature/arxiv-daily-2026-08-18",
+    "feature/arxiv-daily-2026-08-19",
+    "feature/arxiv-daily-2026-08-20",
+    "feature/arxiv-daily-2026-08-21",
+    "feature/arxiv-daily-2026-08-22",
+    "feature/arxiv-daily-2026-08-23",
+    "feature/arxiv-daily-2026-08-24",
+    "feature/arxiv-daily-2026-08-25",
+    "feature/arxiv-daily-2026-08-26",
+    "feature/arxiv-daily-2026-08-27",
+    "feature/arxiv-daily-2026-08-28",
+    "feature/arxiv-daily-2026-08-29",
+    "feature/arxiv-daily-2026-08-30",
+    "feature/arxiv-daily-2026-08-31",
+    "feature/arxiv-daily-2026-09-01",
+    "feature/arxiv-daily-2026-09-02",
+    "feature/arxiv-daily-2026-09-03",
+    "feature/arxiv-daily-2026-09-04",
+    "feature/arxiv-daily-2026-09-05",
+    "feature/arxiv-daily-2026-09-06",
+    "feature/arxiv-daily-2026-09-07",
+    "feature/arxiv-daily-2026-09-08",
+    "feature/arxiv-daily-2026-09-09",
+    "feature/arxiv-daily-2026-09-14",
+    "feature/arxiv-daily-2026-09-15",
+    "feature/arxiv-daily-2026-09-21",
+    "feature/arxiv-daily-2026-09-22",
+    "feature/arxiv-daily-2026-09-29",
+    "feature/arxiv-daily-2026-10-12",
+    "feature/arxiv-daily-2026-10-13",
+    "feature/arxiv-daily-2026-10-14",
+    "feature/arxiv-daily-2026-10-19",
+    "feature/arxiv-daily-2026-10-20",
+    "feature/arxiv-daily-2026-10-27",
+    "feature/arxiv-daily-2026-11-02",
+    "feature/arxiv-daily-2026-11-03",
+    "feature/arxiv-daily-2026-11-09",
+    "feature/arxiv-daily-2026-11-24",
+    "feature/arxiv-daily-2026-11-30",
+    "feature/arxiv-daily-2026-12-01"
+  ],
+  "historical_analyzed_ids_count": 639,
+  "historical_metadata_ids_count": 642,
+  "historical_metadata_only_not_analyzed_count": 3,
+  "excluded_duplicate_ids": [],
+  "historical_duplicate_count": 0,
+  "final_historical_intersection": [],
+  "papers": [
+    {
+      "id": "2611.38968",
+      "title": "Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs",
+      "authors": [
+        "Shin, Minseok"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-28T16:46:08+00:00",
+      "v1_local": "2026-11-29T00:46:08+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.38968",
+      "keywords": [
+        "quantization",
+        "KV cache compression",
+        "low-bit"
+      ],
+      "highlight": "首次把同一内存预算显式分配到 KV cache 和 recurrent state，证明二者误差弱耦合，并给出误差反馈下的低比特配置。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.38968/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39003",
+      "title": "PTQ-NAS-Bench: A Multi-Scheme Post-Training Quantization Benchmark for Hardware-Efficient Architecture and Scheme Co-Search",
+      "authors": [
+        "Mylonas, Eleftherios",
+        "Birbas, Alexios",
+        "Kouprizas, Angelos"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-28T17:40:52+00:00",
+      "v1_local": "2026-11-29T01:40:52+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39003",
+      "keywords": [
+        "quantization"
+      ],
+      "highlight": "PTQ-NAS-Bench 为 15,625 个 NAS-Bench-201 架构提供多精度真实量化准确率，并用 PTQ-CoNAQ 给出 BitOps 约束下的参考搜索管线。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 7,
+        "reproducibility": 9
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39003/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39032",
+      "title": "Reducing Memory Traffic in FP4 LLM Training",
+      "authors": [
+        "Mummidi, Chandra Sekhar",
+        "Kundu, Sandip"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-28T18:35:12+00:00",
+      "v1_local": "2026-11-29T02:35:12+08:00",
+      "categories": [
+        "cs.AR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39032",
+      "keywords": [
+        "quantization"
+      ],
+      "highlight": "把梯度量化下沉到生产者 kernel 并让 FP32 累加常驻寄存器，消除 NVFP4 训练中非必要的全局显存边界。",
+      "scores": {
+        "precision_effect": 7,
+        "compression_ratio": 9,
+        "innovation": 8,
+        "reproducibility": 5
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39032/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39103",
+      "title": "ReCoNav: On-Demand Compensation for Quantized Vision-and-Language Navigation",
+      "authors": [
+        "Xie, Ruizhe",
+        "Chen, Hao",
+        "Zhang, Yichen",
+        "Qi, Yonggang"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-28T21:14:30+00:00",
+      "v1_local": "2026-11-29T05:14:30+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39103",
+      "keywords": [
+        "quantization",
+        "low-bit"
+      ],
+      "highlight": "ReCoNav 只在动作不确定时启用低秩补偿，以少量重算恢复量化 VLN 的闭环导航成功率。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39103/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39144",
+      "title": "ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models",
+      "authors": [
+        "Song, Yingwei",
+        "Zhu, Tony",
+        "Peng, Kelly",
+        "Gao, Yuan",
+        "Yang, Huanrui"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-28T23:02:29+00:00",
+      "v1_local": "2026-11-29T07:02:29+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39144",
+      "keywords": [
+        "quantization",
+        "KV cache compression"
+      ],
+      "highlight": "ZenMargin 用因果中心化、Hadamard 平滑与主次两个 4-bit limb 保留检索 margin，在无需 FP16 备份的情况下加速长上下文 attention。",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 8,
+        "innovation": 9,
+        "reproducibility": 5
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39144/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39190",
+      "title": "CMPQ: Compensatory Quantization via Input-Aware Hessian Damping",
+      "authors": [
+        "Pan, Deng",
+        "Khvatskii, Grigorii",
+        "Huang, Xiaobao",
+        "Li, Peiyu",
+        "Gao, Shangqian",
+        "Hua, Ting",
+        "Chawla, Nitesh V."
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T00:49:41+00:00",
+      "v1_local": "2026-11-29T08:49:41+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39190",
+      "keywords": [
+        "GPTQ",
+        "AWQ",
+        "quantization"
+      ],
+      "highlight": "CMPQ 用量化链中已污染的输入信息重塑 GPTQ 曲率，把补偿预算重新投向干净输入子空间并阻断误差传播。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39190/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39201",
+      "title": "NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding",
+      "authors": [
+        "Kurz, Simon",
+        "Buschjäger, Sebastian",
+        "Lewandowski, Basile",
+        "Chen, Lydia Y.",
+        "Chen, Jian-Jia"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T01:11:04+00:00",
+      "v1_local": "2026-11-29T09:11:04+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39201",
+      "keywords": [
+        "quantization",
+        "low-bit"
+      ],
+      "highlight": "NestMSQ 把 4-bit 速度模式嵌入 INT8 权重中，同一 checkpoint 支持 W4A4、W8A8、W4A16、W8A16 四种 prefill/decode 模式。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39201/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39210",
+      "title": "CORA: Geometry- and Question-Aware Token Pruning for Multi-View 3D Reasoning in VLMs",
+      "authors": [
+        "Shukla, Nitish",
+        "Bui, Nhat-Tan",
+        "Jandial, Surgan",
+        "Ross, Arun"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T01:23:29+00:00",
+      "v1_local": "2026-11-29T09:23:29+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.39210",
+      "keywords": [
+        "pruning",
+        "model compression"
+      ],
+      "highlight": "CORA 在 vision encoder、LM 前和 LM 后层三处协同压缩，用场景复用换取低预算下的 3D 证据保留。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 7,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.39210/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39215",
+      "title": "ActPrune: Action-Sensitive Pruning of Gaussian World Models for Robotic Manipulation",
+      "authors": [
+        "Li, Jingxing",
+        "Lee, Yongjae",
+        "Yadav, Abhay Kumar",
+        "Chellappa, Rama",
+        "Fan, Deliang"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T01:29:25+00:00",
+      "v1_local": "2026-11-29T09:29:25+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.39215",
+      "keywords": [
+        "pruning"
+      ],
+      "highlight": "ActPrune 根据动作对 Gaussian 位置和运动系数的 Jacobian 敏感性排序，而非按渲染质量排序。",
+      "scores": {
+        "precision_effect": 7,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.39215/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39240",
+      "title": "Dynamic Hybrid Sparse Pruning via Fine-grained Sensitivity Allocation for Large Language Models",
+      "authors": [
+        "Li, Dinghao",
+        "Liu, Junhao",
+        "Zhou, Yao"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T02:13:42+00:00",
+      "v1_local": "2026-11-29T10:13:42+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.39240",
+      "keywords": [
+        "pruning",
+        "sparsity",
+        "model compression"
+      ],
+      "highlight": "SGHS 把全局稀疏目标重新分配到矩阵和子块，用异构 N:M 模式在相同压缩率下保护敏感区域。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.39240/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39489",
+      "title": "Offline Cross-Tokenizer Distillation on a UTF-8 Byte Clock at Zero Teacher VRAM",
+      "authors": [
+        "Komireddy, Pavan"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T09:28:43+00:00",
+      "v1_local": "2026-11-29T17:28:43+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.39489",
+      "keywords": [
+        "distill",
+        "knowledge distillation",
+        "model compression"
+      ],
+      "highlight": "在 UTF-8 byte clock 上用 INT4 PCA 压缩的教师隐状态进行离线蒸馏，显著降低小 GPT-2 的 perplexity。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 9,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.39489/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39519",
+      "title": "Omni-modal Compression can be Surprisingly Simple",
+      "authors": [
+        "Liang, Zhiyuan",
+        "Wang, Pengcheng",
+        "Zhang, Jianyu",
+        "Yang, Jiashu",
+        "Zhao, Wangbo",
+        "You, Yang"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T10:22:24+00:00",
+      "v1_local": "2026-11-29T18:22:24+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.CV"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.39519",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "SOC 证明均匀时间预算、内在 attention saliency 与中层 question-aware 细化即可超过复杂手工压缩。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 7,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-11/other/2611.39519/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39690",
+      "title": "Boosting Knowledge Diversity, Accuracy, and Stability via Tri-Enhanced Distillation for Domain Continual Medical Image Segmentation",
+      "authors": [
+        "Zhu, Zhanshi",
+        "Ma, Xinghua",
+        "Wang, Wei",
+        "Dong, Suyu",
+        "Wang, Kuanquan",
+        "Wu, Lianming",
+        "Luo, Gongning",
+        "Wang, Guohua",
+        "Li, Shuo"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T14:09:10+00:00",
+      "v1_local": "2026-11-29T22:09:10+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.39690",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "用随机知识增强、自适应知识迁移和全局不确定融合，分别修复蒸馏、迁移和融合阶段的遗忘问题。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 7,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.39690/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39694",
+      "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+      "authors": [
+        "Zheng, Dehong",
+        "Zhu, Tong",
+        "Chai, Yunkai",
+        "Chen, Xiaoyang",
+        "He, Zefeng",
+        "Xu, Zhe",
+        "Hu, Xuyang",
+        "Zhang, Xinyu",
+        "Wu, Zongliang",
+        "Zhang, Zhongzhi",
+        "Li, Yafu",
+        "Cheng, Yu"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T14:18:28+00:00",
+      "v1_local": "2026-11-29T22:18:28+08:00",
+      "categories": [
+        "cs.CL"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.39694",
+      "keywords": [
+        "KV cache compression",
+        "model compression"
+      ],
+      "highlight": "TALA 把每个 token 的初始表示作为跨层/跨 recursion 共享 base，再补 compact stage latent，显著降低 looped Transformer 的 KV 存储。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.39694/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39696",
+      "title": "DIAPASON: Quantization-Aware Self-Distillation for Classification and Dense Prediction on the GAP9 Microcontroller",
+      "authors": [
+        "Lomurno, Eugenio",
+        "Corti, Greta",
+        "Bossi, Giacomo",
+        "Pariente, Manuel",
+        "Matteucci, Matteo"
+      ],
+      "submitted": "2026-11-29",
+      "v1_utc": "2026-11-29T14:19:24+00:00",
+      "v1_local": "2026-11-29T22:19:24+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.39696",
+      "keywords": [
+        "quantization",
+        "knowledge distillation",
+        "low-bit"
+      ],
+      "highlight": "DIAPASON 从全精度 teacher 向量化 student 蒸馏输出、像素、亲和力和场景信息，实现全整数低比特边缘部署。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.39696/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39838",
+      "title": "Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights",
+      "authors": [
+        "Chow, Wei",
+        "Zhang, XiuYu",
+        "Wei, Yuxiang",
+        "Chen, Bo",
+        "Wang, Yingshuo",
+        "Sun, Xian",
+        "Dong, Yifei",
+        "Zhang, Xuan",
+        "Chu, Meng",
+        "Li, Pengyu",
+        "Li, Xin",
+        "Lu, Dongyue",
+        "Liang, Alan",
+        "Zhang, Ce",
+        "Cheng, Feng",
+        "Li, Jason",
+        "Kong, Lingdong",
+        "Qu, Leigang",
+        "Chua, Tat-Seng"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-29T16:31:49+00:00",
+      "v1_local": "2026-11-30T00:31:49+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.39838",
+      "keywords": [
+        "distill",
+        "knowledge distillation"
+      ],
+      "highlight": "系统分析 on-policy distillation 的迁移选择性，并用前缀编辑 rollout 与初始化参考外推减少 44.5% 主动训练时间。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.39838/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39843",
+      "title": "Fork Preference Distillation",
+      "authors": [
+        "Song, Jingwei",
+        "Xu, Haofeng",
+        "Liu, Jiacheng",
+        "Xu, Qian",
+        "Zhang, Linfeng"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-29T16:35:56+00:00",
+      "v1_local": "2026-11-30T00:35:56+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.39843",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "FPD 在 teacher 与 foil policy 首选 token 分叉处加入软标签 Bradley-Terry loss，解决 OPD 对罕见优选 token 缺少替代反馈的问题。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.39843/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39925",
+      "title": "RAVEL-KV: Request-Level Analysis of Violation Events in KV-Cache Compression",
+      "authors": [
+        "Rehman, Saim",
+        "Shafique, Muhammad"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-29T17:57:30+00:00",
+      "v1_local": "2026-11-30T01:57:30+08:00",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.39925",
+      "keywords": [
+        "KV cache compression",
+        "model compression"
+      ],
+      "highlight": "RAVEL-KV 把压缩从平均分数问题重构为 request-level risk 问题，并展示轻量预测器与 oracle 的巨大自适应空间。",
+      "scores": {
+        "precision_effect": 7,
+        "compression_ratio": 7,
+        "innovation": 9,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.39925/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.39940",
+      "title": "TSD: Few-Step Video Diffusion with Temporal Subspace Distillation",
+      "authors": [
+        "Yang, Ziyi",
+        "Huang, Yi-Hua",
+        "Chang, Chirui",
+        "Qi, Xiaojuan",
+        "Yang, Guandao"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-29T18:13:55+00:00",
+      "v1_local": "2026-11-30T02:13:55+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.39940",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "TSD 把 video latent 分解为时间均值与零均值偏差，分别监督持久视觉内容和动态变化，防止少步学生运动塌缩。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.39940/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40111",
+      "title": "Where You Backpropagate Matters: Token Hypothesis for Memory-Efficient Fine-Tuning",
+      "authors": [
+        "Kowsher, Md",
+        "Chen, Chen"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-29T22:15:30+00:00",
+      "v1_local": "2026-11-30T06:15:30+08:00",
+      "categories": [
+        "cs.CL"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40111",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "只对少量 token position 反向传播，在 full forward 下显著降低 fine-tuning 的 activation memory。",
+      "scores": {
+        "precision_effect": 7,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/other/2611.40111/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40234",
+      "title": "MEROS: The More a ViT Sees, the Less Precise It Needs to Attend",
+      "authors": [
+        "Yu, Hao",
+        "Xue, Feng",
+        "Wei, Hui",
+        "Zhao, Guoying"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T01:10:50+00:00",
+      "v1_local": "2026-11-30T09:10:50+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40234",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "MEROS 对局部 attention tile 精确计算、对 diffuse far field 做输入无关分层采样，以无训练方式替代全局 attention。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/other/2611.40234/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40264",
+      "title": "PrefixChain: Compact Prefix Caching for Hybrid LLMs",
+      "authors": [
+        "Wang, Genglin",
+        "Yin, Wangsong",
+        "Zeng, Liekang",
+        "Abudunuer, Yeerzhati",
+        "Xu, Haoxuan",
+        "Yan, Zhenyu",
+        "Xing, Guoliang"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T01:47:43+00:00",
+      "v1_local": "2026-11-30T09:47:43+08:00",
+      "categories": [
+        "cs.DC",
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40264",
+      "keywords": [
+        "KV cache compression",
+        "model compression"
+      ],
+      "highlight": "PrefixChain 用 anchor I-state 与低秩 residual P-state 的闭环链压缩 recurrent state checkpoint，并和 KV cache 协同逐出。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 5
+      },
+      "analysis_path": "papers/2026-11/other/2611.40264/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40337",
+      "title": "Mining the Shadows: Distilling Dark Ranking Knowledge for OOD Detection",
+      "authors": [
+        "Denipitiyage, Dishanika",
+        "Menon, Aditya Krishna",
+        "Ranaweera, Nishavi",
+        "Zhong, Shaohua",
+        "Seneviratne, Suranga",
+        "Chawla, Sanjay"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T03:22:31+00:00",
+      "v1_local": "2026-11-30T11:22:31+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.40337",
+      "keywords": [
+        "knowledge distillation",
+        "distill"
+      ],
+      "highlight": "把 ranking-based OOD detector 形式化为一种 KD，用 PL-KD 保持暗排名知识并提升 in-distribution 准确率。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.40337/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40371",
+      "title": "VideoTED: Tree-Guided Evidence Distillation for Open-Vocabulary Action Recognition",
+      "authors": [
+        "Zhu, Weijie",
+        "Fu, Hanyu",
+        "Zhang, Yuzhe",
+        "Pan, Zhaoyan",
+        "Liu, Feiran",
+        "Wei, Xin",
+        "Sun, Hongbo",
+        "Lin, Zhiyu",
+        "Yuan, Ye",
+        "Pan, Yi",
+        "Ding, Tianyi",
+        "Yang, Junxian",
+        "He, Haocong",
+        "Fang, Han",
+        "Sun, Hao"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T03:58:05+00:00",
+      "v1_local": "2026-11-30T11:58:05+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.40371",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "VideoTED 用 ActionTree-97k 的层级支持关系调节 token-level credit，并加入参考轨迹学习以改善未见动作识别。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.40371/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40453",
+      "title": "PruneCheck: Closed-Loop Selection for Safe Pruning of Vision-Language-Action Policies",
+      "authors": [
+        "Thanh, Duy Tran",
+        "Doan, Thien-Phuc",
+        "Nguyen-Vu, Long",
+        "Khanh, Ngo Tan Vu"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T05:09:23+00:00",
+      "v1_local": "2026-11-30T13:09:23+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.40453",
+      "keywords": [
+        "pruning"
+      ],
+      "highlight": "PruneCheck 用预注册 paired ablation 在相同初始状态下选择保留组件，避免离线 importance score 选到闭环不可用的连接。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.40453/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40469",
+      "title": "KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches",
+      "authors": [
+        "Liang, Hangyu",
+        "Mi, Zeyu"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T05:24:20+00:00",
+      "v1_local": "2026-11-30T13:24:20+08:00",
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40469",
+      "keywords": [
+        "compress",
+        "KV cache compression",
+        "model compression"
+      ],
+      "highlight": "KVSeal 利用 BF16 KV exponent 的强集中性设计分页无损编码，让压缩页成为 resident KV cache 的默认形态。",
+      "scores": {
+        "precision_effect": 9,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.40469/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40486",
+      "title": "A Shared Future-Attention Direction in Key Space for KV Cache Eviction",
+      "authors": [
+        "Shijo, Hikaru",
+        "Yoshihama, Yutaka"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T05:35:59+00:00",
+      "v1_local": "2026-11-30T13:35:59+08:00",
+      "categories": [
+        "cs.CL"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40486",
+      "keywords": [
+        "KV cache compression"
+      ],
+      "highlight": "FAS-KV 将 cumulative future attention 近似为 key space 中的一条共享线性方向，实现低开销 token 逐出。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/other/2611.40486/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40586",
+      "title": "SelfQuant: How Language Models Quantize Themselves Under a Fixed Memory Budget",
+      "authors": [
+        "Zhang, Linghua",
+        "Li, Yunhe"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T07:08:12+00:00",
+      "v1_local": "2026-11-30T15:08:12+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.40586",
+      "keywords": [
+        "GPTQ",
+        "AWQ",
+        "quantization",
+        "mixed precision"
+      ],
+      "highlight": "SelfQuant 让 frozen BF16 模型自己评估权重并编写混合精度配置，在不超过 4-bit 权重预算的情况下超过 GPTQ、AWQ-lite 和 RTN。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 9,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.40586/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40616",
+      "title": "Future-distilled Spectral Enhancement for Long-term Time Series Forecasting",
+      "authors": [
+        "Bai, Jingjing",
+        "Morioka, Hiroshi",
+        "Kawahara, Yoshinobu"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T07:45:37+00:00",
+      "v1_local": "2026-11-30T15:45:37+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.40616",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "FSE 在训练时用 ground-truth future spectrum 作为 privileged teacher，推理时移除教师并让学生引导轻量频谱校正。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.40616/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40787",
+      "title": "MOSAIC-VLA: Merged Visual Tokens Need Their Weight Back",
+      "authors": [
+        "Zhou, Jinghao",
+        "Tan, Qichen",
+        "Zhang, Xiaojie",
+        "Liu, Ziyi",
+        "Xu, Jiajie",
+        "Huang, He",
+        "Gao, Xing",
+        "Zhang, Min",
+        "Li, Zhijun"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T09:40:51+00:00",
+      "v1_local": "2026-11-30T17:40:51+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40787",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "MOSAIC-VLA 识别合并 token 造成的 readout dilution，并用 log member count bias 与自适应空间划分恢复闭环控制成功率。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.40787/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40797",
+      "title": "Exceeding Structural Pruning for Diffusion Transformers without Training",
+      "authors": [
+        "Zhang, Peizhen",
+        "Wu, Ziang",
+        "Li, Yang",
+        "Shao, Shuai",
+        "Yang, Miles",
+        "Zhong, Zhao"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T09:45:53+00:00",
+      "v1_local": "2026-11-30T17:45:53+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.40797",
+      "keywords": [
+        "distill",
+        "pruning"
+      ],
+      "highlight": "XSP 用低秩 AdaLN、动态规划确定 FFN 架构和局部最小二乘恢复，在 50% 剪枝下无需梯度恢复训练。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.40797/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40827",
+      "title": "KLI-Quant: Task-Sensitive W4A4 Quantization for Diffusion Models via Decoupled Activation and Weight Error Control",
+      "authors": [
+        "Song, Mo",
+        "Dong, Sen",
+        "Zhou, Ruiliang",
+        "Yang, Zhijie",
+        "Wang, Yan",
+        "Li, Yuanzhe",
+        "Chen, Qinqin",
+        "Xin, Jingyu",
+        "He, Kang",
+        "Song, Chengru",
+        "So, Hayden Kwok-Hay"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T09:58:23+00:00",
+      "v1_local": "2026-11-30T17:58:23+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "quantization",
+      "url": "https://arxiv.org/abs/2611.40827",
+      "keywords": [
+        "quantization"
+      ],
+      "highlight": "KLI-Quant 将校准目标按下游敏感度加权，并把低秩 bypass 与残差权重的误差目标解耦。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 9,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/quantization/2611.40827/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40952",
+      "title": "Progress-Aware On-Policy Distillation for Multimodal Agents",
+      "authors": [
+        "Yang, Meng",
+        "Li, Rongxue",
+        "Li, Shurui",
+        "Zhou, Hao",
+        "Tao, Yongliang",
+        "Hu, Lulu",
+        "Yang, Bin",
+        "Xu, Zhao",
+        "Luo, Weihua",
+        "Xu, Bowen"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T11:33:48+00:00",
+      "v1_local": "2026-11-30T19:33:48+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.40952",
+      "keywords": [
+        "quantization",
+        "knowledge distillation"
+      ],
+      "highlight": "Δ-OPD 根据 answer readiness 的变化选择 reverse KL 或 forward KL，抑制低进度 continuation。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 5,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/knowledge_distillation/2611.40952/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40960",
+      "title": "LACE: LLM-Anchored Compact Experts for Irregular Time-Series Forecasting",
+      "authors": [
+        "Ma, Shusen",
+        "Zuo, Xudong",
+        "Xie, Yangchun",
+        "Zhao, Yun-Bo"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T11:39:50+00:00",
+      "v1_local": "2026-11-30T19:39:50+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.40960",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "LACE 用 frozen LLM 在离线编译阶段生成低秩坐标，得到仅 1,992–6,867 个可训练参数的不规则时间序列预测器。",
+      "scores": {
+        "precision_effect": 7,
+        "compression_ratio": 9,
+        "innovation": 9,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/other/2611.40960/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.40982",
+      "title": "Noise as Pruning: Quadratic-Form Minimization for Neural Networks on Noisy Hardware",
+      "authors": [
+        "Mitsuka, Yoshihiro"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T11:54:18+00:00",
+      "v1_local": "2026-11-30T19:54:18+08:00",
+      "categories": [
+        "cs.LG",
+        "physics.optics",
+        "quant-ph"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.40982",
+      "keywords": [
+        "pruning"
+      ],
+      "highlight": "NaP 把 noisy hardware 的噪声参数当作被剪枝权重，用 PMQ 的伪逆加零空间解恢复性能。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 9,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.40982/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41038",
+      "title": "Calibrate to the Clock, Not to FLOPs: Token Reduction Schedules for Vision Transformers",
+      "authors": [
+        "Trędowicz, Magdalena",
+        "Tabor, Jacek",
+        "Struski, Łukasz"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T12:27:00+00:00",
+      "v1_local": "2026-11-30T20:27:00+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.41038",
+      "keywords": [
+        "pruning"
+      ],
+      "highlight": "CalToR 按目标 GPU、batch size 和吞吐约束选择 token operator、位置和数量，避免 FLOPs 降低但墙钟不降。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 7,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-11/pruning/2611.41038/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41374",
+      "title": "Beyond Pairwise Similarity: Efficient Token Compression via Spatiotemporal Basis Construction in Video Large Language Models",
+      "authors": [
+        "Xin, Jiale",
+        "Li, Ke",
+        "Wang, Jiayi",
+        "Wang, Di",
+        "Ni, Weiping",
+        "Lei, Tao",
+        "Zhang, Yiming",
+        "Wang, Quan"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T15:15:42+00:00",
+      "v1_local": "2026-11-30T23:15:42+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41374",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "MTRC 用可重建性而非 pairwise similarity 判断冗余，构造 compact spatiotemporal basis 表示视频信息。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.41374/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41395",
+      "title": "HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question",
+      "authors": [
+        "Ma, Qingsen",
+        "Wang, Dianyun",
+        "Liu, Jiahong",
+        "Wang, Yaoye",
+        "King, Irwin"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T15:23:48+00:00",
+      "v1_local": "2026-11-30T23:23:48+08:00",
+      "categories": [
+        "cs.AI"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41395",
+      "keywords": [
+        "compress",
+        "KV cache compression",
+        "model compression"
+      ],
+      "highlight": "HeadMem 只保存模型检索 head 的压缩 key，以 290× 低于 KV cache 的内存支持后续问题重读。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 9,
+        "innovation": 9,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.41395/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41446",
+      "title": "ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression",
+      "authors": [
+        "Choi, Daehyeon",
+        "Youn, Sangwoo",
+        "Park, Chanho",
+        "Kim, Jaihoon",
+        "Lee, Phillip Y.",
+        "Lee, Byung-Kwan",
+        "Sung, Minhyuk"
+      ],
+      "submitted": "2026-11-30",
+      "v1_utc": "2026-11-30T15:48:18+00:00",
+      "v1_local": "2026-11-30T23:48:18+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41446",
+      "keywords": [
+        "KV cache compression",
+        "model compression"
+      ],
+      "highlight": "ReSQue 学习一组可复用 query 来近似未来问题的 oracle attention，从而在问题未知时保留高价值 key。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-11/other/2611.41446/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    }
+  ]
+}

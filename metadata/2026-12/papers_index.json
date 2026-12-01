@@ -1,0 +1,420 @@
+{
+  "collection_date": "2026-12-01",
+  "run_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "date_range": "2026-11-29 ~ 2026-12-01",
+  "query_window": [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "daily_raw_relevant_counts": {
+    "2026-12-01": 8
+  },
+  "query_keywords": [
+    "quantization",
+    "quantize",
+    "low-bit",
+    "model compression",
+    "compress",
+    "pruning",
+    "sparsity",
+    "knowledge distillation",
+    "distill",
+    "teacher/student",
+    "KV cache compression",
+    "mixed precision",
+    "GPTQ",
+    "AWQ"
+  ],
+  "source": "arxiv.org official HTML new/recent/abs/full text; no arXiv official API",
+  "source_categories": [
+    "cs.LG",
+    "cs.CL",
+    "cs.CV",
+    "cs.AI",
+    "cs.AR"
+  ],
+  "new_page_displayed_totals": {
+    "cs.LG": {
+      "new": 282,
+      "cross": 273,
+      "replacement": 305,
+      "total": 860
+    },
+    "cs.CL": {
+      "new": 142,
+      "cross": 78,
+      "replacement": 124,
+      "total": 344
+    },
+    "cs.CV": {
+      "new": 493,
+      "cross": 83,
+      "replacement": 202,
+      "total": 778
+    },
+    "cs.AI": {
+      "new": 208,
+      "cross": 392,
+      "replacement": 272,
+      "total": 872
+    },
+    "cs.AR": {
+      "new": 30,
+      "cross": 8,
+      "replacement": 11,
+      "total": 49
+    }
+  },
+  "recent_coverage": {
+    "note": "recent 列表中窗口目标组（Tue 2026-12-01 / Mon 2026-11-30）完整覆盖；窗口外分组作为阳性对照可见",
+    "cs.LG": "recent total 1884, groups Tue 555/Mon 394 fully covered",
+    "cs.CL": "recent total 854, groups Tue 220/Mon 188 fully covered",
+    "cs.CV": "recent shown 2070 (show=2000 truncated page); target groups Tue 576/576, Mon 410/410 fully covered",
+    "cs.AI": "recent shown 2043 (show=2000 truncated page); target groups Tue 600/600, Mon 410/410 fully covered",
+    "cs.AR": "recent total 123, groups Tue 38/Mon 20 fully covered"
+  },
+  "abs_fetch": {
+    "fetched": 2549,
+    "failed": 0
+  },
+  "window_v1_counts": {
+    "2026-11-29": 322,
+    "2026-11-30": 598,
+    "2026-12-01": 134
+  },
+  "broad_keyword_candidates": 612,
+  "semantic_relevant_total": 47,
+  "total_papers": 8,
+  "new_papers_count": 8,
+  "category_counts": {
+    "other": 5,
+    "knowledge_distillation": 2,
+    "pruning": 1
+  },
+  "dedup_source_branch_count": 57,
+  "dedup_source_branches": [
+    "feature/arxiv-daily-2026-07-29",
+    "feature/arxiv-daily-2026-07-30",
+    "feature/arxiv-daily-2026-07-31",
+    "feature/arxiv-daily-2026-08-01",
+    "feature/arxiv-daily-2026-08-02",
+    "feature/arxiv-daily-2026-08-03",
+    "feature/arxiv-daily-2026-08-04",
+    "feature/arxiv-daily-2026-08-05",
+    "feature/arxiv-daily-2026-08-06",
+    "feature/arxiv-daily-2026-08-07",
+    "feature/arxiv-daily-2026-08-08",
+    "feature/arxiv-daily-2026-08-10",
+    "feature/arxiv-daily-2026-08-12",
+    "feature/arxiv-daily-2026-08-14",
+    "feature/arxiv-daily-2026-08-15",
+    "feature/arxiv-daily-2026-08-16",
+    "feature/arxiv-daily-2026-08-17",
+    "feature/arxiv-daily-2026-08-18",
+    "feature/arxiv-daily-2026-08-19",
+    "feature/arxiv-daily-2026-08-20",
+    "feature/arxiv-daily-2026-08-21",
+    "feature/arxiv-daily-2026-08-22",
+    "feature/arxiv-daily-2026-08-23",
+    "feature/arxiv-daily-2026-08-24",
+    "feature/arxiv-daily-2026-08-25",
+    "feature/arxiv-daily-2026-08-26",
+    "feature/arxiv-daily-2026-08-27",
+    "feature/arxiv-daily-2026-08-28",
+    "feature/arxiv-daily-2026-08-29",
+    "feature/arxiv-daily-2026-08-30",
+    "feature/arxiv-daily-2026-08-31",
+    "feature/arxiv-daily-2026-09-01",
+    "feature/arxiv-daily-2026-09-02",
+    "feature/arxiv-daily-2026-09-03",
+    "feature/arxiv-daily-2026-09-04",
+    "feature/arxiv-daily-2026-09-05",
+    "feature/arxiv-daily-2026-09-06",
+    "feature/arxiv-daily-2026-09-07",
+    "feature/arxiv-daily-2026-09-08",
+    "feature/arxiv-daily-2026-09-09",
+    "feature/arxiv-daily-2026-09-14",
+    "feature/arxiv-daily-2026-09-15",
+    "feature/arxiv-daily-2026-09-21",
+    "feature/arxiv-daily-2026-09-22",
+    "feature/arxiv-daily-2026-09-29",
+    "feature/arxiv-daily-2026-10-12",
+    "feature/arxiv-daily-2026-10-13",
+    "feature/arxiv-daily-2026-10-14",
+    "feature/arxiv-daily-2026-10-19",
+    "feature/arxiv-daily-2026-10-20",
+    "feature/arxiv-daily-2026-10-27",
+    "feature/arxiv-daily-2026-11-02",
+    "feature/arxiv-daily-2026-11-03",
+    "feature/arxiv-daily-2026-11-09",
+    "feature/arxiv-daily-2026-11-24",
+    "feature/arxiv-daily-2026-11-30",
+    "feature/arxiv-daily-2026-12-01"
+  ],
+  "historical_analyzed_ids_count": 639,
+  "historical_metadata_ids_count": 642,
+  "historical_metadata_only_not_analyzed_count": 3,
+  "excluded_duplicate_ids": [],
+  "historical_duplicate_count": 0,
+  "final_historical_intersection": [],
+  "papers": [
+    {
+      "id": "2611.41489",
+      "title": "DINO-WAM: What Matters for Compact World-Action Learning in Visual Feature Space",
+      "authors": [
+        "Soleymanzadeh, Davood",
+        "Wang, Zuoxu",
+        "Zhang, Zhiyuan",
+        "Fan, Zhiwen",
+        "She, Yu",
+        "Liang, Xiao",
+        "Zheng, Minghui"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T16:04:03+00:00",
+      "v1_local": "2026-12-01T00:04:03+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41489",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "DINO-WAM 以 0.4B 参数、无 embodied pretraining，在视觉特征空间联合学习动作和未来特征，达到高 LIBERO 成功率。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-12/other/2611.41489/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41533",
+      "title": "OOD Generalization using Confidence Aware Multi-Teacher Knowledge Distillation",
+      "authors": [
+        "Hashmat, Abdullah"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T16:17:21+00:00",
+      "v1_local": "2026-12-01T00:17:21+08:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.41533",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "用分别偏向 texture、shape 等视觉线索的多个教师训练 compact student，使其在 cue-conflict 与分布偏移下更均衡。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 7,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-12/knowledge_distillation/2611.41533/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41600",
+      "title": "FlowStride: Few-Step Flow Matching Policies for Distilling Multi-Gait Humanoid Locomotion",
+      "authors": [
+        "Williams, Savio",
+        "Ramesh, Siddhanth",
+        "Visser, Daan"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T16:45:15+00:00",
+      "v1_local": "2026-12-01T00:45:15+08:00",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "field_category": "knowledge_distillation",
+      "url": "https://arxiv.org/abs/2611.41600",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "highlight": "FlowStride 用确定性 ODE 的少量 Euler steps 把快慢两种专家 gait 蒸到一个条件策略中，显著减少控制 FLOPs。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-12/knowledge_distillation/2611.41600/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41720",
+      "title": "Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models",
+      "authors": [
+        "Xie, Shuxiao",
+        "Xie, Shuyang",
+        "Ran, Dezhi",
+        "Yang, Wei",
+        "Xie, Tao"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T17:42:25+00:00",
+      "v1_local": "2026-12-01T01:42:25+08:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41720",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "统一复现八种 PIC 方法后，提出 standalone offset、固定文本编译和 mean-change propagation 三步修复，在 20% recompute 下改善大多数配置。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 6,
+        "innovation": 8,
+        "reproducibility": 8
+      },
+      "analysis_path": "papers/2026-12/other/2611.41720/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41748",
+      "title": "StairDrop: Hierarchical Token Dropping for Diffusion Transformers",
+      "authors": [
+        "Qian, Bingshuo",
+        "Li, Zeyu Michael",
+        "Liu, Jiayin",
+        "Cheng, Xiang"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T17:55:42+00:00",
+      "v1_local": "2026-12-01T01:55:42+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "pruning",
+      "url": "https://arxiv.org/abs/2611.41748",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "StairDrop 让 token 参与数沿深度逐级收缩再在输出侧逐级恢复，以一半 SPRINT 训练计算达到同等 FID。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 8,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-12/pruning/2611.41748/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41777",
+      "title": "From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs",
+      "authors": [
+        "Li, Jiaqi",
+        "Wang, Guangming",
+        "Zheng, Shuntian",
+        "Lu, Xiaoman",
+        "Pham, Hoang Hai",
+        "Zhang, Shuyan",
+        "Wen, Yue",
+        "Shen, Yixian",
+        "Chen, Yongbo",
+        "Gu, Sai",
+        "Wang, Hesheng",
+        "Guan, Yu"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T18:12:27+00:00",
+      "v1_local": "2026-12-01T02:12:27+08:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41777",
+      "keywords": [
+        "model compression"
+      ],
+      "highlight": "CoverFold 保护时间变化并折叠相似证据，TEC 再通过 frozen LLM 的 timestamp attention pathway 将丢弃细节写入 timestamp。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 9,
+        "reproducibility": 6
+      },
+      "analysis_path": "papers/2026-12/other/2611.41777/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41819",
+      "title": "Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference",
+      "authors": [
+        "Zaccone, Riccardo",
+        "Trost, Avi",
+        "Bravo, Martín",
+        "Xu, Xinyang",
+        "Yun, Alexander",
+        "Sala, Frederic",
+        "Masone, Carlo",
+        "Laskaridis, Stefanos",
+        "Horváth, Samuel"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T18:26:55+00:00",
+      "v1_local": "2026-12-01T02:26:55+08:00",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41819",
+      "keywords": [
+        "KV cache compression"
+      ],
+      "highlight": "用 block-triangular maps 保证小宽度子模型输出是大模型的前缀，实现可复用 KV cache 的宽度渐进推理。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 7,
+        "innovation": 9,
+        "reproducibility": 7
+      },
+      "analysis_path": "papers/2026-12/other/2611.41819/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    },
+    {
+      "id": "2611.41874",
+      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "authors": [
+        "Krause, Ben"
+      ],
+      "submitted": "2026-12-01",
+      "v1_utc": "2026-11-30T18:49:24+00:00",
+      "v1_local": "2026-12-01T02:49:24+08:00",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "field_category": "other",
+      "url": "https://arxiv.org/abs/2611.41874",
+      "keywords": [
+        "compress"
+      ],
+      "highlight": "Millie 2 通过 expert residency 预测、Residency-Biased Attention 和共享 scale 训练，让 177B、百万上下文模型在 12GB 手机上运行。",
+      "scores": {
+        "precision_effect": 8,
+        "compression_ratio": 10,
+        "innovation": 9,
+        "reproducibility": 4
+      },
+      "analysis_path": "papers/2026-12/other/2611.41874/tech_analysis.md",
+      "evidence": "arXiv abstract + Submission history(v1) + official HTML/PDF full text"
+    }
+  ]
+}
