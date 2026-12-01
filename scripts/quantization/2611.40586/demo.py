@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2611.40586 — SelfQuant 复现。
+"""2611.40586 — SelfQuant numerical diagnostic.
 
-论文要点：模型自身生成混合精度搜索信号——以固定 byte 预算为硬约束，
-用量化前后输出的 KL 散度作为层敏感度代理，贪心地在各层间分配
-{2,4,8} bit 位宽，无需人工指定的混合精度方案。
-
-本 demo 在 6 层合成权重上执行 byte-budget 贪心位宽分配。
+Audit 2026-12-02: 不一致. See README for formula corrections and
+unimplemented paper steps. Qwen mode is not full paper reproduction.
 """
 import argparse
 import sys
@@ -25,25 +22,27 @@ def layer_kl(w, x, bits):
 def greedy_alloc(layers, acts, budget_bytes):
     """从全 2bit 起步，按 KL-per-byte 收益贪心升级位宽，直至预算耗尽。"""
     alloc = [2] * len(layers)
-    bytes_now = [w.size * a // 8 for w, a in zip(layers, alloc)]
+    bytes_now = [(w.size * a + 7) // 8 for w, a in zip(layers, alloc)]
     used = sum(bytes_now)
+    if used > budget_bytes:
+        raise ValueError("infeasible byte budget")
     while True:
         best_gain, best_i = None, -1
         for i, (w, x, a) in enumerate(zip(layers, acts, alloc)):
             nxt = {2: 4, 4: 8, 8: None}[a]
             if nxt is None:
                 continue
-            extra = w.size * (nxt - a) // 8
+            extra = (w.size*nxt+7)//8 - (w.size*a+7)//8
             if used + extra > budget_bytes:
                 continue
             gain = layer_kl(w, x, a) - layer_kl(w, x, nxt)  # KL 下降量
             score = gain / max(extra, 1)
-            if best_gain is None or score > best_gain:
+            if score > 0 and (best_gain is None or score > best_gain):
                 best_gain, best_i = score, i
         if best_i < 0:
             break
         old = alloc[best_i]
-        used += layers[best_i].size * ({2: 4, 4: 8}[old] - old) // 8
+        used += (layers[best_i].size*{2: 4, 4: 8}[old]+7)//8 - (layers[best_i].size*old+7)//8
         alloc[best_i] = {2: 4, 4: 8}[old]
     return alloc, used
 
@@ -62,7 +61,7 @@ def run_synthetic():
     # uniform 基线：能放进预算的最高统一位宽
     uniform = None
     for ub in (8, 4, 2):
-        ub_bytes = sum(w.size * ub // 8 for w in layers)
+        ub_bytes = sum((w.size * ub + 7) // 8 for w in layers)
         if ub_bytes <= budget:
             uniform = [ub] * len(layers)
             break
@@ -74,18 +73,7 @@ def run_synthetic():
 
 
 def run_qwen():
-    ok, payload = qc.try_load_qwen()
-    if not ok:
-        print("QWEN_BLOCKED:", payload)
-        return {"qwen": "blocked"}
-    mdl = payload["model"]
-    import torch
-    ws = [p.detach().float().cpu().numpy() for n, p in mdl.named_parameters() if p.dim() == 2][:3]
-    acts = [qc.make_calib_acts(32, w.shape[0], seed=i) for i, w in enumerate(ws)]
-    budget = int(sum(w.size * 2 for w in ws) * 0.4)
-    alloc, used = greedy_alloc(ws, acts, budget)
-    print(f"qwen greedy_alloc={alloc}, budget={budget}B used={used}B")
-    return {"qwen": "ok"}
+    return qc.run_model_validation(Path(__file__).parent.name, globals())
 
 
 def main():

@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2611.39032 — Reducing Memory Traffic in FP4 LLM Training 复现。
+"""2611.39032 — Reducing Memory Traffic in FP4 LLM Training numerical diagnostic.
 
-论文要点：在 producer 处就地 FP4 量化、consumer 处反量化，梯度/优化器状态
-以 FP32 寄存器式累加，并用 two-microbatch 窗口限制 FP4 shadow 的生命周期，
-从而在不破坏收敛的前提下显著降低训练显存流量。
-
-本 demo 用两层 MLP 模拟 FP32 参考训练 vs producer-local FP4 训练。
+Audit 2026-12-02: 部分一致. See README for formula corrections and
+unimplemented paper steps. Qwen mode is not full paper reproduction.
 """
 import argparse
 import sys
@@ -25,21 +22,22 @@ def forward_fp32(w1, w2, x):
 def train_fp4(w1, w2, x, y, lr=1e-3, microbatches=2):
     """producer-local FP4：前向用 FP32 主权重；反向所需激活在 producer 处
     FP4 存储、consumer 处 dequant（FP4 shadow 仅存活于 microbatch 窗口内）；
-    梯度以 FP64(=FP32 寄存器近似)累加。"""
+    梯度以 FP32 数组累加；不模拟硬件寄存器或历史尺度。"""
     n = len(x)
-    mb = n // microbatches
-    g1 = np.zeros_like(w1)
-    g2 = np.zeros_like(w2)
-    for k in range(microbatches):
-        xs, ys = x[k * mb : (k + 1) * mb], y[k * mb : (k + 1) * mb]
+    g1 = np.zeros_like(w1,dtype=np.float32)
+    g2 = np.zeros_like(w2,dtype=np.float32)
+    if not 1 <= microbatches <= n:
+        raise ValueError("invalid microbatch count")
+    for indices in np.array_split(np.arange(n),microbatches):
+        xs, ys = x[indices], y[indices]
         h = np.maximum(xs @ w1, 0)
         hq, _ = qc.fp4_quant_dequant(h)  # producer-local FP4 shadow（仅窗口内存在）
-        out = hq @ w2
-        d = out - ys
-        g2 += hq.T @ d / n  # 反向复用 FP4 激活（与参考同样按全 batch 归一）
+        out = h @ w2
+        d = qc.fp4_quant_dequant(out - ys)[0]
+        g2 += (hq.T @ d / n).astype(np.float32)  # 反向复用 FP4 激活（与参考同样按全 batch 归一）
         dh = d @ w2.T
         dh[xs @ w1 <= 0] = 0
-        g1 += xs.T @ dh / n
+        g1 += (xs.T @ qc.fp4_quant_dequant(dh)[0] / n).astype(np.float32)
     w1 -= lr * g1
     w2 -= lr * g2
     return w1, w2, g1, g2
@@ -70,19 +68,7 @@ def run_synthetic():
 
 
 def run_qwen():
-    ok, payload = qc.try_load_qwen()
-    if not ok:
-        print("QWEN_BLOCKED:", payload)
-        return {"qwen": "blocked"}
-    mdl = payload["model"]
-    import torch
-    for n, p in mdl.named_parameters():
-        if p.dim() == 2:
-            w = p.detach().float().cpu().numpy()
-            wq, _ = qc.fp4_quant_dequant(w)
-            print(f"qwen {n} fp4_rel_err={qc.rel_err(w, wq):.5f}")
-            break
-    return {"qwen": "ok"}
+    return qc.run_model_validation(Path(__file__).parent.name, globals())
 
 
 def main():

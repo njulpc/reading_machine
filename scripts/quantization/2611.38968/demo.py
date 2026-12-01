@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2611.38968 — Joint KV-Cache and Recurrent-State Quantization 复现。
+"""2611.38968 — Joint KV-Cache and Recurrent-State Quantization numerical diagnostic.
 
-论文要点：在同一内存预算下联合分配 KV cache 与 recurrent state 的量化位宽；
-误差弱耦合假设下分别标定二者敏感度，并用误差反馈(error feedback)抑制
-state 舍入误差在长序列上的累积。
-
-兼容说明：Qwen3-0.6B 为稠密(full attention)模型，无 recurrent state。
-本 demo 在 synthetic 模式下用张量代理模拟 KV/state 联合预算分配；
-qwen 模式对真实 KV 投影权重执行论文的联合位宽分配逻辑（state 部分以
-第二 KV 张量代理），不声称复现 hybrid 模型的 state 语义。
+Audit 2026-12-02: 部分一致. See README for formula corrections and
+unimplemented paper steps. Qwen mode is not full paper reproduction.
 """
 import argparse
 import sys
@@ -22,7 +16,7 @@ import qwen3_common as qc
 
 def proxy_err(t, bits):
     """量化到 bits 位时的归一化重建误差（敏感度代理）。"""
-    dq, _ = qc.quant_tensor_rtn(t, bits)
+    dq, _, _ = qc.quant_rtn_group(t, bits, 128)
     return qc.rel_err(t, dq)
 
 
@@ -39,6 +33,8 @@ def allocate_budget(kv, state, budget_bits=10):
             e = proxy_err(kv, kb) + proxy_err(state, sb)
             if best is None or e < best[0]:
                 best = (e, kb, sb)
+    if best is None:
+        raise ValueError("infeasible memory budget")
     return best[1], best[2], best[0]
 
 
@@ -51,11 +47,11 @@ def quantize_state_with_error_feedback(seq_deltas, bits=4, use_ef=True):
         ref = ref + d
         s = s + d
         if use_ef:
-            q = qc.quant_tensor_rtn(s + ef, bits)[0]
+            q = qc.quant_rtn_group(s + ef, bits, s.shape[-1])[0]
             ef = (s + ef) - q
             s = q
         else:
-            s = qc.quant_tensor_rtn(s, bits)[0]
+            s = qc.quant_rtn_group(s, bits, s.shape[-1])[0]
     return qc.rel_err(ref, s)
 
 
@@ -74,23 +70,7 @@ def run_synthetic():
 
 
 def run_qwen():
-    ok, payload = qc.try_load_qwen()
-    if not ok:
-        print("QWEN_BLOCKED:", payload)
-        return {"qwen": "blocked"}
-    mdl = payload["model"]
-    import torch
-    wk = wv = None
-    for n, p in mdl.named_parameters():
-        if p.dim() == 2 and "k_proj" in n:
-            wk = p.detach().float().cpu().numpy()
-        if p.dim() == 2 and "v_proj" in n:
-            wv = p.detach().float().cpu().numpy()
-        if wk is not None and wv is not None:
-            break
-    kb, sb, err = allocate_budget(wk, wv, budget_bits=10)
-    print(f"qwen k_proj/v_proj budget=10 -> k_bits={kb}, v_bits={sb}, proxy_err={err:.5f}")
-    return {"qwen": "ok", "k_bits": kb, "v_bits": sb}
+    return qc.run_model_validation(Path(__file__).parent.name, globals())
 
 
 def main():

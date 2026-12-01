@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2611.39696 — DIAPASON 复现。
+"""2611.39696 — DIAPASON numerical diagnostic.
 
-论文要点：自蒸馏式 QAT——量化学生直接从自身全精度副本（teacher 即
-未量化模型）蒸馏，无需外部教师；用 STE(straight-through estimator)
-让量化感知参数在蒸馏损失下微调，弥合 PTQ 的精度落差。
-
-实现说明：小规模 NumPy 版本采用 LSQ 式可学习 group scale + STE rounding
-直传做自蒸馏（蒸馏目标为 FP 模型输出）。该形式与论文的“量化感知微调 +
-自蒸馏”目标一致，但用 scale 参数化替代全权重微调以保证小张量上的稳定收敛，
-两者差异在 README 中如实记录。
+Audit 2026-12-02: 不一致. See README for formula corrections and
+unimplemented paper steps. Qwen mode is not full paper reproduction.
 """
 import argparse
 import sys
@@ -30,22 +24,24 @@ def qat_self_distill(w_fp, x, bits=4, group=32, iters=800, lr=1e-3):
     qmax = 2 ** (bits - 1) - 1
     d = w_fp.shape[0]
     group = min(group, w_fp.shape[1])  # 小矩阵时收缩 group 避免 reshape 失败
-    groups = w_fp.reshape(d, -1, group)
+    cols=w_fp.shape[1]
+    pad=(-cols)%group
+    groups = np.pad(w_fp,((0,0),(0,pad))).reshape(d,-1,group)
     target = x @ w_fp
     s = np.maximum(np.abs(groups).max(axis=-1, keepdims=True) / qmax, 1e-8)
     losses = []
     for it in range(iters):
         wn = groups / s
         q = np.clip(np.round(wn), -qmax - 1, qmax)
-        wq = (s * q).reshape(d, d)
+        wq = (s * q).reshape(d, -1)[:,:cols]
         err = x @ wq - target
         losses.append(float(np.mean(err ** 2)))
-        g_wq = (2.0 / err.size * (x.T @ err)).reshape(d, -1, group)
+        g_wq = np.pad(2.0 / err.size * (x.T @ err),((0,0),(0,pad))).reshape(d,-1,group)
         grad_s = np.where(wn < -qmax - 1, -(qmax + 1),
                           np.where(wn > qmax, qmax, np.round(wn) - wn))
         g_s = np.sum(g_wq * grad_s, axis=-1, keepdims=True)
         s = np.maximum(s - lr * g_s, 1e-8)
-    wq = (s * np.clip(np.round(groups / s), -qmax - 1, qmax)).reshape(d, d)
+    wq = (s * np.clip(np.round(groups / s), -qmax - 1, qmax)).reshape(d,-1)[:,:cols]
     return wq, losses
 
 
@@ -64,20 +60,7 @@ def run_synthetic():
 
 
 def run_qwen():
-    ok, payload = qc.try_load_qwen()
-    if not ok:
-        print("QWEN_BLOCKED:", payload)
-        return {"qwen": "blocked"}
-    mdl = payload["model"]
-    import torch
-    for n, p in mdl.named_parameters():
-        if p.dim() == 2:
-            w = p.detach().float().cpu().numpy()
-            x = qc.make_calib_acts(32, w.shape[0], seed=0)
-            wq, losses = qat_self_distill(w, x, bits=4, group=64, iters=200)
-            print(f"qwen {n} qat_out_err={qc.rel_err(x @ w, x @ wq):.5f}, loss {losses[0]:.2e}->{losses[-1]:.2e}")
-            break
-    return {"qwen": "ok"}
+    return qc.run_model_validation(Path(__file__).parent.name, globals())
 
 
 def main():

@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2611.39144 — ZenMargin: Margin-Refined Two-Limb FP4 Attention 复现。
+"""2611.39144 — ZenMargin numerical diagnostic.
 
-论文要点：对 key 做 causal centering 与轻量 Hadamard 平滑；把 KV pair 拆成
-primary FP4 + residual FP4 两个 limb；online margin gate 只对近峰(near-peak)
-score 块读取 residual，从而在无需 FP16 备份的情况下保住检索 margin。
-
-本 demo 用合成 Q/K 验证：uniform FP4 vs two-limb 门控 FP4 的 top-1 检索命中率。
+Audit 2026-12-02: 部分一致. See README for formula corrections and
+unimplemented paper steps. Qwen mode is not full paper reproduction.
 """
 import argparse
 import sys
@@ -18,10 +15,9 @@ import qwen3_common as qc
 
 
 def causal_center(k):
-    """因果中心化：减去 key 的因果累计均值（不偷看未来 token）。"""
-    cums = np.cumsum(k, axis=0)
-    cnt = np.arange(1, len(k) + 1)[:, None]
-    return k - cums / cnt
+    """固定已完成前缀的共同均值平移；只用于前缀之后的查询。"""
+    # This helper serves queries AFTER this prefix; one common shift preserves softmax.
+    return k - np.mean(k[:min(len(k),2048)],axis=0,keepdims=True)
 
 
 def quant_kv_uniform_fp4(k, v):
@@ -57,35 +53,28 @@ def run_synthetic():
     k_ref = kh
     kq_u, _ = quant_kv_uniform_fp4(kh, v)
     kp, kr, _, _ = quant_kv_two_limb(kh, v)
-    # margin gate：score 近峰（top 附近）的 token 使用 residual limb
-    s_primary = q @ kp.T
-    near = np.abs(s_primary - s_primary.max(axis=1, keepdims=True)) < 0.15
-    k_gated = kp.copy()
-    row_idx = np.where(near.any(axis=0))[0]
-    k_gated[row_idx] = kp[row_idx] + kr[row_idx]
-    m_u = top1_match(q, k_ref, kq_u)
-    m_g = top1_match(q, k_ref, k_gated)
-    residual_frac = len(row_idx) / T
-    print(f"top1_match_uniform_fp4={m_u:.3f}, top1_match_two_limb_gated={m_g:.3f}")
-    print(f"residual_limb_blocks={residual_frac:.3f} (primary 覆盖其余块)")
-    print(f"memory_ratio_vs_bf16={(4 + 4 * residual_frac) / 16:.3f}")
+    qh=qc.apply_hadamard(q)
+    qp,qr,_=qc.fp4_two_limb(qh)
+    sp=qp@kp.T/np.sqrt(d)
+    scores=sp.copy(); running=np.full(len(q),-np.inf); flags=[]
+    for start in range(0,T,64):
+        stop=min(start+64,T)
+        peak=sp[:,start:stop].max(1); running=np.maximum(running,peak)
+        near=peak>=running-1.0
+        scores[near,start:stop]+=(qr[near]@kp[start:stop].T+qp[near]@kr[start:stop].T)/np.sqrt(d)
+        flags.append(near)
+    reference=qh@kh.T/np.sqrt(d)
+    m_u=float(np.mean(np.argmax(reference,1)==np.argmax(sp,1)))
+    m_g=float(np.mean(np.argmax(reference,1)==np.argmax(scores,1)))
+    residual_frac=float(np.mean(flags))
+    print(f"top1_match_primary={m_u:.3f}, top1_match_gated={m_g:.3f}")
+    print(f"refined_query_stages={residual_frac:.3f}; storage_two_limbs_bits=8 plus scales")
+    print("Gate affects bandwidth, not storage; sequential CPU reference, no CUDA timing")
     return {"uniform": m_u, "gated": m_g, "residual_frac": residual_frac}
 
 
 def run_qwen():
-    ok, payload = qc.try_load_qwen()
-    if not ok:
-        print("QWEN_BLOCKED:", payload)
-        return {"qwen": "blocked"}
-    mdl = payload["model"]
-    import torch
-    for n, p in mdl.named_parameters():
-        if p.dim() == 2 and "k_proj" in n:
-            w = p.detach().float().cpu().numpy()
-            kp, kr, _ = qc.fp4_two_limb(w)
-            print(f"qwen {n} primary_err={qc.rel_err(w, kp):.5f} two_limb_err={qc.rel_err(w, kp + kr):.6f}")
-            break
-    return {"qwen": "ok"}
+    return qc.run_model_validation(Path(__file__).parent.name, globals())
 
 
 def main():

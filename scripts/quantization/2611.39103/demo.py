@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2611.39103 — ReCoNav 复现。
+"""2611.39103 — ReCoNav numerical diagnostic.
 
-论文要点：低比特 backbone 之上，用 activation-weighted SVD 计算低秩补偿项，
-并用不确定性触发器（entropy over softmax 输出）决定哪些样本需要
-补偿路径，从而把额外计算花在真正困难的输入上。
-
-本 demo：W4 RTN 主干 + 激活加权低秩补偿 + 不确定性触发。
+Audit 2026-12-02: 部分一致. See README for formula corrections and
+unimplemented paper steps. Qwen mode is not full paper reproduction.
 """
 import argparse
 import sys
@@ -18,14 +15,17 @@ import qwen3_common as qc
 
 
 def activation_weighted_compensation(w, x, bits=4, rank=8):
-    """对 W4 残差做激活加权低秩补偿：残差投影到激活协方差主方向。"""
-    dq, _, _ = qc.quant_rtn_group(w, bits=bits, group_size=64)
+    """对激活加权W4残差做截断SVD，再映回权重空间。"""
+    dq = qc.quant_rtn_group(w.T, bits=bits, group_size=128)[0].T
     residual = w - dq
-    cov = x.T @ x / len(x)  # 激活二阶统计（加权方向）
-    evals, evecs = np.linalg.eigh(cov)
-    top = evecs[:, -rank:]
-    comp = (top.T @ residual)  # 残差在激活主方向上的投影
-    w_comp = dq + top @ comp
+    _, values, vt = np.linalg.svd(x, full_matrices=False)
+    keep = values > max(values[0]*1e-5, 1e-12)
+    values, vt = values[keep][:1024], vt[keep][:1024]
+    weighted = values[:,None] * (vt @ residual)
+    u, sig, v = np.linalg.svd(weighted, full_matrices=False)
+    r=min(rank,len(sig))
+    comp = (vt.T / values) @ ((u[:,:r]*sig[:r]) @ v[:r])
+    w_comp = dq + comp
     return dq, w_comp
 
 
@@ -59,20 +59,7 @@ def run_synthetic():
 
 
 def run_qwen():
-    ok, payload = qc.try_load_qwen()
-    if not ok:
-        print("QWEN_BLOCKED:", payload)
-        return {"qwen": "blocked"}
-    mdl = payload["model"]
-    import torch
-    for n, p in mdl.named_parameters():
-        if p.dim() == 2:
-            w = p.detach().float().cpu().numpy()
-            x = qc.make_calib_acts(32, w.shape[0], seed=0)
-            dq, wc = activation_weighted_compensation(w, x)
-            print(f"qwen {n} w4_err={qc.rel_err(w, dq):.5f} comp_err={qc.rel_err(w, wc):.5f}")
-            break
-    return {"qwen": "ok"}
+    return qc.run_model_validation(Path(__file__).parent.name, globals())
 
 
 def main():
