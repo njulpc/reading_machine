@@ -1,0 +1,1238 @@
+{
+  "collection_date": "2026-12-04",
+  "query_window": "2026-12-01..2026-12-03",
+  "date_range": "2026-12-01 ~ 2026-12-03",
+  "query_keywords": [
+    "quantization",
+    "quantize",
+    "low-bit",
+    "model compression",
+    "compress",
+    "pruning",
+    "sparsity",
+    "knowledge distillation",
+    "distill",
+    "KV cache compression",
+    "mixed precision",
+    "GPTQ",
+    "AWQ"
+  ],
+  "source": "arxiv.org HTML (cs.LG/CL/CV/AI/AR new+recent)",
+  "total_papers": 35,
+  "new_papers_count": 35,
+  "dedup_source_branches": [
+    "feature/arxiv-daily-2026-07-29",
+    "feature/arxiv-daily-2026-07-30",
+    "feature/arxiv-daily-2026-07-31",
+    "feature/arxiv-daily-2026-08-01",
+    "feature/arxiv-daily-2026-08-02",
+    "feature/arxiv-daily-2026-08-03",
+    "feature/arxiv-daily-2026-08-04",
+    "feature/arxiv-daily-2026-08-05",
+    "feature/arxiv-daily-2026-08-06",
+    "feature/arxiv-daily-2026-08-07",
+    "feature/arxiv-daily-2026-08-08",
+    "feature/arxiv-daily-2026-08-10",
+    "feature/arxiv-daily-2026-08-12",
+    "feature/arxiv-daily-2026-08-14",
+    "feature/arxiv-daily-2026-08-15",
+    "feature/arxiv-daily-2026-08-16",
+    "feature/arxiv-daily-2026-08-17",
+    "feature/arxiv-daily-2026-08-18",
+    "feature/arxiv-daily-2026-08-19",
+    "feature/arxiv-daily-2026-08-20",
+    "feature/arxiv-daily-2026-08-21",
+    "feature/arxiv-daily-2026-08-22",
+    "feature/arxiv-daily-2026-08-23",
+    "feature/arxiv-daily-2026-08-24",
+    "feature/arxiv-daily-2026-08-25",
+    "feature/arxiv-daily-2026-08-26",
+    "feature/arxiv-daily-2026-08-27",
+    "feature/arxiv-daily-2026-08-28",
+    "feature/arxiv-daily-2026-08-29",
+    "feature/arxiv-daily-2026-08-30",
+    "feature/arxiv-daily-2026-08-31",
+    "feature/arxiv-daily-2026-09-01",
+    "feature/arxiv-daily-2026-09-02",
+    "feature/arxiv-daily-2026-09-03",
+    "feature/arxiv-daily-2026-09-04",
+    "feature/arxiv-daily-2026-09-05",
+    "feature/arxiv-daily-2026-09-06",
+    "feature/arxiv-daily-2026-09-07",
+    "feature/arxiv-daily-2026-09-08",
+    "feature/arxiv-daily-2026-09-09",
+    "feature/arxiv-daily-2026-09-14",
+    "feature/arxiv-daily-2026-09-15",
+    "feature/arxiv-daily-2026-09-21",
+    "feature/arxiv-daily-2026-09-22",
+    "feature/arxiv-daily-2026-09-29",
+    "feature/arxiv-daily-2026-10-12",
+    "feature/arxiv-daily-2026-10-13",
+    "feature/arxiv-daily-2026-10-14",
+    "feature/arxiv-daily-2026-10-19",
+    "feature/arxiv-daily-2026-10-20",
+    "feature/arxiv-daily-2026-10-27",
+    "feature/arxiv-daily-2026-11-02",
+    "feature/arxiv-daily-2026-11-03",
+    "feature/arxiv-daily-2026-11-09",
+    "feature/arxiv-daily-2026-11-24",
+    "feature/arxiv-daily-2026-11-30",
+    "feature/arxiv-daily-2026-12-01",
+    "feature/arxiv-daily-2026-12-02",
+    "feature/arxiv-daily-2026-12-03"
+  ],
+  "historical_analyzed_ids_count": 747,
+  "excluded_duplicate_ids": [
+    {
+      "id": "2611.41748",
+      "branches": [
+        "feature/arxiv-daily-2026-12-02"
+      ]
+    },
+    {
+      "id": "2611.41777",
+      "branches": [
+        "feature/arxiv-daily-2026-12-02"
+      ]
+    },
+    {
+      "id": "2611.41874",
+      "branches": [
+        "feature/arxiv-daily-2026-12-02"
+      ]
+    },
+    {
+      "id": "2612.00256",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00324",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00550",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00568",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00664",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00825",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00844",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00909",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00941",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.00946",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01009",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01083",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01105",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01154",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01177",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01178",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01194",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01198",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01233",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01288",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01314",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01353",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01389",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01483",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01664",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01720",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01722",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01766",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01782",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01812",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01823",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.01902",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02036",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02106",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02170",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02199",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02283",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02307",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    },
+    {
+      "id": "2612.02368",
+      "branches": [
+        "feature/arxiv-daily-2026-12-03"
+      ]
+    }
+  ],
+  "raw_relevant_per_day": {
+    "2026-12-01": 40,
+    "2026-12-02": 33,
+    "2026-12-03": 4
+  },
+  "papers": [
+    {
+      "id": "2612.01267",
+      "title": "How Do RNNs and Transformers Divide Labor in Hybrid Language Models?",
+      "authors": [
+        "Cheng, Ke",
+        "Xu, Xin",
+        "Chen, Yixiao",
+        "Wang, Yuan",
+        "Liu, Yue",
+        "Zhang, Jun",
+        "Jiang, Jie",
+        "Lin, Zhouchen"
+      ],
+      "submitted": "2026-12-01",
+      "categories": [
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.01267",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.01267/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 9,
+        "innovation": 8,
+        "reproducibility": 7
+      }
+    },
+    {
+      "id": "2612.01468",
+      "title": "Pruning Redundant Literals in Tsetlin Machines via Minimal Co-Firing Clauses",
+      "authors": [
+        "Dumbre, Kunal",
+        "Shende, Mayur",
+        "Granmo, Ole-Christoffer",
+        "Jiao, Lei"
+      ],
+      "submitted": "2026-12-01",
+      "categories": [
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.01468",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.01468/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 8,
+        "innovation": 7,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.01891",
+      "title": "TranscribePsy-250M: Pareto-Optimal Multilingual Speech Recognition for On-Device Use",
+      "authors": [
+        "Liu, Tianchi",
+        "Moratelli, Nicholas",
+        "Zolfaghari, Mohammadreza",
+        "Hashmi, Khurram Azeem",
+        "Jain, Rishabh",
+        "Lu, Louis",
+        "Park, Chang Dae",
+        "Wei, Pengfei",
+        "Nazir, Amril"
+      ],
+      "submitted": "2026-12-01",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.SD"
+      ],
+      "url": "https://arxiv.org/abs/2612.01891",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.01891/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 8,
+        "innovation": 6,
+        "reproducibility": 8
+      }
+    },
+    {
+      "id": "2612.02359",
+      "title": "Ocula: Active Sparse Perception Makes Better Visual Encoders",
+      "authors": [
+        "Wu, Bixing",
+        "Yang, Chenghan",
+        "Yang, Lihe",
+        "Zhang, Yujia",
+        "Wu, Xiaoyang",
+        "Zhao, Hengshuang"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.02359",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.02359/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 8,
+        "innovation": 7,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.02686",
+      "title": "QUOTE: Query-Anchored Unbalanced Optimal Transport for Efficient Video Temporal Grounding",
+      "authors": [
+        "Yu, An",
+        "Tsai, Ting Yu",
+        "Lin, Yu-Fan",
+        "Zhang, Zhenfei",
+        "Ye, Felix X. -F.",
+        "Li, Xin",
+        "Chang, Ming-Ching"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.02686",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.02686/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 9,
+        "innovation": 8,
+        "reproducibility": 7
+      }
+    },
+    {
+      "id": "2612.02732",
+      "title": "HAViST: Heterogeneous Audio-Visual Spatial-Temporal Distillation",
+      "authors": [
+        "Li, Yifan",
+        "Mai, Zheda",
+        "Kong, Yu"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.02732",
+      "domain": "knowledge_distillation",
+      "analysis": "papers/2026-12/knowledge_distillation/2612.02732/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 8,
+        "innovation": 8,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.02762",
+      "title": "SparseGUI: Accelerating Long-Horizon GUI Agents with Learned Sparse Attention",
+      "authors": [
+        "Ma, Qianran",
+        "Liang, Xiao",
+        "Lu, Lu",
+        "Ungar, Lyle"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.02762",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.02762/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 8,
+        "innovation": 8,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.02787",
+      "title": "Frozen Vision-Language Models for Low-SWaP Spacecraft Inspection",
+      "authors": [
+        "Welsh, Nicholas A.",
+        "Shikhman, Lennon J.",
+        "White, Ryan T."
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "url": "https://arxiv.org/abs/2612.02787",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.02787/tech_analysis.md",
+      "scores": {
+        "accuracy": 6,
+        "compression": 6,
+        "innovation": 5,
+        "reproducibility": 7
+      }
+    },
+    {
+      "id": "2612.02850",
+      "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
+      "authors": [
+        "Babakhin, Yauhen",
+        "Cai, Jiarui",
+        "Ak, Ronay",
+        "Moreira, Gabriel",
+        "Raman, Vinay",
+        "Holworthy, Oliver",
+        "Osmulski, Radek",
+        "Liu, Bo",
+        "Oldridge, Even"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.02850",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.02850/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 8,
+        "innovation": 7,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.02857",
+      "title": "SnapRecall: Real-Time Video Understanding with Cumulative Memory Routing",
+      "authors": [
+        "Jung, Minjoon",
+        "Jeong, Geonhwa",
+        "Torresani, Lorenzo"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.02857",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.02857/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 8,
+        "innovation": 7,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.02863",
+      "title": "Remembering What Matters: Balanced Memory for Ultra-Long Streaming Videos",
+      "authors": [
+        "Azad, Shehreen",
+        "Zhou, Mo",
+        "Lu, Shan",
+        "Wang, Wei",
+        "Vesdapunt, Noranart",
+        "Sundar, Sowndarya",
+        "Thomas, Jim",
+        "Fu, Kah Kuen"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.02863",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.02863/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.02892",
+      "title": "AdaOPD: Mitigating Language-Style Gap in On-Policy Distillation for Medical VLM Post-Training",
+      "authors": [
+        "Wan, Cheng",
+        "Li, Chenjun",
+        "Chen, Haomiao",
+        "Saluja, Rachit",
+        "Liu, Fengbei",
+        "Paetzold, Johannes C.",
+        "Zhao, Qingyu"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.02892",
+      "domain": "knowledge_distillation",
+      "analysis": "papers/2026-12/knowledge_distillation/2612.02892/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 6,
+        "innovation": 7,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.02900",
+      "title": "Layer duplication and redundancy in Bielik models on Polish benchmarks: 4.5B, 7B and 11B",
+      "authors": [
+        "Mojsiejuk, Jakub",
+        "Pietron, Marcin"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.02900",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.02900/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 5,
+        "innovation": 8,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.02983",
+      "title": "PreLat: Prefill States as Latent Messages Between Model Families",
+      "authors": [
+        "Lei, Zhen",
+        "He, Jingyang",
+        "Shu, Xin",
+        "Li, Ang"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.02983",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.02983/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 9,
+        "innovation": 9,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.02990",
+      "title": "DLA: Decomposed Latent Attention for Looped Language Models",
+      "authors": [
+        "Wu, Zhenhe",
+        "He, Weihua",
+        "Kang, Xinlai",
+        "Jin, Yaping",
+        "Wang, Haoyu",
+        "Xu, Hanlin",
+        "Lin, Weizhe",
+        "Dong, Yonghan",
+        "Luo, Yihang",
+        "Wu, Xianjie",
+        "Wang, Yaoyuan",
+        "Hu, Jie",
+        "Chen, Hanting"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.02990",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.02990/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 8,
+        "innovation": 8,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03029",
+      "title": "Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error",
+      "authors": [
+        "Shah, Shrey",
+        "Kukkala, Rohith"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.03029",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.03029/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 7,
+        "innovation": 8,
+        "reproducibility": 7
+      }
+    },
+    {
+      "id": "2612.03091",
+      "title": "Distilling Model-Inherent Reasoning Circuit for Large Language Models",
+      "authors": [
+        "Luo, Wenshui",
+        "Tang, Jialiang",
+        "Yang, Jie",
+        "Gong, Chen"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.03091",
+      "domain": "knowledge_distillation",
+      "analysis": "papers/2026-12/knowledge_distillation/2612.03091/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 6,
+        "innovation": 8,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03156",
+      "title": "EventBridgeVLM: Always-On Events, On-Demand RGB for Efficient Video-Language Understanding",
+      "authors": [
+        "Lan, Hongbo",
+        "Li, Junbo",
+        "Du, Jiaying",
+        "An, Zhenlin",
+        "Li, Minghan",
+        "Shangguan, Longfei"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.03156",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.03156/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 9,
+        "innovation": 9,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03186",
+      "title": "Language-Guided Vision-Token Selection for Communication-Efficient Split Inference of Vision-Language-Action Models",
+      "authors": [
+        "Majima, Takumi",
+        "Nishio, Takayuki"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.03186",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.03186/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 9,
+        "innovation": 8,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03236",
+      "title": "Geometry-Screened Refit-Aware Compression of ReLU Networks",
+      "authors": [
+        "Dhiman, Ravi"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.03236",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.03236/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 7,
+        "innovation": 7,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03269",
+      "title": "Time Tells Difference: Temporal Mahalanobis-Guided Token Pruning in Large Video-Language Models",
+      "authors": [
+        "Liu, Zhe",
+        "Liang, Yuxuan",
+        "Li, Xu",
+        "Chen, Xiaolei",
+        "Chen, Haotian",
+        "Zhu, Rui",
+        "Meng, Wenjuan",
+        "Shi, Fan",
+        "Xue, Xiangyang",
+        "Zhang, Bohan",
+        "Yu, Haiyang"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.03269",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.03269/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 9,
+        "innovation": 8,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03270",
+      "title": "Where Compression Hurts: Function-Space Sensitivity for Mixed-Precision Neural Network Quantization",
+      "authors": [
+        "Dhiman, Ravi"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.03270",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.03270/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 6,
+        "innovation": 8,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03308",
+      "title": "CHARM: Compressible Hilbert Order Autoregressive Model for Image Generation",
+      "authors": [
+        "Zhao, Enhan",
+        "Gao, Jingxing",
+        "Ye, Sen",
+        "Zhang, Yuanrui",
+        "Wu, Wei",
+        "He, Di"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.03308",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.03308/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 9,
+        "innovation": 9,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03340",
+      "title": "Same Component, Different Role: Automatic Role-Aware Circuit Discovery",
+      "authors": [
+        "Raza, Yousaf",
+        "Haider, Muhammad Umair",
+        "Rizwan, Hammad",
+        "Sajjad, Hassan",
+        "Siddique, A. B."
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.03340",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.03340/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 7,
+        "innovation": 8,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03406",
+      "title": "MAB-Sparse: Accelerating MLLM Prefill via Modality-Aware Balanced N:M Activation Sparsity",
+      "authors": [
+        "Yang, Yaoxin",
+        "Ye, Peng",
+        "Zhao, Maosen",
+        "Huang, Chenyu",
+        "Tan, Xudong",
+        "Hao, Jia",
+        "Chen, Tao"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.03406",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.03406/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 7,
+        "innovation": 7,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03585",
+      "title": "Fine-Tuning Large Models on Smaller GPUs: Does Streaming the Model One Layer at a Time (Layer-Streamed QLoRA) Match Standard QLoRA?",
+      "authors": [
+        "Mandal, Ashwini",
+        "Bataju, Kashish",
+        "Shakya, Projan",
+        "Adhikari, Supriya",
+        "Shrestha, Shreya",
+        "Ghimire, Kristina",
+        "Ojha, Vaghawan"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.03585",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.03585/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 7,
+        "innovation": 7,
+        "reproducibility": 8
+      }
+    },
+    {
+      "id": "2612.03651",
+      "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+      "authors": [
+        "Chang, Chi-Chih",
+        "Lin, Chien-Yu",
+        "Emara, Yahya",
+        "Song, Ziang",
+        "Lin, Zihao",
+        "Dai, Xilai",
+        "Zou, Xuan Kelvin",
+        "Wu, Kai-Chiang",
+        "Wu, Carole-Jean",
+        "Song, Yang",
+        "Wang, Qifan",
+        "Jiang, Ziheng",
+        "Abdelfattah, Mohamed S."
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.03651",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.03651/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 10,
+        "innovation": 9,
+        "reproducibility": 5
+      }
+    },
+    {
+      "id": "2612.03679",
+      "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
+      "authors": [
+        "Lee, Seungyoon",
+        "Hong, Seongtae",
+        "Han, Sungbin",
+        "Lee, Jungseob",
+        "Park, Chanjun",
+        "Lim, Heuiseok"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.03679",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.03679/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 8,
+        "innovation": 7,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03818",
+      "title": "Reconstruct to Retain: Reinforced Visual Token Compression via Semantics-Preserving Rewards",
+      "authors": [
+        "Long, Xinwei",
+        "Chen, Jiankang",
+        "Wen, Bin",
+        "Jiang, Kaiyu",
+        "Liu, Changyi",
+        "Zhang, Tianke",
+        "Fan, Haonan",
+        "Li, Yingxin",
+        "Zhang, Haoyu",
+        "Fu, Hongyi",
+        "Wang, Jianxiong",
+        "Wang, Xu",
+        "Zheng, Xuanyu",
+        "Diao, Muxi",
+        "Yang, Lele",
+        "Gao, Tingting"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.03818",
+      "domain": "other",
+      "analysis": "papers/2026-12/other/2612.03818/tech_analysis.md",
+      "scores": {
+        "accuracy": 9,
+        "compression": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03959",
+      "title": "VP-OBS: Visual Token Pruning with Multi-Objective Optimal Brain Surgeon",
+      "authors": [
+        "Wang, Shiwen",
+        "Zhao, Pengxiang",
+        "Li, Xing",
+        "Yu, Xianzhi",
+        "Wang, Yaoyuan",
+        "Yuan, Xiaoming"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.03959",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.03959/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 8,
+        "innovation": 8,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.03969",
+      "title": "Chain-of-Thought Breaks at Small Output Vocabularies While Direct Answers Survive",
+      "authors": [
+        "Fu, Tairan",
+        "Arriaga, Carlos",
+        "Conde, Javier",
+        "Clark, Thomas Hikaru",
+        "Reviriego, Pedro"
+      ],
+      "submitted": "2026-12-02",
+      "categories": [
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.03969",
+      "domain": "pruning",
+      "analysis": "papers/2026-12/pruning/2612.03969/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 6,
+        "innovation": 8,
+        "reproducibility": 7
+      }
+    },
+    {
+      "id": "2612.04208",
+      "title": "Compressing a Learned Quadruped Simulator: Accuracy over Long Rollouts and Cost on a CPU",
+      "authors": [
+        "Singh, Joyjeet"
+      ],
+      "submitted": "2026-12-03",
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.04208",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.04208/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 6,
+        "innovation": 7,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.04218",
+      "title": "Preserving Regularity in Finite-Precision Transformer Approximation",
+      "authors": [
+        "Jiao, Yuling",
+        "Lin, Huazhen",
+        "Luo, Yuchen",
+        "Shao, Wei",
+        "Yang, Jerry Zhijian"
+      ],
+      "submitted": "2026-12-03",
+      "categories": [
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.04218",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.04218/tech_analysis.md",
+      "scores": {
+        "accuracy": 7,
+        "compression": 8,
+        "innovation": 9,
+        "reproducibility": 7
+      }
+    },
+    {
+      "id": "2612.04263",
+      "title": "SparkStreamer: A unified acceleration framework for streaming audio-visual generation",
+      "authors": [
+        "Liu, Yuxi",
+        "Huang, Zhengyang",
+        "Sun, Haiming",
+        "Ruan, Shikun",
+        "Sun, Tengxu",
+        "Liu, Tianle",
+        "Ai, Baole",
+        "Wang, Ang",
+        "Li, Haoyu",
+        "Wang, Jiamang",
+        "Qu, Lin",
+        "Cai, Yixiang",
+        "Zhang, Zekun",
+        "Yuan, Kun"
+      ],
+      "submitted": "2026-12-03",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.04263",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.04263/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 9,
+        "innovation": 9,
+        "reproducibility": 6
+      }
+    },
+    {
+      "id": "2612.04275",
+      "title": "Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization",
+      "authors": [
+        "Zhou, Yangchengyu",
+        "Zhou, Yuhang",
+        "Ji, Lisha",
+        "Wu, Zhiping",
+        "Li, Wenbin"
+      ],
+      "submitted": "2026-12-03",
+      "categories": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.04275",
+      "domain": "quantization",
+      "analysis": "papers/2026-12/quantization/2612.04275/tech_analysis.md",
+      "scores": {
+        "accuracy": 8,
+        "compression": 8,
+        "innovation": 7,
+        "reproducibility": 7
+      }
+    }
+  ]
+}
