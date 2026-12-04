@@ -1,0 +1,1262 @@
+{
+ "collection_date": "2026-12-05",
+ "query_window": "2026-12-02..2026-12-04",
+ "date_range": "2026-12-02 ~ 2026-12-04",
+ "query_keywords": [
+  "quantization",
+  "quantize",
+  "low-bit",
+  "model compression",
+  "compress",
+  "pruning",
+  "sparsity",
+  "knowledge distillation",
+  "distill",
+  "KV cache compression",
+  "mixed precision",
+  "GPTQ",
+  "AWQ"
+ ],
+ "source": "arxiv.org HTML (cs.LG/CL/CV/AI/AR new+recent)",
+ "total_papers": 41,
+ "new_papers_count": 41,
+ "dedup_source_branches": [
+  "feature/arxiv-daily-2026-07-29",
+  "feature/arxiv-daily-2026-07-30",
+  "feature/arxiv-daily-2026-07-31",
+  "feature/arxiv-daily-2026-08-01",
+  "feature/arxiv-daily-2026-08-02",
+  "feature/arxiv-daily-2026-08-03",
+  "feature/arxiv-daily-2026-08-04",
+  "feature/arxiv-daily-2026-08-05",
+  "feature/arxiv-daily-2026-08-06",
+  "feature/arxiv-daily-2026-08-07",
+  "feature/arxiv-daily-2026-08-08",
+  "feature/arxiv-daily-2026-08-10",
+  "feature/arxiv-daily-2026-08-12",
+  "feature/arxiv-daily-2026-08-14",
+  "feature/arxiv-daily-2026-08-15",
+  "feature/arxiv-daily-2026-08-16",
+  "feature/arxiv-daily-2026-08-17",
+  "feature/arxiv-daily-2026-08-18",
+  "feature/arxiv-daily-2026-08-19",
+  "feature/arxiv-daily-2026-08-20",
+  "feature/arxiv-daily-2026-08-21",
+  "feature/arxiv-daily-2026-08-22",
+  "feature/arxiv-daily-2026-08-23",
+  "feature/arxiv-daily-2026-08-24",
+  "feature/arxiv-daily-2026-08-25",
+  "feature/arxiv-daily-2026-08-26",
+  "feature/arxiv-daily-2026-08-27",
+  "feature/arxiv-daily-2026-08-28",
+  "feature/arxiv-daily-2026-08-29",
+  "feature/arxiv-daily-2026-08-30",
+  "feature/arxiv-daily-2026-08-31",
+  "feature/arxiv-daily-2026-09-01",
+  "feature/arxiv-daily-2026-09-02",
+  "feature/arxiv-daily-2026-09-03",
+  "feature/arxiv-daily-2026-09-04",
+  "feature/arxiv-daily-2026-09-05",
+  "feature/arxiv-daily-2026-09-06",
+  "feature/arxiv-daily-2026-09-07",
+  "feature/arxiv-daily-2026-09-08",
+  "feature/arxiv-daily-2026-09-09",
+  "feature/arxiv-daily-2026-09-14",
+  "feature/arxiv-daily-2026-09-15",
+  "feature/arxiv-daily-2026-09-21",
+  "feature/arxiv-daily-2026-09-22",
+  "feature/arxiv-daily-2026-09-29",
+  "feature/arxiv-daily-2026-10-12",
+  "feature/arxiv-daily-2026-10-13",
+  "feature/arxiv-daily-2026-10-14",
+  "feature/arxiv-daily-2026-10-19",
+  "feature/arxiv-daily-2026-10-20",
+  "feature/arxiv-daily-2026-10-27",
+  "feature/arxiv-daily-2026-11-02",
+  "feature/arxiv-daily-2026-11-03",
+  "feature/arxiv-daily-2026-11-09",
+  "feature/arxiv-daily-2026-11-24",
+  "feature/arxiv-daily-2026-11-30",
+  "feature/arxiv-daily-2026-12-01",
+  "feature/arxiv-daily-2026-12-02",
+  "feature/arxiv-daily-2026-12-03",
+  "feature/arxiv-daily-2026-12-04"
+ ],
+ "historical_analyzed_ids_count": 782,
+ "excluded_duplicate_ids": [
+  {
+   "id": "2612.02686",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02732",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02762",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02787",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02850",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02857",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02863",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02892",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02900",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02983",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.02990",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03029",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03091",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03156",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03186",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03236",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03269",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03270",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03308",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03340",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03406",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03585",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03651",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03679",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03818",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03959",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.03969",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.04208",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.04218",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.04263",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  },
+  {
+   "id": "2612.04275",
+   "branches": [
+    "feature/arxiv-daily-2026-12-04"
+   ]
+  }
+ ],
+ "raw_relevant_per_day": {
+  "2026-12-02": 46,
+  "2026-12-03": 26,
+  "2026-12-04": 0
+ },
+ "papers": [
+  {
+   "id": "2612.03006",
+   "title": "Distilling Language Knowledge Across Generative Processes",
+   "authors": [
+    "Yangtian Zhang",
+    "Yizhe Zhang",
+    "Hanqing Zeng",
+    "Yuxin Xiao",
+    "David van Dijk",
+    "Rex Ying"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2612.03006",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.03006/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.03102",
+   "title": "BiLoopFormer: Reusing a Shared Transformer Stack Forward and Backward for Vision",
+   "authors": [
+    "Zhuoran Zheng"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03102",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03102/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.03240",
+   "title": "Policy Forcing: Learning KV Cache Masking Policy for AR Video Generation",
+   "authors": [
+    "Jaa-Yeon Lee",
+    "Jong Chul Ye"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03240",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03240/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 5
+   }
+  },
+  {
+   "id": "2612.03313",
+   "title": "Lightweight 3D Medical Segmentation via Frequency Inductive Biases",
+   "authors": [
+    "Amir Hossein Saleknia",
+    "Alireza Kheyrkhah",
+    "Hyewon Jeong",
+    "Reza Azad",
+    "Ulas Bagci",
+    "Alaa Sulaiman"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03313",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03313/tech_analysis.md",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.03469",
+   "title": "Efficient Multi-View 3D Perception by Dynamic Layer Selection (DLS3D)",
+   "authors": [
+    "Danish Nazir",
+    "Muhammad Haris Bin Amir",
+    "Lucas Görnhardt",
+    "Jan Piewek",
+    "Thorsten Bagdonat",
+    "Tim Fingscheidt"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03469",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03469/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.03511",
+   "title": "Mixtillation: Few-Step Pixel Generation from Many Teachers in Any Space",
+   "authors": [
+    "Aditya Anantaraman",
+    "Nizar Benbouchta",
+    "Yuanzhi Zhu",
+    "Xi Wang"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03511",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.03511/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.03522",
+   "title": "SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models",
+   "authors": [
+    "Lufang Chiang",
+    "Yu-Cheng Lin",
+    "Kang-Shuo Li",
+    "Chi-Pin Huang",
+    "Fu-En Yang",
+    "Yu-Chiang Frank Wang"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03522",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03522/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.03713",
+   "title": "Directional Anchored Knowledge Distillation: Decoupling Input Difficulty from Target Reliability",
+   "authors": [
+    "Yazeed Alharbi",
+    "Asma Ibrahim",
+    "Daulet Toibazar",
+    "Fahad Alotaibi",
+    "Haneen Alhomoud",
+    "Pedro Mengibar"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03713",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.03713/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 9,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.03783",
+   "title": "MELD: Efficient Semantic-Aware Multi-Exposure Fusion via Large-Model Distillation",
+   "authors": [
+    "Jianfeng Ding",
+    "Linfeng Tang",
+    "Hao Zhang",
+    "Xunpeng Yi",
+    "Muhang Cheng",
+    "Huabing Zhou"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03783",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.03783/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.03809",
+   "title": "Value Locality in Specialized Vision Transformers",
+   "authors": [
+    "Daniel Stopel",
+    "Freddy Gabbay"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03809",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03809/tech_analysis.md",
+   "scores": {
+    "accuracy": 6,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   }
+  },
+  {
+   "id": "2612.03825",
+   "title": "Where to spend scene tokens in 3D large multimodal models",
+   "authors": [
+    "Guofeng Mei",
+    "Qinfeng Xiao",
+    "Wentao Qu",
+    "Zanxi Ruan",
+    "Chenhan Jiang",
+    "Bo Yang"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03825",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03825/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.03856",
+   "title": "AutoCache: Agent-Designed Caching for Image and Video Generation",
+   "authors": [
+    "Canyu Shen",
+    "Yang Chen",
+    "Gezhi Zhu",
+    "Xuemei Zhou",
+    "Teng Long",
+    "Vincent Tao Hu"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03856",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.03856/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.03875",
+   "title": "SP-ViSD: Student-Paced Visual Curriculum for Self-Distillation of Vision-Language Models",
+   "authors": [
+    "HyungRok Jung",
+    "Ayeong Cho",
+    "Jeany Son",
+    "Kwanyoung Kim"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.03875",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.03875/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.04174",
+   "title": "Fast and Adaptive Visual Memory for Video and World Models",
+   "authors": [
+    "Liyuan Zhu",
+    "Chao Liu",
+    "Julius Berner",
+    "Tao Sun",
+    "Ying Shen",
+    "Shengyu Huang"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.04174",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.04174/tech_analysis.md",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.04455",
+   "title": "Noise Is Cheap, Truncation Is Not: Retraining-Free Compression and Edge Deployment of a Transformer-to-Gradient-Boosting Emergency Triage Model under a Non-Inferiority Rule",
+   "authors": [
+    "Mohammed Berrajaa",
+    "Daniel Balouek",
+    "Slim Hammadi",
+    "Edouard Lansiaux"
+   ],
+   "submitted": "2026-12-02",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.04455",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.04455/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.04818",
+   "title": "Hybrid-Recast: Converting Qwen3 to a GQA-Mamba2 Hybrid",
+   "authors": [
+    "Chaoquan Lin",
+    "Peixiang Tan",
+    "Yihua Yu",
+    "Meiqing Zhang"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2612.04818",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.04818/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.04850",
+   "title": "CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization",
+   "authors": [
+    "Hongyaoxing Gu",
+    "Keke Li",
+    "Zhuoyuan Wu",
+    "Hengrui Ma",
+    "Ruilin Hu",
+    "Jun Zhang"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.04850",
+   "domain": "quantization",
+   "analysis": "papers/2026-12/quantization/2612.04850/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.04920",
+   "title": "Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation",
+   "authors": [
+    "Ruijie Wang",
+    "Bowen Fan",
+    "Tarcisio Mendes de Farias",
+    "Ana-Claudia Sima",
+    "Michael Krauthammer"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2612.04920",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.04920/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.04959",
+   "title": "What to Cache for Consistent Autoregressive Video Generation",
+   "authors": [
+    "Yishan Huang",
+    "Xiaoxi Liang",
+    "Haonan An",
+    "Jiasheng Zhang",
+    "Renlong Chen"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.04959",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.04959/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.04985",
+   "title": "A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier",
+   "authors": [
+    "Haotian Gao",
+    "Feng Zhang",
+    "Changya Li",
+    "Guanghua Yu",
+    "Yutong Tian",
+    "Xiaotong Zhang"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "stat.ML"
+   ],
+   "url": "https://arxiv.org/abs/2612.04985",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.04985/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 9
+   }
+  },
+  {
+   "id": "2612.05081",
+   "title": "Symbolic Knowledge Distillation for Auditable Credit Scoring at GXS Bank",
+   "authors": [
+    "Yihang Zhang",
+    "Arif Nurhidayat",
+    "Tianhui Tan",
+    "Xifeng Ruan",
+    "Haojin Zhai",
+    "Geraldine Wong"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.05081",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.05081/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 9,
+    "innovation": 6,
+    "reproducibility": 5
+   }
+  },
+  {
+   "id": "2612.05108",
+   "title": "JPT-Pruner: Joint Patch-Token Pruning for Vision-Language-Action Models",
+   "authors": [
+    "Zhengxin Li",
+    "Chongzhen Tian",
+    "Hui Yuan",
+    "Longyue Qian",
+    "Tao Zhou",
+    "Jinglin Zhang"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05108",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05108/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.05140",
+   "title": "Fixed-Point Smoothing for Group-Wise Quantization",
+   "authors": [
+    "Ba-Thinh Lam",
+    "Tam Ngoc-Bang Nguyen",
+    "Jingyi Xu",
+    "Srijan Das",
+    "Hieu Le"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05140",
+   "domain": "quantization",
+   "analysis": "papers/2026-12/quantization/2612.05140/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.05142",
+   "title": "Rethinking the Final Update: Recovering Quality in Few-Step Diffusion with Distilled Students",
+   "authors": [
+    "Jing Wang",
+    "Dehui Lin",
+    "Chen Liu",
+    "Jovin Ng",
+    "Chee Keong Kwoh",
+    "Zhuoyi Lin"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05142",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.05142/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 9
+   }
+  },
+  {
+   "id": "2612.05158",
+   "title": "Semantic Token Ordering for Faithful Video Diffusion Acceleration",
+   "authors": [
+    "Qinfeng Xiao",
+    "Chenhan Jiang",
+    "Hui Liu",
+    "Bo Yang",
+    "Kit-lun Yick",
+    "Fabio Poiesi"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05158",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05158/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.05248",
+   "title": "CoTAC: Codec-Prior-Guided Token Triage and Compression for Streaming Video Understanding",
+   "authors": [
+    "Yinghao Zeng",
+    "Qianyu Wang",
+    "Yuanchao Bai",
+    "Junjun Jiang",
+    "Xianming Liu"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "eess.IV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05248",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05248/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.05351",
+   "title": "PTMO: Enable Neural Network for Elastic Matryoshka Inference at Low-Cost",
+   "authors": [
+    "Tianyi Chen",
+    "Christina Huang",
+    "Jiachen Sun",
+    "Anil Ramakrishna",
+    "Daqi Sun",
+    "Kevin Huang"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [],
+   "url": "https://arxiv.org/abs/2612.05351",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.05351/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   }
+  },
+  {
+   "id": "2612.05432",
+   "title": "AnoPrune: Training-Free Normality-Guided Token Pruning for Industrial Anomaly QA",
+   "authors": [
+    "Soohwan So",
+    "Hongyeob Kim",
+    "Inpyo Song",
+    "Jangwon Lee",
+    "Sungeun Hong"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05432",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05432/tech_analysis.md",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.05524",
+   "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+   "authors": [
+    "Yuchao Gu",
+    "Guian Fang",
+    "Yiren Song",
+    "Junyi Wu",
+    "Lan Chen",
+    "Jingyu Xin"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05524",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.05524/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   }
+  },
+  {
+   "id": "2612.05557",
+   "title": "Trading Width for Depth: Exact and Approximate Serialization of Shallow Neural Networks into Deep Narrow Networks, with an Extension to Convolutional Architectures",
+   "authors": [
+    "Julian Stier"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [],
+   "url": "https://arxiv.org/abs/2612.05557",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.05557/tech_analysis.md",
+   "scores": {
+    "accuracy": 6,
+    "compression": 5,
+    "innovation": 9,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.05634",
+   "title": "DriveSink: Visual Token Compression with Attention-Sink Compensation for Driving MLLMs",
+   "authors": [
+    "Qianlong Yang",
+    "Xiaozhen Qiao",
+    "Ziheng Jiao",
+    "Yanlun Peng",
+    "Qian Zhou",
+    "Hongyuan Zhang"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05634",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05634/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.05684",
+   "title": "Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection",
+   "authors": [
+    "Haojin He",
+    "Hao Tan",
+    "Zichang Tan",
+    "Ajian Liu",
+    "Sergio Escalera",
+    "Jun Wan"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [],
+   "url": "https://arxiv.org/abs/2612.05684",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05684/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.05711",
+   "title": "Remove, Compensate, Fold or Factorize? Benchmarking FFN Neuron Pruning in LLMs",
+   "authors": [
+    "Jose I. Mestre",
+    "Alberto Fernández-Hernández",
+    "Cristian Pérez-Corral",
+    "Vicent Navarro Arroyo",
+    "Manuel F. Dolz",
+    "Enrique S. Quintana-Ortí"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.05711",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05711/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 9
+   }
+  },
+  {
+   "id": "2612.05725",
+   "title": "SensiDiff: Distilling Structured Text Comparison into Encoder Models",
+   "authors": [
+    "Jannis Vamvas",
+    "Michelle Wastl",
+    "Rico Sennrich"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2612.05725",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.05725/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 6,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.05940",
+   "title": "MosaicAttention: Dual-Pooled Sparse Attention for Accelerating Multi-View 3D Geometry Transformers",
+   "authors": [
+    "Zhizhen Pan",
+    "Yufa Zhou",
+    "Rui Ding",
+    "Xiaoling Zhou",
+    "Weize Ma",
+    "Jun Lin"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.05940",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.05940/tech_analysis.md",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.06007",
+   "title": "DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models",
+   "authors": [
+    "Lin Sha",
+    "Qinghai Miao",
+    "Min Huang",
+    "Wei Ji",
+    "Chaoyang Zhao",
+    "Haiyun Guo"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.06007",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.06007/tech_analysis.md",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.06109",
+   "title": "RSPrune: Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs",
+   "authors": [
+    "Sihang Zhao",
+    "Chengjie Jiang",
+    "Jing Li",
+    "Yunqi Zhou",
+    "Jiafeng Yan",
+    "Jonathan Li"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.06109",
+   "domain": "pruning",
+   "analysis": "papers/2026-12/pruning/2612.06109/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 7
+   }
+  },
+  {
+   "id": "2612.06138",
+   "title": "RAPID: How to distill models in-domain (fast)",
+   "authors": [
+    "Felix B. Mueller",
+    "Jan F. Meier",
+    "Alexander Ecker",
+    "Timo Lüddecke"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.06138",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.06138/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 8
+   }
+  },
+  {
+   "id": "2612.06298",
+   "title": "DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator",
+   "authors": [
+    "Jinbin Bai",
+    "Yuanzhi Zhu",
+    "Zheng Lu",
+    "Aosong Feng",
+    "Zijian Zhou",
+    "Jason Li"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.06298",
+   "domain": "knowledge_distillation",
+   "analysis": "papers/2026-12/knowledge_distillation/2612.06298/tech_analysis.md",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 6
+   }
+  },
+  {
+   "id": "2612.06316",
+   "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+   "authors": [
+    "Haodi Weng",
+    "Bohan Li",
+    "Tong Zhao",
+    "Dongcheng Luo",
+    "Zhenxin Diao",
+    "Xiwu Chen"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [],
+   "url": "https://arxiv.org/abs/2612.06316",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.06316/tech_analysis.md",
+   "scores": {
+    "accuracy": 6,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 5
+   }
+  },
+  {
+   "id": "2612.06318",
+   "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+   "authors": [
+    "Mian-Heng Shan",
+    "Cheng-De Fan",
+    "Cheng-Yu Yang",
+    "Cheng-Kuan Lin",
+    "Yu-Chee Tseng",
+    "Yu-Lun Liu"
+   ],
+   "submitted": "2026-12-03",
+   "categories": [
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2612.06318",
+   "domain": "other",
+   "analysis": "papers/2026-12/other/2612.06318/tech_analysis.md",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 7
+   }
+  }
+ ]
+}
