@@ -1,0 +1,91 @@
+{
+  "collection_date": "2026-12-06",
+  "query_window": "2026-12-03..2026-12-05",
+  "dedup_source_branches": 61,
+  "historical_analyzed_ids_count": 823,
+  "raw_relevant_per_day": {"2026-12-03": 33, "2026-12-04": 0, "2026-12-05": 0},
+  "excluded_duplicate_ids": 26,
+  "new_papers_count": 7,
+  "coverage_evidence": {
+    "categories": ["cs.LG", "cs.CL", "cs.CV", "cs.AI", "cs.AR"],
+    "pages": ["/list/<cat>/new", "/list/<cat>/recent"],
+    "fri_dec4_group": {"cs.LG": 226, "cs.CL": 115, "cs.CV": 292, "cs.AI": 285, "cs.AR": 21},
+    "v1_12_03_pool_unique": 728,
+    "zero_announcement_days": ["2026-12-04", "2026-12-05"],
+    "out_of_window_removals": {"2612.04377": "v1=2026-11-26", "2612.04379": "v1=2026-11-27", "2612.04683": "v1=2026-12-02"}
+  },
+  "papers": [
+    {
+      "arxiv_id": "2612.04928",
+      "title": "MURL: Learning Memory Update Policies for Streaming Video Understanding through Reinforcement Learning",
+      "authors": ["Xiaokun Sun", "Shida Wang", "Zhou Tao", "Xiang Chen", "Yalong Guan", "Haoke Xiao", "Xiangyu Wu", "Linli Xu"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.CV",
+      "domain": "pruning",
+      "scores": {"accuracy": 7, "compression": 8, "innovation": 8, "reproducibility": 6},
+      "one_line": "RL 学习带历史门控的流式视觉 token 保留策略，奖励来自冻结主干的 caption 损失"
+    },
+    {
+      "arxiv_id": "2612.05508",
+      "title": "StreamViT-Prune: Causal Token Reduction Inside Vision Transformers for Efficient Streaming Video-LLMs",
+      "authors": ["Jialong Xue", "Junhao Du", "Xuan Huang", "Guo Lu"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.CV",
+      "domain": "pruning",
+      "scores": {"accuracy": 8, "compression": 7, "innovation": 7, "reproducibility": 8},
+      "one_line": "免训练因果 ViT 内部渐进 token 剪枝，10% 预算下 ViT 延迟 -18.4%"
+    },
+    {
+      "arxiv_id": "2612.05825",
+      "title": "Fewer Messages or Coarser Messages? An Equal-Bit Comparison Between Recurrent Modules",
+      "authors": ["Xuanyu Yang", "Tong Guo"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.LG",
+      "domain": "quantization",
+      "scores": {"accuracy": 6, "compression": 8, "innovation": 8, "reproducibility": 8},
+      "one_line": "等比特预算下证明 4-bit 按变化发送优于均匀 2-bit 与固定时刻 4-bit",
+      "reproduction": "scripts/quantization/2612.05825（Qwen3-0.6B 实跑，排序 C4<F4<U2 方向一致）"
+    },
+    {
+      "arxiv_id": "2612.05230",
+      "title": "CLOSURE-VLA: Narrow Visual States for Efficient Robot Policies",
+      "authors": ["Youwen Xu", "Yunjie Tan", "Rongxiang Zeng", "Jing Guo", "Zhijian Wu", "Zhiyu Zhang", "Yixian Li"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.RO",
+      "domain": "other",
+      "scores": {"accuracy": 8, "compression": 6, "innovation": 8, "reproducibility": 6},
+      "one_line": "VLA 视觉端原位窄状态压缩，96.35% vs 96.95% dense，全策略 1.34x 加速"
+    },
+    {
+      "arxiv_id": "2612.06276",
+      "title": "Not Every Token Deserves Softmax",
+      "authors": ["Aviv Bick", "Arshia Afzal", "Roger Waleffe", "Aakash Lahoti", "Mostofa Patwary", "Mohammad Shoeybi", "Bryan Catanzaro", "Eric P. Xing", "Albert Gu"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.LG",
+      "domain": "other",
+      "scores": {"accuracy": 8, "compression": 9, "innovation": 9, "reproducibility": 5},
+      "one_line": "逐 token 路由 KV cache 与循环状态，内存为 Transformer 的 1/10"
+    },
+    {
+      "arxiv_id": "2612.06310",
+      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+      "authors": ["Hao Phung", "Matan Levy", "Kfir Aberman", "Hadar Averbuch-Elor"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.CV",
+      "domain": "other",
+      "scores": {"accuracy": 7, "compression": 7, "innovation": 7, "reproducibility": 7},
+      "one_line": "角色感知源/目标 token 加速，最高 10x FLOPs 加速保真"
+    },
+    {
+      "arxiv_id": "2612.06314",
+      "title": "ScaleTok: How Should Latent Token Budgets Scale for Diffusion Transformers?",
+      "authors": ["Yusuf Dalva", "Arpit Bansal", "Ashwini Pokle", "Peyman Milanfar", "Mauricio Delbracio"],
+      "submitted_date": "2026-12-03",
+      "primary_category": "cs.CV",
+      "domain": "other",
+      "scores": {"accuracy": 7, "compression": 8, "innovation": 7, "reproducibility": 7},
+      "one_line": "latent token 预算随面积开方分配，512 分辨率 FLOPs -53%"
+    }
+  ],
+  "total_papers": 7
+}

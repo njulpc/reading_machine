@@ -1,0 +1,23 @@
+keyword,occurrence,paper_ids
+token pruning,3,2612.04928;2612.05508;2612.06310
+token retention,2,2612.04928;2612.06276
+KV cache compression,2,2612.04928;2612.06276
+reinforcement learning,1,2612.04928
+streaming video understanding,2,2612.04928;2612.05508
+vision transformer,1,2612.05508
+temporal novelty,1,2612.05508
+quantization,2,2612.05825;2612.06276
+low-bit,2,2612.05825;2612.06276
+send-on-change,1,2612.05825
+equal-bit budget,1,2612.05825
+narrow states,1,2612.05230
+activation compression,1,2612.05230
+robot policies VLA,1,2612.05230
+attention routing,1,2612.06276
+linear attention,1,2612.06276
+recurrent state,1,2612.06276
+source-target asymmetry,1,2612.06310
+feature caching,1,2612.06310
+latent token budget,1,2612.06314
+diffusion transformer,1,2612.06314
+square-root allocation,1,2612.06314
