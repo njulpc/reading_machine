@@ -1,0 +1,19 @@
+{
+  "collection_date": "2026-12-07",
+  "query_window": "2026-12-04..2026-12-06",
+  "dedup_source_branches": 62,
+  "historical_analyzed_ids_count": 830,
+  "raw_relevant_per_day": {"2026-12-04": 0, "2026-12-05": 0, "2026-12-06": 0},
+  "excluded_duplicate_ids": 0,
+  "new_papers_count": 0,
+  "zero_result_evidence": {
+    "type": "公开相关为 0（周末公告空窗，非抓取失败）",
+    "categories": ["cs.LG", "cs.CL", "cs.CV", "cs.AI", "cs.AR"],
+    "pages": ["/list/<cat>/new", "/list/<cat>/recent"],
+    "latest_announcement_group": "Fri, 4 Dec 2026 (= v1 2026-12-03)",
+    "expected_groups": {"2026-12-04": "Mon, 7 Dec 2026", "2026-12-05": "Tue, 8 Dec 2026", "2026-12-06": "Wed, 9 Dec 2026"},
+    "positive_control": "窗口外相邻组 Thu, 3 Dec / Wed, 2 Dec 在 /recent 页可见，页面渲染与分页正常"
+  },
+  "papers": [],
+  "total_papers": 0
+}
