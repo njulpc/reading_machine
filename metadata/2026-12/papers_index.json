@@ -1,0 +1,403 @@
+{
+  "query_window": "2026-12-03..2026-12-07（按 v1 实际分布：2026-12-03×3、2026-12-04×23、2026-11 anomaly×2；2026-12-05/12-06 未公告）",
+  "report_date": "2026-12-07",
+  "run_date": "2026-12-08",
+  "dedup_source_branches": 63,
+  "historical_analyzed_ids_count": 830,
+  "excluded_duplicate_ids": [],
+  "new_papers_count": 26,
+  "total_papers": 26,
+  "papers": [
+    {
+      "arxiv_id": "2612.06518",
+      "title": "Beyond Visual Saliency: Physical Consistency-Guided Token Compression for Robust Vision-Language-Action Models",
+      "category": "pruning",
+      "primary_arxiv_category": "cs.RO",
+      "actual_submitted_date": "2026-12-03",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/pruning/2612.06518/tech_analysis.md",
+      "one_line_summary": "提出 PCP（Physical Consistency Prior），在剪枝前构造语义/时空/动作三路对齐的 patch 先验并与感知排名做协方差交互，30% 保留率下在 LIBERO 上保持 97.2% 成功率（未剪枝 97.1%），端到端延迟从 121.42 ms 降至 80.41 ms（1.51× 加速），且抗扰动间隙更小。"
+    },
+    {
+      "arxiv_id": "2612.06527",
+      "title": "Hybrid ACNs: Unifying Auto-Compressing and Residual Architectures",
+      "category": "other",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-03",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.06527/tech_analysis.md",
+      "one_line_summary": "H-ACN 用每层一个标量残差权重参数把 ACN 与 ResNet 写成同一数学形式，在 ViT、MLP-Mixer、GPT-2 上达到 ResNet 级训练收敛速度，同时保留 ACN 的噪声鲁棒性、低数据泛化与压缩能力。"
+    },
+    {
+      "arxiv_id": "2612.06556",
+      "title": "What Does Cross-Source On-Policy Distillation Transfer?",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CL",
+      "actual_submitted_date": "2026-12-03",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.06556/tech_analysis.md",
+      "one_line_summary": "在 Qwen3 与 Gemma 3 上比较数学/代码/对话三种提示来源，发现所有来源都能提升跨域基准，但会把无关数字提及、格式遵从、回答长度等行为拉向不同方向；域内提示只在学生远逊于教师时占优，且不同来源的参数更新近乎正交、可通过均值+残差近似叠加——选提示来源就是在选学生的行为组合。"
+    },
+    {
+      "arxiv_id": "2612.06672",
+      "title": "CT Reasoning with Fewer Visual Tokens through Adaptive 3D Inspection",
+      "category": "pruning",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/pruning/2612.06672/tech_analysis.md",
+      "one_line_summary": "ReViCT 让 3D VLM 先以粗采样编码整个 CT（保留 3D 布局），推理中根据当前推理状态选择区域、从原始 CT 以更细体素间距重采样并插入 token，仅用 3.5k token（全量编码的 1/4 到 1/2 以下）在 LIDC-IDRI 结节检测 AUROC 0.949（最佳对比 VLM 0.808）。"
+    },
+    {
+      "arxiv_id": "2612.06673",
+      "title": "Shall I Uncensor Thee Now or Later? A Tale of Abliteration and Quantization",
+      "category": "quantization",
+      "primary_arxiv_category": "cs.CR",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "MoE",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/quantization/2612.06673/tech_analysis.md",
+      "one_line_summary": "在 Qwen3.8-27B、Gemma-4-31B、Gemma-4-26B-A4B 三个模型族上系统测量发现：GGUF Q8_0→Q2_K 任何档位都不会\"恢复\"被强编辑移除的拒绝行为（残存拒绝 0.5%–13.0%），但 Q2_K 会放大 Qwen 编辑模型的有害回答（+5.7~15.7 点），而\"先量化再加全精度 LoRA 适配器\"与\"先编辑再量化\"在拒绝率上最多差 1.0–1.6 点。"
+    },
+    {
+      "arxiv_id": "2612.06692",
+      "title": "From Dynamic Gating to Static Masks: Learned Channel Pruning for YOLO, Measured from Consumer GPUs to the Edge",
+      "category": "pruning",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "pruning",
+        "token-compression",
+        "edge-deployment"
+      ],
+      "analysis_path": "papers/2026-12/pruning/2612.06692/tech_analysis.md",
+      "one_line_summary": "一阶段训练得到\"每通道一个可学习门 + 预算损失\"，再把动态门控固化为静态掩码做物理移除：VOC 上 YOLOv6-N 在 −12% MAC、−26% 参数下保持 62.1 mAP@0.5:0.95（未剪枝 63.5），且诚实报告了\"张量核 tile 对齐下剪枝收益甚微、老架构 TX2 上才快 13%\"的硬件现实。"
+    },
+    {
+      "arxiv_id": "2612.06719",
+      "title": "KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models",
+      "category": "other",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "MoE",
+        "edge-deployment"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.06719/tech_analysis.md",
+      "one_line_summary": "KANRoute 用 KAN 层学习修正冻结路由器的打分，替代不可靠的原生概率 top-p 早停：Qwen3-30B-A3B 上按 5% 困惑度插值，平均每 token 用 6.15/8 个专家（最佳免训练基线 7.24），A100 上 Qwen3-30B-A3B/Gemma-4-26B-A4B/ERNIE-4.5-21B-A3B 分别最多移除 23%/36%/50% 专家、省 13.6%/19.6%/32.0% 解码能耗；Jetson AGX Orin 上 ~2% 困惑度增量省 12.0%/11.3%（bs=1）与 23.1%/13.4%（大批次）每 token 能耗。"
+    },
+    {
+      "arxiv_id": "2612.06744",
+      "title": "Group-regularized Adaptive Structured Pruning",
+      "category": "pruning",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/pruning/2612.06744/tech_analysis.md",
+      "one_line_summary": "GASP 证明只要 (1) 剪枝组的选择考虑网络参数的尺度不变性、(2) 正则强度按组的 ℓ2 范数自适应动态调整，经典的 group-sparse 正则化就能在语言、视觉多任务上打平昂贵的启发式 SOTA 剪枝，且无需精细调参。"
+    },
+    {
+      "arxiv_id": "2612.06803",
+      "title": "Learning Variable Length Visual Tokens for Efficient Vision Language Models",
+      "category": "pruning",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression"
+      ],
+      "analysis_path": "papers/2026-12/pruning/2612.06803/tech_analysis.md",
+      "one_line_summary": "VLVLM 用边界预测器把连续图像 token 分成变长 chunk，4× 压缩时在富文本视觉基准上保留 89% 未压缩性能（固定池化 87%、免训练方法更低），8× 压缩 85%（固定池化 81%），且 FLOPs-精度权衡全面最优。"
+    },
+    {
+      "arxiv_id": "2612.06846",
+      "title": "SMVP: Multi-View Visual Token Pruning for Accelerating Vision-Language Spatial Understanding",
+      "category": "pruning",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/pruning/2612.06846/tech_analysis.md",
+      "one_line_summary": "SMVP 在跨视角联合 token 池中同时做\"锚点选择（保 3D 对应）+ 冗余感知显著性（去跨视角重复）+ 覆盖贪心（保场景完整）\"，免训练、无需相机位姿，仅用 10% 视觉 token 在两个 MLLM 上三个基准保留 98.4%/95.1% 的全 token 性能，语言模型计算量仅 13%。"
+    },
+    {
+      "arxiv_id": "2612.06875",
+      "title": "Unifying Expert Distillation for Multimodal Understanding and Generation",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation",
+        "edge-deployment",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.06875/tech_analysis.md",
+      "one_line_summary": "IRIS-OPD 把每个任务路由到对应教师、在\"学生自己采样的状态\"上取教师监督（自回归答案前缀匹配 next-token 分布、扩散轨迹匹配 flow velocity），22 个基准上全面超过 BAGEL 与 SFT 基线。"
+    },
+    {
+      "arxiv_id": "2612.06928",
+      "title": "Fast and Slow Thinking in AI",
+      "category": "other",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "MoE"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.06928/tech_analysis.md",
+      "one_line_summary": "50 组完整训练（共 ~4.07B 中英双语 token）+ 12 模型 × 3 seed 的 12.97 PF 标度基准显示，把所有自适应重分配设计融合起来的 Fast-Slow Loop-MoE 验证损失 2.9916±0.0010（p=0.015 vs Vanilla MoE）、慢速多步推理准确率 79.6±3.0%（其中组合算术 70.5% vs 54.0%）、峰值 VRAM 6,401 MB，全胜 11 个对手；并发现约 18% 的 per-token FFN 节省可换 +22.4% 训练 token 量。"
+    },
+    {
+      "arxiv_id": "2612.06975",
+      "title": "How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation",
+      "category": "other",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "KV-cache-compression",
+        "efficient-attention",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.06975/tech_analysis.md",
+      "one_line_summary": "混合方法通常从单一注意力排名同时导出\"删除\"与\"量化\"决策，但本文发现条目可能\"删不得却存得糙\"——注意力衡量使用强度，删除损害与量化损害是两种不同的操作；据此提出 OpKV（免训练、按操作分离排名），18,372 次闭环执行中在 ~8× 标称压缩下保留未压缩智能体 95.67%–101.97% 的导航成功率。"
+    },
+    {
+      "arxiv_id": "2612.06998",
+      "title": "TIDE: Time-Decoupled Iterative On-Policy Distillation for Aesthetics and Realism in Text-to-Image Generation",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.06998/tech_analysis.md",
+      "one_line_summary": "TIDE 把时间步解耦——先用 RL 训练属性专属教师，再按 timestep 窗口把教师蒸馏进单一学生（时间解耦属性 RL + 时间调度 OPD + 迭代 RL-OPD），在 FLUX.1-dev 与 FLUX.2-klein 上同时提升美学与真实感并超过基线。"
+    },
+    {
+      "arxiv_id": "2612.07005",
+      "title": "CED-Loop: Depth Looping for Memory-Bound Decoder Inference",
+      "category": "other",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "KV-cache-compression",
+        "efficient-attention",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07005/tech_analysis.md",
+      "one_line_summary": "CED 把 40 层网络分成 20 层编码器 + 20 层解码器（解码器全局 KV 由编码器末隐态投影），预填充减半但留下\"带宽受限的预填充尾巴\"；CED-Loop 把解码器再按 r=2 循环，物理块数减半（Qwen3-1.7B：14 层解码器只用 7 个物理块），参数 −20.2%（1.72B→1.37B）、分析 KV 足迹 1K 上下文 −40%、45%（4K）、训练峰值显存最低 31.2 GiB、TPOT −2.7%、吞吐 +2.8%、空闲显存 −14.3%。"
+    },
+    {
+      "arxiv_id": "2612.07060",
+      "title": "Reason Slowly, Drive Fast: Distilling Explicit Reasoning into Latent Tokens for End-to-End Driving",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.07060/tech_analysis.md",
+      "one_line_summary": "RIDE 用两条结构相同、信息获取不同的 VLM 路径（教师见特权信息、学生只看车载观测），通过内部自蒸馏把推理内化进潜在 token；2B 模型在 WOD-E2E 上 RFS 8.0163、单步规划仅 103.2 ms，位居最强方法之列且延迟远低于推理链式系统。"
+    },
+    {
+      "arxiv_id": "2612.07145",
+      "title": "MedKAD: Knowledge-Aligned On-Policy Distillation for Medical Visual Question Answering",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation",
+        "edge-deployment",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.07145/tech_analysis.md",
+      "one_line_summary": "MedKAD 在答案条件教师之外补充与问题相关的医学知识、对齐教师的成像解读，三种 Qwen3-VL 师生配置下在 OmniMedVQA 八个模态的平均准确率均提升超过 10 个百分点。"
+    },
+    {
+      "arxiv_id": "2612.07240",
+      "title": "GraphGram: Compressing LLM Input Embeddings with Shared Spelling Graphs",
+      "category": "other",
+      "primary_arxiv_category": "cs.CL",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07240/tech_analysis.md",
+      "one_line_summary": "GraphGram 保持 tokenizer 与解码器不变，把选中的稠密 ASCII/Latin 行换成\"拼写图 + 图同构网络组合器\"：Qwen3.8-27B 上选中行 35.5× 压缩，5 次独立训练的 held-out WikiText-103 平均困惑度仅 +7.0%；而 cosine 相似度更高的 CARVQ（残差量化+学习修正）反而困惑度更差（11.58 vs 10.96）——**相似度不等于下游保真**。"
+    },
+    {
+      "arxiv_id": "2612.07395",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "category": "other",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "KV-cache-compression",
+        "efficient-attention"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07395/tech_analysis.md",
+      "one_line_summary": "MSA2 针对现代 GPU 的真实约束（矩阵单元算术强度、SFU 指数吞吐、计算通信编排）重设计 Main Branch 为 shared-KV MQA（单缓存向量兼作 K/V，dh=256，KV 缓存较 MSA 再降 4 倍）、加 2 层 lookahead indexer 与 rotary-free value，部署到 2.74T MoE 模型 MiniMax-M4 的每一层：KV 缓存每 token 每层较 M3 降 4×，FP8 prefill 与 decode 稀疏注意力 TFLOP/s 达 MSA 的 4.48× 与 8.00×。"
+    },
+    {
+      "arxiv_id": "2612.07418",
+      "title": "PACE: Predicting Action-Critical Evidence for KV Cache Compression in GUI Agents",
+      "category": "other",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation",
+        "KV-cache-compression",
+        "efficient-attention",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07418/tech_analysis.md",
+      "one_line_summary": "PACE 用\"未来动作查询\"（coordinate queries）的注意力富集度 + Joint-KV 敏感度在 40 个设定中 39 个超过基线：UI-TARS-1.5-7B 在 ScreenSpot-Pro 上 3% 保留率下达 38.01% 准确率；1% 保留率下 ScreenSpot-v2 比最强基线高 44.04 个百分点。"
+    },
+    {
+      "arxiv_id": "2612.07441",
+      "title": "When the Crop View Becomes Privileged: Length-Routed Teachers for High-Resolution Visual Self-Distillation",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.07441/tech_analysis.md",
+      "one_line_summary": "学生 rollout 长度本身就是一个免费的路由信号——把每批中 rollout 最短的 35% 题目路由给裁剪教师、其余给全图教师，在 Qwen3.5-2B/4B/9B 上 8 基准平均分别超全图教师 +2.2/+1.5/+1.1 点，也优于随机路由与按正确性/题型/注意力路由。"
+    },
+    {
+      "arxiv_id": "2612.07534",
+      "title": "VISTA: Efficient Multi-Teacher On-Policy Distillation for Large Language Models via Routing-Preserving Importance Sampling",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.CL",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.07534/tech_analysis.md",
+      "one_line_summary": "VISTA 把\"硬路由 + 精确教师池聚合\"的差距形式化为 route-direction discrepancy，用被路由教师作控制变量（control variate）做重要性采样，只需 1+p 次期望教师评估（与池大小 K 无关）即可无偏保持精确池更新方向，跨三能力域/三模型族/五种查询概率/四种域混合的实验中多域能力整合达 97%（相对精确池水平）。"
+    },
+    {
+      "arxiv_id": "2612.07603",
+      "title": "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving",
+      "category": "other",
+      "primary_arxiv_category": "cs.DC",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "KV-cache-compression",
+        "efficient-attention",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07603/tech_analysis.md",
+      "one_line_summary": "StateTier 按\"用途\"给状态分精度：**每个请求只拥有一个 fp32 运行态，每个休眠副本是按需分配的 int8 checkpoint**，运行/休眠共享弹性内存池——在两个架构族的量产混合模型上保持 fp32 精度，吞吐达 SGLang 最佳精确配置的 2.2×，且无需校准数据。"
+    },
+    {
+      "arxiv_id": "2612.07680",
+      "title": "Rider: Effective Acceleration of Rollback-Capable Diffusion Language Models",
+      "category": "other",
+      "primary_arxiv_category": "cs.CL",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07680/tech_analysis.md",
+      "one_line_summary": "Rider 用\"预测连击（prediction streak）\"判定哪些位置可安全复用 KV：单 token 回滚后其它位置的 top-1 预测与置信度往往不变，满足稳定性阈值的位置免重算；多模型多基准上端到端加速至 7.50×（少 73.31% 解码步），任务分比 SOTA 基线最高 +14.23 点，长提示下达 7.72×。"
+    },
+    {
+      "arxiv_id": "2612.07748",
+      "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+      "category": "knowledge_distillation",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "knowledge-distillation",
+        "on-policy-distillation"
+      ],
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.07748/tech_analysis.md",
+      "one_line_summary": "DWC 证明小样本候选集足以支撑教师监督（K-way 受限前向 KL 保持一致性）、因果教师反馈只依赖当前前缀（窗口化停止 + 前缀复用 + 同步边界终止），在 Qwen3-4B→1.7B 数学蒸馏上监督 token 吞吐 +29.1%（3,634 vs 2,814 obs/GPU-s）、完成时间 1.61× 更快（3.32h vs 5.36h），还把六基准宏观均分从 53.41% 提到 55.02%。"
+    },
+    {
+      "arxiv_id": "2612.07812",
+      "title": "Rethinking Efficient Multi-view 3D Geometric Perception by Exploiting Pretrained Registers as Cross-frame Proxies",
+      "category": "other",
+      "primary_arxiv_category": "cs.CV",
+      "actual_submitted_date": "2026-12-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "efficient-attention",
+        "application"
+      ],
+      "analysis_path": "papers/2026-12/other/2612.07812/tech_analysis.md",
+      "one_line_summary": "逐层敏感性分析发现 VGGT 的预训练 register token 天然承担跨帧\"信息枢纽\"角色、且密集跨帧注意力只在部分层关键；VGGT-R 用 register-guided attention 路由跨帧交互、保持完整 token 序列，每 global block 注意力 FLOPs 降约 99%，7-Scenes 深度估计与点云重建指标最高提升 16.7%/28.1%，1,000 帧输入下对 VGGT 加速 3.2×。"
+    }
+  ]
+}

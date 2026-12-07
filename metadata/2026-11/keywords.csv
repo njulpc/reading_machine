@@ -1,0 +1,3 @@
+arxiv_id,title,category,actual_submitted_date,announcement_group,keywords,analysis_path
+2612.06330,Level of Detail Attention: Allocating Resolution Instead of Sparsity,other,2026-11-04,2026-12-07,pruning;token-compression;efficient-attention;application,papers/2026-11/other/2612.06330/tech_analysis.md
+2612.06337,BitECG: Ultra-Compact 1.58-bit Ternary Neural Networks for Real-Time Edge ECG Biometrics,quantization,2026-11-07,2026-12-07,quantization;low-bit;knowledge-distillation;on-policy-distillation;edge-deployment;application,papers/2026-11/quantization/2612.06337/tech_analysis.md

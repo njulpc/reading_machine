@@ -1,0 +1,46 @@
+{
+  "query_window": "2026-12-03..2026-12-07（按 v1 实际分布：2026-12-03×3、2026-12-04×23、2026-11 anomaly×2；2026-12-05/12-06 未公告）",
+  "report_date": "2026-12-07",
+  "run_date": "2026-12-08",
+  "dedup_source_branches": 63,
+  "historical_analyzed_ids_count": 830,
+  "excluded_duplicate_ids": [],
+  "new_papers_count": 2,
+  "total_papers": 2,
+  "papers": [
+    {
+      "arxiv_id": "2612.06330",
+      "title": "Level of Detail Attention: Allocating Resolution Instead of Sparsity",
+      "category": "other",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-11-04",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "pruning",
+        "token-compression",
+        "efficient-attention",
+        "application"
+      ],
+      "analysis_path": "papers/2026-11/other/2612.06330/tech_analysis.md",
+      "one_line_summary": "LoD 对预训练 LLM 免权重修改改造，用语义区域（在线 growable regions，append-and-merge）+ 区域持有的 exact pages + 平方根调度，实现 O(N^1.5) prefill、O(N^0.5) decode；Qwen3.8 上 128K 提示批量 8 基准两层 LoD 注意力计算加速 >6×；区域持有的 mean-residual INT4 KV 存储到 128K 时省 >50% VRAM；并演示 MiniMax-H3 视频生成与 K2 Horizon 上的通用性。"
+    },
+    {
+      "arxiv_id": "2612.06337",
+      "title": "BitECG: Ultra-Compact 1.58-bit Ternary Neural Networks for Real-Time Edge ECG Biometrics",
+      "category": "quantization",
+      "primary_arxiv_category": "cs.LG",
+      "actual_submitted_date": "2026-11-07",
+      "announcement_group": "2026-12-07",
+      "keywords": [
+        "quantization",
+        "low-bit",
+        "knowledge-distillation",
+        "on-policy-distillation",
+        "edge-deployment",
+        "application"
+      ],
+      "analysis_path": "papers/2026-11/quantization/2612.06337/tech_analysis.md",
+      "one_line_summary": "通过 BitNet b1.58 式三值量化感知训练（QAT）+ 两阶段训练 + 人口级再校准 + 信号域精化，把一个 ECG 识别 1D-CNN 压到 0.15–0.28 MB 权重、亚 350 KB 总内存占用，同时在 Heartprint/ECG-ID/CYBHi 三个数据集上达到与 FP32 学生模型相当（甚至更高）的识别精度。"
+    }
+  ]
+}
