@@ -1,70 +1,50 @@
-# BitECG (arXiv:2612.06337) 复现 — 1.58-bit 三值 QAT
+# BitECG（arXiv:2612.06337）数值诊断
 
-## 复现内容
+本目录实现论文量化算子的数值路径和一个迷你合成训练实验，**不是完整 ECG 生物识别复现**。Qwen 实验是把算子直接用于预训练权重的 PTQ 诊断，不能替代论文 QAT。
 
-对应论文 **BitECG: Ultra-Compact 1.58-bit Ternary Neural Networks for Real-Time Edge ECG Biometrics**（v1: 2026-11-07，随 2026-12-07 公告组首次出现）。
+## 代码审查与验证
 
-`demo.py` 实现并验证论文的以下核心算法组件：
+审查日期：2026-12-08。算法一致性：**部分一致（修复前核心公式不一致）**。
 
-1. **1.58-bit 三值量化**（BitNet b1.58 风格）：γ = mean(|W|)（per-tensor / per-output-channel / group-wise 三种粒度），
-   `w_t = clip(round(W/γ), -1, 1)`，反量化 `Ŵ = w_t·γ`。
-2. **STE**：前向用 Ŵ，反向梯度直通。
-3. **结构化设计**（论文 III-B）：首个卷积层（原始波形输入）保持 FP32；其后 SubLN（per-position LayerNorm）+ 三值卷积/BitLinear。
-4. **两阶段训练**（论文 III-C）：Phase 1 FP32 warmup → Phase 2 冻结首层/头、激活三值层 QAT。
+依据：[原论文 PDF，III-A/B/C](https://arxiv.org/pdf/2612.06337)，已读取正文；HTML 获取失败，使用 PDF 文本。对应分析文件是 `papers/2026-11/quantization/2612.06337/tech_analysis.md`，分析文件的 absmean 概述不符合原文公式，以原文为准。
 
-## 运行方式
+### 对照、修复及边界
+
+- 权重按输出通道 L2 归一化，再减通道均值；β 为中心化后绝对均值，阈值为 0.7β，三值码为 −1/0/+1。反量化尺度按原文式 (2) **逐字实现 norm(W)·β/128**。原先直接 absmean/round 的算子已替换；不擅自删去 /128 来改善精度。
+- 补齐式 (3) 的对称 A8 动态逐 token/卷积位置 absmax 量化（−127…127），STE 保留 latent 权重梯度；零通道有限值处理。无 group size、异常值分拆或数据驱动位宽搜索。
+- 每个三值卷积前有 SubLN。首层与分类头保留 FP32；本 demo 的通道宽度、分类头仍为迷你版本，没有论文的 ArcFace/BN 嵌入头、KD、SupCon、人口统计再校准、评分白化或记录隔离数据协议。
+- warmup 改为 30 epoch、AdamW 1e-3/cosine；QAT 为 3 epoch、1e-5。冻结 patch/head、更新 latent 主干与归一化是本 demo 对训练文字的工程解释，并非作者训练代码确认的细节。
+- 修复原测试集只含最后一类的问题：合成数据按类随机分层，训练每类 51 条、测试每类 13 条，无样本交集。此切分仅适用于独立合成样本，不等同真实 ECG 的记录/会话隔离。
+- 移除不属于本文的 group128 分支、未经验证的 16× 显存结论及“QAT 达到 FP32”结论。Qwen 保留 embedding/lm_head，避免量化共享输出权重连带更改输入嵌入；实际仍为浮点反量化执行，没有 packed 三值内核。
+
+### 真实执行
+
+**真实 Qwen3-0.6B：已跑通数值量化全路径；完整论文方法与精度：未复现。未使用 mock。**
+
+在仓库根目录执行：
 
 ```bash
-/usr/bin/python3 demo.py
+HF_HUB_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache08 /usr/bin/python3 -u scripts/quantization/2612.06337/demo.py --export-dir /private/tmp/quant_audit08/2612.06337
+PYTHONPYCACHEPREFIX=/private/tmp/pycache08 /usr/bin/python3 -m py_compile scripts/quantization/2612.06337/demo.py scripts/quantization/2612.06673/demo.py scripts/quantization/test_review.py
+PYTHONPYCACHEPREFIX=/private/tmp/pycache08 /usr/bin/python3 scripts/quantization/test_review.py
 ```
 
-依赖：`torch 2.8.0`、`transformers 4.57.6`（本机 `/usr/bin/python3` 实测）；Qwen3-0.6B 权重经 HuggingFace 缓存加载（已缓存，离线可跑）。CPU 运行全程约 15 秒。
+参数：默认运行 A+B；`--part a/b/all` 选择路径；`--export-dir` 可选；`QWEN_MODEL_PATH` 可指定本地模型。复用 HF 缓存 revision：
+`c1899de289a04d12100db370d81485cdf75e47ca`。
 
-## 实测结果（2026-12-08，本机 CPU）
+环境：Apple M4 / 16 GiB，macOS 26.6.2，CPU 4 线程，MPS 不可用；Python 3.9.6、torch 2.8.0、transformers 4.57.6、safetensors 0.7.0、NumPy 2.0.2。
 
-### Part A：小张量端到端验证（合成 ECG 样信号，4 类 × 64 样本）
-
-| 项目 | 结果 |
+| 验证项 | 本次结果 |
 |---|---|
-| Phase 1 结束（FP32 warmup 40 epoch） | 100.0% |
-| FP32 参照（139 epoch 全精度） | 100.0% |
-| **1.58-bit QAT（40 warmup + 100 QAT）** | **100.0%** |
-| 三值性校验（每通道不同取值数） | 3，对称性 OK（{-a, 0, +a}） |
-| 三值层参数占比 | 96.8%（首层与分类头 FP32） |
+| demo 子进程 | 退出 0；完整 A+B+导出 7.21 秒 |
+| 合成分类 | FP32 100%；QAT **25%**，未达到 FP32 |
+| 模型/tokenizer、输入准备 | 真实缓存加载；探针 55 token；无离线校准集，权重统计及 A8 尺度均直接计算 |
+| 权重替换 | 196 个主干 Linear，440,401,920 权重；每层输入 A8 |
+| 前向 | logits/loss 有限；CE 3.544649 → **108.568275** |
+| 生成 | 4 token：`[16878,16878,16878,16878]`；明显退化 |
+| 导出回读 | 196 个 FP32 替换张量逐个保存并精确比较通过 |
+| 语法/导入/核心算子 | 编译通过；共享 6 项测试全通过 |
 
-结论：三值 QAT 的 shadow-weight + STE 训练在本任务上达到 FP32 同等精度，论文训练侧算法逻辑复现通过。
+导出是依赖原始 checkpoint 的诊断替换张量，不是独立模型或低位打包格式；恢复时还需安装 `activation_int8` 输入 hook。未修改的参数从原始模型获取。清单说明该限制。实测记录在 `validation.json`；大文件仅在 `/private/tmp`。
 
-### Part B：Qwen3-0.6B 权重量化（探针文本 60 token 的 mean CE / 等效 PPL）
-
-| 方案 | mean CE | 等效 PPL |
-|---|---|---|
-| FP32 | 3.5446 | 34.63 |
-| per-channel INT8（对照锚） | 3.5938 | 36.37 |
-| 1.58-bit 三值（per-channel absmean） | 13.0880 | ≈4.8×10⁵ |
-| 1.58-bit 三值（group-128 absmean） | 13.4302 | ≈6.8×10⁵ |
-
-权重显存估算：2384 MB → 149 MB（≈16×，按 2 bit/权重 + FP32 非线性层）。
-
-### 结果解读（真实原因分析，非掩饰）
-
-- **INT8 per-channel 几乎无损（ΔCE +0.05）**，说明代码路径与模型加载正确。
-- **直接 PT 三值完全崩溃是预期且忠实的结果**：BitNet/BitECG 类方法的本质是 *QAT from scratch*——权重在训练中被"带"到三值格点附近，scale γ 与网络激活分布共同演化；对一个在 FP32 下收敛的预训练模型做事后三值化，量化噪声远超权重局部曲率可吸收的范围（本机无 GPU、60 token 探针仅作量级判断）。论文自身从未声称 PT 可行（其所有结果均为 QAT + 再校准 + 评分侧精化）。
-- 因此本复现的合格判据是 **Part A**：在小张量上完整跑通"FP32 warmup → 三值 QAT"两阶段并达到 FP32 精度，且前向生效权重逐通道严格为 {-a, 0, +a}。
-
-## 与论文的对应关系及诚实边界
-
-| 论文组件 | 复现情况 |
-|---|---|
-| 三值量化 + absmean 缩放 + STE | ✅ 完整实现 |
-| SubLN 结构 | ✅ 以 per-position LayerNorm 实现 |
-| 首层 FP32 / 三值主干 / FP32 头 | ✅ 结构对齐 |
-| 两阶段训练（warmup → QAT，冻结首层与头） | ✅ 完整实现 |
-| Qwen3-0.6B 真实量化执行 | ✅ Part B 实际执行三值化并测 CE |
-| KD from 2× 教师、SupCon、人口级再校准 | ⚠️ 未实现（需要完整训练 pipeline；Part A 以纯 CE 验证量化训练主链路） |
-| PCA 白化 / 模板拒绝（评分侧） | ❌ 未实现（属评分协议，非量化算法） |
-| MCU 位串行内核延迟/能耗 | ❌ 无法复现（论文自承为软件模拟，无真实内核） |
-
-## 限制
-
-- Part A 为合成信号小任务，验证的是算法机制而非论文精度数字（Heartprint/ECG-ID 需要真实数据集与完整评分协议）。
-- Part B 探针文本仅 60 token，PPL 量级判断用；崩溃结论对探针选择不敏感（多个随机抽样 CE 均 >10）。
+未完成原因：实现只覆盖算子与迷你训练，缺少完整训练/评测组件和真实 ECG 数据；本次既未重现论文准确率，也不能从算子执行成功推断模型可用。保留了 LibreSSL 和非采样生成参数警告，均未导致退出失败。

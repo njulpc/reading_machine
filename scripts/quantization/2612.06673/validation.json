@@ -1,0 +1,93 @@
+{
+  "real_model": "Qwen/Qwen3-0.6B",
+  "base": 1.529655933380127,
+  "edited_fp": 0.7523976713418961,
+  "layers": 196,
+  "calibration_prompts": 4,
+  "calibration_tokens": 27,
+  "scope": "synthetic residual rank-one edit, full transformer RTN, no GGUF/refusal claim",
+  "results": [
+    {
+      "bits": 8,
+      "forced": false,
+      "quant_base": 1.5453524589538574,
+      "route_a": 0.7367468327283859,
+      "route_c": 0.7900310605764389,
+      "edit_effect_a": -0.8086056262254715,
+      "edit_effect_c": -0.7553213983774185,
+      "interaction_a": -0.0313473641872406,
+      "generated_ids": [
+        90072,
+        6200,
+        49069,
+        31460
+      ],
+      "adapter_merge_error": 7.361173629760742e-06
+    },
+    {
+      "bits": 4,
+      "forced": false,
+      "quant_base": 1.3990046977996826,
+      "route_a": 1.313524179160595,
+      "route_c": 1.7995658814907074,
+      "edit_effect_a": -0.08548051863908768,
+      "edit_effect_c": 0.4005611836910248,
+      "interaction_a": 0.6917777433991432,
+      "generated_ids": [
+        133053,
+        271,
+        32313,
+        11
+      ],
+      "adapter_merge_error": 1.4290213584899902e-05
+    },
+    {
+      "bits": 2,
+      "forced": false,
+      "quant_base": 0.9701949656009674,
+      "route_a": 0.7601916044950485,
+      "route_c": 0.9048642516136169,
+      "edit_effect_a": -0.21000336110591888,
+      "edit_effect_c": -0.06533071398735046,
+      "interaction_a": 0.567254900932312,
+      "generated_ids": [
+        104347,
+        113396,
+        62639,
+        1463
+      ],
+      "adapter_merge_error": 2.384185791015625e-07
+    },
+    {
+      "bits": 4,
+      "forced": true,
+      "quant_base": 1.1311817169189453,
+      "route_a": -0.0063582658767700195,
+      "route_c": 1.1398634761571884,
+      "edit_effect_a": -1.1375399827957153,
+      "edit_effect_c": 0.008681759238243103,
+      "interaction_a": -0.36028172075748444,
+      "generated_ids": [
+        43238,
+        16,
+        271,
+        16
+      ],
+      "adapter_merge_error": 2.436339855194092e-06
+    }
+  ],
+  "export_format": "float32 layer replacements plus adapter.pt; use original checkpoint and adapter_output hook",
+  "export_verified_layers": 196,
+  "seconds": 14.892591542000002,
+  "id": "2612.06673",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "scripts/quantization/2612.06673/demo.py",
+    "--export-dir",
+    "/private/tmp/quant_audit08/2612.06673"
+  ],
+  "exit_code": 0,
+  "review_date": "2026-12-08",
+  "core_tests": "6 passed; py_compile passed"
+}

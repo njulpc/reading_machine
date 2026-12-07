@@ -1,0 +1,29 @@
+{
+  "real_model": "Qwen/Qwen3-0.6B",
+  "token_count": 55,
+  "layers": 196,
+  "quantized_weights": 440401920,
+  "fp_ce": 3.5446488857269287,
+  "quant_ce": 108.56827545166016,
+  "generated_ids": [
+    16878,
+    16878,
+    16878,
+    16878
+  ],
+  "scope": "literal BitECG W-ternary/A8 operator applied post-training, not BitECG QAT",
+  "seconds": 7.2129755,
+  "export_format": "float32 per-layer replacements; original checkpoint required; install activation_int8 input hooks on listed layers",
+  "export_verified_layers": 196,
+  "id": "2612.06337",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "scripts/quantization/2612.06337/demo.py",
+    "--export-dir",
+    "/private/tmp/quant_audit08/2612.06337"
+  ],
+  "exit_code": 0,
+  "review_date": "2026-12-08",
+  "core_tests": "6 passed; py_compile passed"
+}
