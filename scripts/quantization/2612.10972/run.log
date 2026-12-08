@@ -1,0 +1,29 @@
+FP8 E4M3 网格点数: 239 (含 0，排除 NaN)
+[RTN] R=0.57  noise/signal=0.792  亚步长存活率=0.002
+[SR] R=1.016  noise/signal=1.218  亚步长存活率=0.148
+[CoSR] R=1.048  noise/signal=1.22  亚步长存活率=0.148
+
+=== SUMMARY ===
+{
+  "RTN": {
+    "R": 0.57,
+    "noise_over_signal": 0.792,
+    "subgap_survival": 0.002
+  },
+  "SR": {
+    "R": 1.016,
+    "noise_over_signal": 1.218,
+    "subgap_survival": 0.148
+  },
+  "CoSR": {
+    "R": 1.048,
+    "noise_over_signal": 1.22,
+    "subgap_survival": 0.148
+  }
+}
+
+论文对照：RTN 丢失亚步长更新（R<1）、把部分更新舍成整步；
+SR/CoSR 保持 R≈1，但 SR 的舍入噪声超过更新信号（>1×）。
+本脚本在精确 E4M3 网格模拟下验证上述排序：RTN 抑制更新、
+SR 噪声>信号；CoSR 与 SR 在单参数单步指标上一致（无偏二维舍入的
+理论性质），其增益来自跨方向/跨步耦合，未在小规模单参数模拟中体现。

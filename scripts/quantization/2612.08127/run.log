@@ -1,0 +1,28 @@
+quantized_unrecovered_source: W2=0.4087
+quantized_unrecovered_shifted: W2=0.2958
+n256_regression_source: W2=-0.0
+n256_regression_shifted: W2=0.0002
+n256_dm_source: W2=0.0026
+n256_dm_shifted: W2=0.0016
+n24_regression_source: W2=0.0008
+n24_regression_shifted: W2=0.0003
+n24_dm_source: W2=0.0017
+n24_dm_shifted: W2=0.0009
+
+=== SUMMARY ===
+{
+  "quantized_unrecovered_source": 0.4087,
+  "quantized_unrecovered_shifted": 0.2958,
+  "n256_regression_source": -0.0,
+  "n256_regression_shifted": 0.0002,
+  "n256_dm_source": 0.0026,
+  "n256_dm_shifted": 0.0016,
+  "n24_regression_source": 0.0008,
+  "n24_regression_shifted": 0.0003,
+  "n24_dm_source": 0.0017,
+  "n24_dm_shifted": 0.0009
+}
+
+论文对照：W2A4 量化使生成分布显著退化，分布级恢复优于点wise 回归、
+在分布偏移（COCO→MJHQ）下优势更大。本脚本为确定性生成器上的概念验证：
+若 DM 在 shifted 上 W2 更低则机制一致；扩散骨干（PixArt/SDXL）未复现。

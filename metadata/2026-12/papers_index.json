@@ -1,0 +1,813 @@
+{
+  "query_window": "2026-12-06~2026-12-08",
+  "report_date": "2026-12-08",
+  "run_date": "2026-12-09",
+  "dedup_source_branches": 64,
+  "historical_analyzed_ids_count": 858,
+  "excluded_duplicate_ids": [],
+  "new_papers_count": 89,
+  "total_papers": 89,
+  "papers": [
+    {
+      "arxiv_id": "2612.08134",
+      "title": "Locating Visual Information in Hybrid Linear-Attention Vision-Language Models: Training-Free Interventions on the KV Cache, Recurrent State and Convolution Cache",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Tue, 1 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08134/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08141",
+      "title": "Deleting a Word&#39;s Visual Tokens Does Not Delete the Word: Vision Encoders Copy It into Reader Tokens",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Tue, 1 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.08141/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.08211",
+      "title": "SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Fri, 4 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08211/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08309",
+      "title": "Training-Free Correlation-Aware Parallel Decoding for Diffusion Language Models",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Fri, 4 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08309/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08420",
+      "title": "Finding the 1% That Matters for Extreme Video-LLM Compression",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Fri, 4 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08420/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08425",
+      "title": "hls4ml-trainable: generating on-chip training hardware from Keras models with hls4ml",
+      "category": "other",
+      "primary_category": "Hardware Architecture (cs.AR)",
+      "v1_date": "Fri, 4 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08425/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08451",
+      "title": "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08451/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08612",
+      "title": "LIME: LIF Compression and Micro-architecture Design for Efficient SNN-Chiplet Deployment",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08612/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08622",
+      "title": "DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08622/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08657",
+      "title": "OVGGT++: Stable KV-Cache Retention for Constant-Cost Streaming Visual Geometry",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08657/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08683",
+      "title": "Universal Neuralese: Cross-Family KV-Cache Communication for Multi-Agent LLM Swarms",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08683/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08694",
+      "title": "FRESH: Keeping Residual Caches Fresh to Track Full Attention in Sparse Diffusion Transformers",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08694/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08713",
+      "title": "QUILL: Query-Induced Readout Leverage for Long-Context Cache Eviction",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08713/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08824",
+      "title": "Throughput optimal batching of tokens for LLM Inference",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08824/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08874",
+      "title": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08874/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.08952",
+      "title": "GlanceAttn: Glance-Compensated Sparse Attention for Fast and Accurate Video Diffusion",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.08952/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09015",
+      "title": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09015/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09048",
+      "title": "Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09048/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09052",
+      "title": "Dh\\=ir: Sovereign Compact Foundation Models Pretrained from Scratch on TPUs",
+      "category": "quantization",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.09052/tech_analysis.md",
+      "keywords": "quantization, GGUF, Q4_K_M, sovereign model"
+    },
+    {
+      "arxiv_id": "2612.09079",
+      "title": "LLMGD: Compressing LLMs with Layerwise Geodesic Distances",
+      "category": "knowledge_distillation",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.09079/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.09092",
+      "title": "Emptying Input Columns at a Fixed Weight Count: A Pre-Specified Placebo Test in Pruned Transformer Encoders",
+      "category": "pruning",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.09092/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.09152",
+      "title": "LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09152/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09186",
+      "title": "Bit Flips in Edge AI: Effects of Quantization, Kernels, and Accelerators on Neural Network Fault Behavior",
+      "category": "quantization",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.09186/tech_analysis.md",
+      "keywords": "quantization, INT8, bit flip, fault injection, edge AI"
+    },
+    {
+      "arxiv_id": "2612.09212",
+      "title": "Geometry-Aware Token Reduction for Zero-Shot Monocular Depth Estimation",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.09212/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.09221",
+      "title": "TASC: Sparse Attention for Video Diffusion with User-Specified Speedup Targets",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sat, 5 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09221/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09298",
+      "title": "",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09298/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09347",
+      "title": "Fine-Tuned or Just Prompted? Pitfalls in Evaluating Reasoning Compression for Small Language Models",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09347/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09375",
+      "title": "VCompactor: Learning Compact Vision Tokens for Frozen VLMs",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.09375/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.09434",
+      "title": "RIPPLE: Exploiting Token Stability Propagation for Efficient Diffusion LLM Decoding",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09434/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09494",
+      "title": "BitAcc: An End-to-End High-Performance Processing-Near-Memory BitNet Decoding Accelerator",
+      "category": "quantization",
+      "primary_category": "Hardware Architecture (cs.AR)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.09494/tech_analysis.md",
+      "keywords": "quantization, BitNet, ternary, processing-near-memory"
+    },
+    {
+      "arxiv_id": "2612.09555",
+      "title": "Transformer-Based Joint Entropy Modeling for Progressive Lossless Triangle-Mesh Compression",
+      "category": "other",
+      "primary_category": "Information Theory (cs.IT)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09555/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09566",
+      "title": "EAAR: Reliability-Controlled Verification for Visual Autoregressive Speculative Decoding",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09566/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09588",
+      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+      "category": "other",
+      "primary_category": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09588/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09590",
+      "title": "UAVLM: Efficient Real-Time VLMs for UAVs through Content-Aware Token Pruning",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.09590/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.09641",
+      "title": "Now, Not Next: Current-Correctness Supervision for Adaptive Computation",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09641/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09681",
+      "title": "Hierarchical Visual Evidence Search for Training-Free High-Resolution Image Understanding",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.09681/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.09817",
+      "title": "CMoE: Coarse-Grained Structured Sparsity in LLMs for Efficient Compute and Data Movement",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09817/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09934",
+      "title": "MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09934/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.09983",
+      "title": "Averages Hide Needles: Tilted Chunk Summaries with Exact Outliers for Long-Context Attention",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.09983/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10018",
+      "title": "EgoWAVE: Eye and Head Motion Decide When and Where to Encode for Efficient Egocentric Video Understanding on AR Glasses",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10018/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10019",
+      "title": "Where Do My Picojoules Go? Characterizing and Modeling Energy-Optimal SM Settings for Transformer Workloads",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10019/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10024",
+      "title": "An Outdated Tokenizer Setting Overstates RMU Unlearning on Tiny Aya",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10024/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10050",
+      "title": "Sparbliteration: Compute-Efficient Refusal Removal Through Sparse Column Editing",
+      "category": "pruning",
+      "primary_category": "Cryptography and Security (cs.CR)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10050/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10062",
+      "title": "Center-Based Predictive Information for Pruning and Explainability of Mamba-Based EEG Classifiers: A Case Study on Depression Detection",
+      "category": "pruning",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10062/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10091",
+      "title": "Tokens in the Bank: Cumulative Deadlines and Slack Reserves for Chunked-Prefill LLM Serving",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10091/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10092",
+      "title": "Tessera: Composing Structured Sparse Attention with Calibrated Coverage for Long-Context Prefilling",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10092/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10105",
+      "title": "GALA: Global Amortized Latent Attention for KV Cache Compression",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Sun, 6 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10105/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10178",
+      "title": "Prefill Does Not Need the Full FFN",
+      "category": "other",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10178/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10185",
+      "title": "Compressed Yet More Agreeable? Evaluating and Understanding Impact of Quantization on Sycophancy in Large Language Models",
+      "category": "quantization",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.10185/tech_analysis.md",
+      "keywords": "quantization, sycophancy, LLM safety, 4-bit"
+    },
+    {
+      "arxiv_id": "2612.10203",
+      "title": "YOYO: Training-Free Revisable Visual Token Compression for Video LLMs",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10203/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10247",
+      "title": "GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step",
+      "category": "other",
+      "primary_category": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10247/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10249",
+      "title": "HERA: High Effective Rank Adaptation via Kronecker-Structured Bases for Parameter-Efficient Fine-Tuning",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10249/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10261",
+      "title": "Every Token Counts: Mass-Preserving Visual Token Compression for Video LLMs",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10261/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10291",
+      "title": "AI Token Economics: A Cross-Layer Cost Model for LLM Inference on GPU, Optical, and CXL Memory Infrastructure",
+      "category": "other",
+      "primary_category": "Hardware Architecture (cs.AR)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10291/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10300",
+      "title": "FALD-Stereo: Frequency-Aware Low-Rank Distillation for Efficient Stereo Matching",
+      "category": "knowledge_distillation",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.10300/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.10360",
+      "title": "A Memory You Can&#39;t Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10360/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10361",
+      "title": "How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10361/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10406",
+      "title": "Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10406/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10434",
+      "title": "End-Edge-Cloud Split Computing for LLMs, VLMs, VLAs, and Agentic AI: Systems, Orchestration, Challenges, and Emerging Directions",
+      "category": "other",
+      "primary_category": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10434/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10446",
+      "title": "Coarse-to-Sparse Diffusion for Efficient Image and Video Generation",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10446/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10463",
+      "title": "Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models",
+      "category": "other",
+      "primary_category": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10463/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10488",
+      "title": "Style, Not Capability: Question-Type Invariance Reveals What Distillation Transfers",
+      "category": "knowledge_distillation",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.10488/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.10495",
+      "title": "Fused Geospatial Embeddings for Compact Neural Representations: A Winning Solution to the Embed2Scale Challenge",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Wed, 2 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10495/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10603",
+      "title": "Compression of Constant Matrix Multiplication with Column-Paired Common Subexpression-based Quantization",
+      "category": "quantization",
+      "primary_category": "Hardware Architecture (cs.AR)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.10603/tech_analysis.md",
+      "keywords": "quantization, common subexpression, CSE, NF4"
+    },
+    {
+      "arxiv_id": "2612.10628",
+      "title": "StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration",
+      "category": "knowledge_distillation",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.10628/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.10774",
+      "title": "RegGraft: Region-Aware Block Reuse in Diffusion Transformers",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10774/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10823",
+      "title": "TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10823/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10826",
+      "title": "PLD-Prune: Training-Free Visual Token Reduction via Pseudo-Label-Guided Logit Decomposition",
+      "category": "pruning",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10826/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10879",
+      "title": "Noise Forcing: Noise-Aware Teacher Supervision for Few-Step Visual Generation",
+      "category": "knowledge_distillation",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.10879/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.10893",
+      "title": "Joint Interpretability-Guided Pruning and Near-Optimal Weight Quantisation for Deep Vehicular Channel Estimators",
+      "category": "quantization",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.10893/tech_analysis.md",
+      "keywords": "quantization, TurboQuant, vector quantization, vehicular channel"
+    },
+    {
+      "arxiv_id": "2612.10933",
+      "title": "Meta-Learning for Token-level Visual Evidence Selection in On-Policy Self-Distillation",
+      "category": "knowledge_distillation",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.10933/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.10955",
+      "title": "CrossReplay: Prefix Caching Across Hybrid Language Models",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10955/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10965",
+      "title": "Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning in LLMs and MLLMs",
+      "category": "pruning",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/pruning/2612.10965/tech_analysis.md",
+      "keywords": "pruning, sparsity, structured pruning"
+    },
+    {
+      "arxiv_id": "2612.10972",
+      "title": "CoSR: Memory-Efficient FP8 Training for Multitask Reinforcement Learning",
+      "category": "quantization",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.10972/tech_analysis.md",
+      "keywords": "FP8, stochastic rounding, reinforcement learning, CoSR"
+    },
+    {
+      "arxiv_id": "2612.10980",
+      "title": "Echo Distillation: Language Model Self-Improvement with Repeated Teacher Prompts",
+      "category": "knowledge_distillation",
+      "primary_category": "Computation and Language (cs.CL)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.10980/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.10981",
+      "title": "Auditing and Extending Constant-Memory Hybrid Reasoning Models: Theory, Intervention-Based Diagnostics, and Transactional Serving on EdgeRock-4B",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10981/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10988",
+      "title": "Repurposing Microcontroller Graphics Engines for Deep Learning Inference",
+      "category": "other",
+      "primary_category": "Hardware Architecture (cs.AR)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10988/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.10995",
+      "title": "One Model, Every Size: Training-Free Compression with Weight Tiles as Random Points",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.10995/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11081",
+      "title": "SHARD: Sub-Transformer Harnessing for Adaptive Resource-Aware Deployment",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11081/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11125",
+      "title": "MicroHAR: Kernel-Aware Design for Efficient Human Activity Recognition on Resource-Constrained Microcontrollers",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11125/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11196",
+      "title": "SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload",
+      "category": "other",
+      "primary_category": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11196/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11251",
+      "title": "Cross-Token Linear Adapter Modules for Efficient Text-to-Image Finetuning of Diffusion Transformers",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11251/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11281",
+      "title": "Where the Weights Are: Embedding-Aware Pruning, Distillation, and Quantization of BiLSTM Sentiment Classifiers for CPU Deployment",
+      "category": "quantization",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/quantization/2612.11281/tech_analysis.md",
+      "keywords": "pruning, distillation, INT8, BiLSTM, embedding"
+    },
+    {
+      "arxiv_id": "2612.11322",
+      "title": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+      "category": "knowledge_distillation",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/knowledge_distillation/2612.11322/tech_analysis.md",
+      "keywords": "knowledge distillation, teacher-student"
+    },
+    {
+      "arxiv_id": "2612.11383",
+      "title": "AVCache: Cross-Modal-Aware Diffusion Caching for Fast Audio-Video Generation",
+      "category": "other",
+      "primary_category": "Sound (cs.SD)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11383/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11484",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11484/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11533",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "category": "other",
+      "primary_category": "Artificial Intelligence (cs.AI)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11533/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11620",
+      "title": "What Learned KV-Cache Compensation Actually Repairs",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11620/tech_analysis.md",
+      "keywords": "model compression"
+    },
+    {
+      "arxiv_id": "2612.11715",
+      "title": "LoopViM: Looped Visual Memory Transformer",
+      "category": "other",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 7 Dec 2026",
+      "analysis_path": "papers/2026-12/other/2612.11715/tech_analysis.md",
+      "keywords": "model compression"
+    }
+  ]
+}

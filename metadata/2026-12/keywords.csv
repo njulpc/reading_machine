@@ -1,0 +1,90 @@
+arxiv_id,title,category,v1_date,keywords
+2612.08134,"Locating Visual Information in Hybrid Linear-Attention Vision-Language Models: Training-Free Interventions on the KV Cache, Recurrent State and Convolution Cache",other,"Tue, 1 Dec 2026",model compression
+2612.08141,Deleting a Word&#39;s Visual Tokens Does Not Delete the Word: Vision Encoders Copy It into Reader Tokens,pruning,"Tue, 1 Dec 2026","pruning, sparsity, structured pruning"
+2612.08211,SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding,other,"Fri, 4 Dec 2026",model compression
+2612.08309,Training-Free Correlation-Aware Parallel Decoding for Diffusion Language Models,other,"Fri, 4 Dec 2026",model compression
+2612.08420,Finding the 1% That Matters for Extreme Video-LLM Compression,other,"Fri, 4 Dec 2026",model compression
+2612.08425,hls4ml-trainable: generating on-chip training hardware from Keras models with hls4ml,other,"Fri, 4 Dec 2026",model compression
+2612.08451,EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization,other,"Sat, 5 Dec 2026",model compression
+2612.08612,LIME: LIF Compression and Micro-architecture Design for Efficient SNN-Chiplet Deployment,other,"Sat, 5 Dec 2026",model compression
+2612.08622,DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference,other,"Sat, 5 Dec 2026",model compression
+2612.08657,OVGGT++: Stable KV-Cache Retention for Constant-Cost Streaming Visual Geometry,other,"Sat, 5 Dec 2026",model compression
+2612.08683,Universal Neuralese: Cross-Family KV-Cache Communication for Multi-Agent LLM Swarms,other,"Sat, 5 Dec 2026",model compression
+2612.08694,FRESH: Keeping Residual Caches Fresh to Track Full Attention in Sparse Diffusion Transformers,other,"Sat, 5 Dec 2026",model compression
+2612.08713,QUILL: Query-Induced Readout Leverage for Long-Context Cache Eviction,other,"Sat, 5 Dec 2026",model compression
+2612.08824,Throughput optimal batching of tokens for LLM Inference,other,"Sat, 5 Dec 2026",model compression
+2612.08874,LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs,other,"Sat, 5 Dec 2026",model compression
+2612.08952,GlanceAttn: Glance-Compensated Sparse Attention for Fast and Accurate Video Diffusion,other,"Sat, 5 Dec 2026",model compression
+2612.09015,JELLO: Learning to Loop Diffusion Transformers for Reward Alignment,other,"Sat, 5 Dec 2026",model compression
+2612.09048,Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs,other,"Sat, 5 Dec 2026",model compression
+2612.09052,Dh\=ir: Sovereign Compact Foundation Models Pretrained from Scratch on TPUs,quantization,"Sat, 5 Dec 2026","quantization, GGUF, Q4_K_M, sovereign model"
+2612.09079,LLMGD: Compressing LLMs with Layerwise Geodesic Distances,knowledge_distillation,"Sat, 5 Dec 2026","knowledge distillation, teacher-student"
+2612.09092,Emptying Input Columns at a Fixed Weight Count: A Pre-Specified Placebo Test in Pruned Transformer Encoders,pruning,"Sat, 5 Dec 2026","pruning, sparsity, structured pruning"
+2612.09152,LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation,other,"Sat, 5 Dec 2026",model compression
+2612.09186,"Bit Flips in Edge AI: Effects of Quantization, Kernels, and Accelerators on Neural Network Fault Behavior",quantization,"Sat, 5 Dec 2026","quantization, INT8, bit flip, fault injection, edge AI"
+2612.09212,Geometry-Aware Token Reduction for Zero-Shot Monocular Depth Estimation,pruning,"Sat, 5 Dec 2026","pruning, sparsity, structured pruning"
+2612.09221,TASC: Sparse Attention for Video Diffusion with User-Specified Speedup Targets,other,"Sat, 5 Dec 2026",model compression
+2612.09298,,other,"Sun, 6 Dec 2026",model compression
+2612.09347,Fine-Tuned or Just Prompted? Pitfalls in Evaluating Reasoning Compression for Small Language Models,other,"Sun, 6 Dec 2026",model compression
+2612.09375,VCompactor: Learning Compact Vision Tokens for Frozen VLMs,pruning,"Sun, 6 Dec 2026","pruning, sparsity, structured pruning"
+2612.09434,RIPPLE: Exploiting Token Stability Propagation for Efficient Diffusion LLM Decoding,other,"Sun, 6 Dec 2026",model compression
+2612.09494,BitAcc: An End-to-End High-Performance Processing-Near-Memory BitNet Decoding Accelerator,quantization,"Sun, 6 Dec 2026","quantization, BitNet, ternary, processing-near-memory"
+2612.09555,Transformer-Based Joint Entropy Modeling for Progressive Lossless Triangle-Mesh Compression,other,"Sun, 6 Dec 2026",model compression
+2612.09566,EAAR: Reliability-Controlled Verification for Visual Autoregressive Speculative Decoding,other,"Sun, 6 Dec 2026",model compression
+2612.09588,MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving,other,"Sun, 6 Dec 2026",model compression
+2612.09590,UAVLM: Efficient Real-Time VLMs for UAVs through Content-Aware Token Pruning,pruning,"Sun, 6 Dec 2026","pruning, sparsity, structured pruning"
+2612.09641,"Now, Not Next: Current-Correctness Supervision for Adaptive Computation",other,"Sun, 6 Dec 2026",model compression
+2612.09681,Hierarchical Visual Evidence Search for Training-Free High-Resolution Image Understanding,pruning,"Sun, 6 Dec 2026","pruning, sparsity, structured pruning"
+2612.09817,CMoE: Coarse-Grained Structured Sparsity in LLMs for Efficient Compute and Data Movement,other,"Sun, 6 Dec 2026",model compression
+2612.09934,MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment,other,"Sun, 6 Dec 2026",model compression
+2612.09983,Averages Hide Needles: Tilted Chunk Summaries with Exact Outliers for Long-Context Attention,other,"Sun, 6 Dec 2026",model compression
+2612.10018,EgoWAVE: Eye and Head Motion Decide When and Where to Encode for Efficient Egocentric Video Understanding on AR Glasses,other,"Sun, 6 Dec 2026",model compression
+2612.10019,Where Do My Picojoules Go? Characterizing and Modeling Energy-Optimal SM Settings for Transformer Workloads,other,"Sun, 6 Dec 2026",model compression
+2612.10024,An Outdated Tokenizer Setting Overstates RMU Unlearning on Tiny Aya,other,"Sun, 6 Dec 2026",model compression
+2612.10050,Sparbliteration: Compute-Efficient Refusal Removal Through Sparse Column Editing,pruning,"Sun, 6 Dec 2026","pruning, sparsity, structured pruning"
+2612.10062,Center-Based Predictive Information for Pruning and Explainability of Mamba-Based EEG Classifiers: A Case Study on Depression Detection,pruning,"Sun, 6 Dec 2026","pruning, sparsity, structured pruning"
+2612.10091,Tokens in the Bank: Cumulative Deadlines and Slack Reserves for Chunked-Prefill LLM Serving,other,"Sun, 6 Dec 2026",model compression
+2612.10092,Tessera: Composing Structured Sparse Attention with Calibrated Coverage for Long-Context Prefilling,other,"Sun, 6 Dec 2026",model compression
+2612.10105,GALA: Global Amortized Latent Attention for KV Cache Compression,other,"Sun, 6 Dec 2026",model compression
+2612.10178,Prefill Does Not Need the Full FFN,other,"Mon, 7 Dec 2026",model compression
+2612.10185,Compressed Yet More Agreeable? Evaluating and Understanding Impact of Quantization on Sycophancy in Large Language Models,quantization,"Mon, 7 Dec 2026","quantization, sycophancy, LLM safety, 4-bit"
+2612.10203,YOYO: Training-Free Revisable Visual Token Compression for Video LLMs,pruning,"Mon, 7 Dec 2026","pruning, sparsity, structured pruning"
+2612.10247,GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step,other,"Mon, 7 Dec 2026",model compression
+2612.10249,HERA: High Effective Rank Adaptation via Kronecker-Structured Bases for Parameter-Efficient Fine-Tuning,other,"Mon, 7 Dec 2026",model compression
+2612.10261,Every Token Counts: Mass-Preserving Visual Token Compression for Video LLMs,pruning,"Mon, 7 Dec 2026","pruning, sparsity, structured pruning"
+2612.10291,"AI Token Economics: A Cross-Layer Cost Model for LLM Inference on GPU, Optical, and CXL Memory Infrastructure",other,"Mon, 7 Dec 2026",model compression
+2612.10300,FALD-Stereo: Frequency-Aware Low-Rank Distillation for Efficient Stereo Matching,knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.10360,A Memory You Can&#39;t Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference,other,"Mon, 7 Dec 2026",model compression
+2612.10361,How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning,pruning,"Mon, 7 Dec 2026","pruning, sparsity, structured pruning"
+2612.10406,Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning,pruning,"Mon, 7 Dec 2026","pruning, sparsity, structured pruning"
+2612.10434,"End-Edge-Cloud Split Computing for LLMs, VLMs, VLAs, and Agentic AI: Systems, Orchestration, Challenges, and Emerging Directions",other,"Mon, 7 Dec 2026",model compression
+2612.10446,Coarse-to-Sparse Diffusion for Efficient Image and Video Generation,other,"Mon, 7 Dec 2026",model compression
+2612.10463,Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models,other,"Mon, 7 Dec 2026",model compression
+2612.10488,"Style, Not Capability: Question-Type Invariance Reveals What Distillation Transfers",knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.10495,Fused Geospatial Embeddings for Compact Neural Representations: A Winning Solution to the Embed2Scale Challenge,other,"Wed, 2 Dec 2026",model compression
+2612.10603,Compression of Constant Matrix Multiplication with Column-Paired Common Subexpression-based Quantization,quantization,"Mon, 7 Dec 2026","quantization, common subexpression, CSE, NF4"
+2612.10628,StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration,knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.10774,RegGraft: Region-Aware Block Reuse in Diffusion Transformers,other,"Mon, 7 Dec 2026",model compression
+2612.10823,TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs,other,"Mon, 7 Dec 2026",model compression
+2612.10826,PLD-Prune: Training-Free Visual Token Reduction via Pseudo-Label-Guided Logit Decomposition,pruning,"Mon, 7 Dec 2026","pruning, sparsity, structured pruning"
+2612.10879,Noise Forcing: Noise-Aware Teacher Supervision for Few-Step Visual Generation,knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.10893,Joint Interpretability-Guided Pruning and Near-Optimal Weight Quantisation for Deep Vehicular Channel Estimators,quantization,"Mon, 7 Dec 2026","quantization, TurboQuant, vector quantization, vehicular channel"
+2612.10933,Meta-Learning for Token-level Visual Evidence Selection in On-Policy Self-Distillation,knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.10955,CrossReplay: Prefix Caching Across Hybrid Language Models,other,"Mon, 7 Dec 2026",model compression
+2612.10965,Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning in LLMs and MLLMs,pruning,"Mon, 7 Dec 2026","pruning, sparsity, structured pruning"
+2612.10972,CoSR: Memory-Efficient FP8 Training for Multitask Reinforcement Learning,quantization,"Mon, 7 Dec 2026","FP8, stochastic rounding, reinforcement learning, CoSR"
+2612.10980,Echo Distillation: Language Model Self-Improvement with Repeated Teacher Prompts,knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.10981,"Auditing and Extending Constant-Memory Hybrid Reasoning Models: Theory, Intervention-Based Diagnostics, and Transactional Serving on EdgeRock-4B",other,"Mon, 7 Dec 2026",model compression
+2612.10988,Repurposing Microcontroller Graphics Engines for Deep Learning Inference,other,"Mon, 7 Dec 2026",model compression
+2612.10995,"One Model, Every Size: Training-Free Compression with Weight Tiles as Random Points",other,"Mon, 7 Dec 2026",model compression
+2612.11081,SHARD: Sub-Transformer Harnessing for Adaptive Resource-Aware Deployment,other,"Mon, 7 Dec 2026",model compression
+2612.11125,MicroHAR: Kernel-Aware Design for Efficient Human Activity Recognition on Resource-Constrained Microcontrollers,other,"Mon, 7 Dec 2026",model compression
+2612.11196,SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload,other,"Mon, 7 Dec 2026",model compression
+2612.11251,Cross-Token Linear Adapter Modules for Efficient Text-to-Image Finetuning of Diffusion Transformers,other,"Mon, 7 Dec 2026",model compression
+2612.11281,"Where the Weights Are: Embedding-Aware Pruning, Distillation, and Quantization of BiLSTM Sentiment Classifiers for CPU Deployment",quantization,"Mon, 7 Dec 2026","pruning, distillation, INT8, BiLSTM, embedding"
+2612.11322,Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation,knowledge_distillation,"Mon, 7 Dec 2026","knowledge distillation, teacher-student"
+2612.11383,AVCache: Cross-Modal-Aware Diffusion Caching for Fast Audio-Video Generation,other,"Mon, 7 Dec 2026",model compression
+2612.11484,MiniMax-M4: Scaling Model Intelligence Under Compute Constraints,other,"Mon, 7 Dec 2026",model compression
+2612.11533,LoopMax: Aggressive Speculative Decoding for Looped Transformers,other,"Mon, 7 Dec 2026",model compression
+2612.11620,What Learned KV-Cache Compensation Actually Repairs,other,"Mon, 7 Dec 2026",model compression
+2612.11715,LoopViM: Looped Visual Memory Transformer,other,"Mon, 7 Dec 2026",model compression

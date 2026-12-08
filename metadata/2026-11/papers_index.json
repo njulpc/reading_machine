@@ -1,0 +1,30 @@
+{
+  "query_window": "2026-12-06~2026-12-08",
+  "report_date": "2026-12-08",
+  "run_date": "2026-12-09",
+  "dedup_source_branches": 64,
+  "historical_analyzed_ids_count": 858,
+  "excluded_duplicate_ids": [],
+  "new_papers_count": 2,
+  "total_papers": 2,
+  "papers": [
+    {
+      "arxiv_id": "2612.08127",
+      "title": "Distributional Fidelity Matters: Recovering Low-Bit Diffusion Generators",
+      "category": "quantization",
+      "primary_category": "Computer Vision and Pattern Recognition (cs.CV)",
+      "v1_date": "Mon, 30 Nov 2026",
+      "analysis_path": "papers/2026-11/quantization/2612.08127/tech_analysis.md",
+      "keywords": "quantization, diffusion, distribution matching, W2A4"
+    },
+    {
+      "arxiv_id": "2612.10506",
+      "title": "Certified Adversarial Patch Robustness under Model Compression: A Controlled Study of Quantization, Pruning and Knowledge Distillation",
+      "category": "other",
+      "primary_category": "Machine Learning (cs.LG)",
+      "v1_date": "Mon, 30 Nov 2026",
+      "analysis_path": "papers/2026-11/other/2612.10506/tech_analysis.md",
+      "keywords": "model compression"
+    }
+  ]
+}

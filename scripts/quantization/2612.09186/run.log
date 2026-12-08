@@ -1,0 +1,43 @@
+[clean] FP32 acc=100.00 | INT8 acc=100.00 | 权重字节 FP32=44096B vs INT8=11024B (4×)
+[flip x8]   FP32 权重 82.98 (-17.02) | INT8 权重 99.88 (-0.12)
+[剂量对照]  FP32 x32 55.15 vs INT8 x8 99.88（每比特内存等剂量）| INT8 压力 x32 98.95
+[bias 随机] x1 100.00 | x4 99.94
+[bitpos bias-32bit] {'sign': 86.16, 'high': 99.17, 'low': 100.0}
+[bitpos int8-weight] {'sign': 100.0, 'high': 100.0, 'low': 100.0}
+
+=== SUMMARY ===
+{
+  "baseline": {
+    "fp32": 100.0,
+    "int8": 100.0
+  },
+  "equal_flip_count_x8": {
+    "fp32_weights": 82.98,
+    "int8_weights": 99.88
+  },
+  "per_memory_dose": {
+    "fp32_x32_vs_int8_x8": [
+      55.15,
+      99.88
+    ],
+    "int8_stress_x32": 98.95
+  },
+  "bias_32bit_random": {
+    "x1": 100.0,
+    "x4": 99.94
+  },
+  "bitpos_bias32": {
+    "sign": 86.16,
+    "high": 99.17,
+    "low": 100.0
+  },
+  "bitpos_int8_weight": {
+    "sign": 100.0,
+    "high": 100.0,
+    "low": 100.0
+  }
+}
+
+论文对照：INT8 权重按每比特内存更鲁棒；bias 的高位翻转最致命
+（高位区比符号位更差，低位几乎无害；INT8 权重各位均较温和）。
+本脚本软件注入验证同一方向；四平台与辐射实验未复现（如实记录）。

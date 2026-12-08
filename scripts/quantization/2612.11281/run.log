@@ -1,0 +1,44 @@
+模型参数: total=138626 (emb=128064, 92.4%, recurrent+dense=10562)  论文: 1.45M, 88% 在嵌入
+[baseline] acc=96.00 disk=542 KB
+[prune97%] acc=64.12 (Δ=-31.88) disk=542 KB (稠密存储不变)
+[prune90%] acc=88.50 (Δ=-7.50)
+[vocab↓] 词表 2001->49 (10.1×) acc=97.38 (Δ=+1.38)  论文: 3.4× 仅 −0.14 点
+[int8] acc=95.88 (Δ=-0.12) fp32=1.1ms fake-int8=1.1ms (fake-quant 仍 fp32 计算, 不期望加速; onnx/onnxruntime 未安装，ONNX 3.6× 路径未复现（见 README）)
+[non-additive] 联合Δ=-29.62 点, 单独之和=-30.50 点 (论文: 0.79 vs 0.41, 不可加)
+[simple vocab+int8] acc=97.50 size=54 KB (论文: 4.7× 更小且近乎无损)
+
+=== SUMMARY ===
+{
+  "structure": {
+    "emb_params": 128064,
+    "other_params": 10562,
+    "emb_pct": 92.4
+  },
+  "baseline": {
+    "acc": 96.0,
+    "disk_KB": 542
+  },
+  "prune97": {
+    "acc": 64.12,
+    "disk_same": true
+  },
+  "prune90": {
+    "acc": 88.5
+  },
+  "vocab_reduction": {
+    "ratio": 10.1,
+    "acc": 97.38
+  },
+  "int8": {
+    "acc": 95.88,
+    "onnx_speedup": "not reproduced"
+  },
+  "non_additive": {
+    "joint_delta": -29.62,
+    "solo_sum_delta": -30.5
+  },
+  "simple_vocab_int8": {
+    "acc": 97.5,
+    "disk_KB": 54
+  }
+}

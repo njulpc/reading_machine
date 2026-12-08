@@ -1,0 +1,44 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+FP32 param bytes: 2.38 GB
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[BF16] PPL=9.48 QA=31/40 est_size=2.384 GB (28s)
+[W4] PPL=11.95 QA=27/40 est_size=0.326 GB (30s)
+[W8] PPL=9.35 QA=33/40 est_size=0.624 GB (31s)
+
+=== SUMMARY ===
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "note": "Q4_K_M-style weight-only group-128 asymmetric INT4 (RTN fake-quant)",
+  "fp32_param_bytes": 2384199680,
+  "BF16": {
+    "ppl": 9.477,
+    "qa": "31/40",
+    "est_weight_bytes": 2384199680,
+    "time_s": 28
+  },
+  "W4": {
+    "ppl": 11.953,
+    "qa": "27/40",
+    "est_weight_bytes": 325928960,
+    "time_s": 30
+  },
+  "W8": {
+    "ppl": 9.346,
+    "qa": "33/40",
+    "est_weight_bytes": 623921152,
+    "time_s": 31
+  },
+  "W4_vs_BF16": {
+    "ppl_delta": 2.476,
+    "size_ratio": 0.137
+  },
+  "W8_vs_BF16": {
+    "ppl_delta": -0.131,
+    "size_ratio": 0.262
+  }
+}
+
+论文对照：Dhīr 2B Q4_K_M 为 1.29 GB、7 基准平均约 −1.5 分（BF16 为参照）。
+本脚本在 Qwen3-0.6B 上验证同风格 4-bit 权重量化的 PPL/QA 退化幅度与压缩比。

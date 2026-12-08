@@ -1,0 +1,26 @@
+== BitAcc 可复现部分验证 ==
+[ternary datapath] 功能正确: True  压缩(FP32→2-bit): 16.0×
+[BitNet 125M@32tok] 权重 0.031 GB + KV 0.002 GB = 0.033 GB/token
+[BitNet 125M@2048tok] 权重 0.031 GB + KV 0.101 GB = 0.132 GB/token
+[BitNet 1.3B@32tok] 权重 0.325 GB + KV 0.006 GB = 0.331 GB/token
+[BitNet 1.3B@2048tok] 权重 0.325 GB + KV 0.403 GB = 0.728 GB/token
+[BitNet 7B@32tok] 权重 1.750 GB + KV 0.017 GB = 1.767 GB/token
+[BitNet 7B@2048tok] 权重 1.750 GB + KV 1.074 GB = 2.824 GB/token
+
+=== SUMMARY ===
+{
+  "ternary_datapath_correct": true,
+  "packing_ratio_vs_fp32": 16.0,
+  "bandwidth_GB_per_token": {
+    "BitNet 125M@32tok": 0.033,
+    "BitNet 125M@2048tok": 0.132,
+    "BitNet 1.3B@32tok": 0.331,
+    "BitNet 1.3B@2048tok": 0.728,
+    "BitNet 7B@32tok": 1.767,
+    "BitNet 7B@2048tok": 2.824
+  }
+}
+
+论文对照：BitNet b1.58 每 token 搬运 1.07–2.13 GB（DDR↔处理器），
+roofline 脊点以下 4.3–10.2×（带宽受限）；本脚本复算同量级数字。
+bank PE 面积 32.95% 与 +2.93× 吞吐为 RTL/模拟器结果，未复现（如实记录）。
