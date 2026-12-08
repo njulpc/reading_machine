@@ -1,3 +1,8 @@
+Review date: 2026-12-09
+Command: HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.09494/demo.py
+Exit: 0
+Elapsed seconds: 4.959123333000008
+
 == BitAcc 可复现部分验证 ==
 [ternary datapath] 功能正确: True  压缩(FP32→2-bit): 16.0×
 [BitNet 125M@32tok] 权重 0.031 GB + KV 0.002 GB = 0.033 GB/token
@@ -20,7 +25,8 @@
     "BitNet 7B@2048tok": 2.824
   }
 }
-
-论文对照：BitNet b1.58 每 token 搬运 1.07–2.13 GB（DDR↔处理器），
-roofline 脊点以下 4.3–10.2×（带宽受限）；本脚本复算同量级数字。
-bank PE 面积 32.95% 与 +2.93× 吞吐为 RTL/模拟器结果，未复现（如实记录）。
+Illustrative 2-bit weights + BF16 MHA KV read/write accounting. Not checkpoint traffic, roofline, or hardware speedup validation.
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+QWEN_RESULT {"paper": "2612.09494", "source": "Qwen/Qwen3-0.6B", "real_qwen": true, "scope": "numerical operator diagnostic, not complete paper method", "tokens": 14, "layers": 196, "changed_layers": 196, "weights": 440401920, "fp_ce": 4.913778305053711, "quant_ce": 13.756341934204102, "generated_ids": [56040, 56040, 56040, 56040], "activation_bits": 8, "export_verified_layers": 196, "seconds": 3.38446575}

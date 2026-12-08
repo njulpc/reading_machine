@@ -1,8 +1,13 @@
+Review date: 2026-12-09
+Command: HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.09186/demo.py
+Exit: 0
+Elapsed seconds: 12.189178583
+
 [clean] FP32 acc=100.00 | INT8 acc=100.00 | 权重字节 FP32=44096B vs INT8=11024B (4×)
-[flip x8]   FP32 权重 82.98 (-17.02) | INT8 权重 99.88 (-0.12)
-[剂量对照]  FP32 x32 55.15 vs INT8 x8 99.88（每比特内存等剂量）| INT8 压力 x32 98.95
-[bias 随机] x1 100.00 | x4 99.94
-[bitpos bias-32bit] {'sign': 86.16, 'high': 99.17, 'low': 100.0}
+[flip x8]   FP32 权重 81.25 (-18.75) | INT8 权重 100.00 (+0.00)
+[剂量对照]  FP32 x32 65.31 vs INT8 x8 100.00（每比特内存等剂量）| INT8 压力 x32 100.00
+[bias 随机] x1 85.29 | x4 46.78
+[bitpos bias-32bit] {'sign': 46.92, 'high': 46.81, 'low': 100.0}
 [bitpos int8-weight] {'sign': 100.0, 'high': 100.0, 'low': 100.0}
 
 === SUMMARY ===
@@ -12,23 +17,23 @@
     "int8": 100.0
   },
   "equal_flip_count_x8": {
-    "fp32_weights": 82.98,
-    "int8_weights": 99.88
+    "fp32_weights": 81.25,
+    "int8_weights": 100.0
   },
   "per_memory_dose": {
     "fp32_x32_vs_int8_x8": [
-      55.15,
-      99.88
+      65.31,
+      100.0
     ],
-    "int8_stress_x32": 98.95
+    "int8_stress_x32": 100.0
   },
   "bias_32bit_random": {
-    "x1": 100.0,
-    "x4": 99.94
+    "x1": 85.29,
+    "x4": 46.78
   },
   "bitpos_bias32": {
-    "sign": 86.16,
-    "high": 99.17,
+    "sign": 46.92,
+    "high": 46.81,
     "low": 100.0
   },
   "bitpos_int8_weight": {
@@ -37,7 +42,8 @@
     "low": 100.0
   }
 }
-
-论文对照：INT8 权重按每比特内存更鲁棒；bias 的高位翻转最致命
-（高位区比符号位更差，低位几乎无害；INT8 权重各位均较温和）。
-本脚本软件注入验证同一方向；四平台与辐射实验未复现（如实记录）。
+Software stored-parameter diagnostic only. Float execution, no TFLite/accelerator or radiation validation. Nonfinite outputs counted as failures.
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+QWEN_RESULT {"paper": "2612.09186", "source": "Qwen/Qwen3-0.6B", "real_qwen": true, "scope": "numerical operator diagnostic, not complete paper method", "tokens": 14, "layers": 196, "changed_layers": 196, "weights": 440401920, "fp_ce": 4.913778305053711, "quant_ce": 5.088442325592041, "generated_ids": [3555, 525, 279, 7567], "activation_bits": null, "export_verified_layers": 196, "seconds": 4.525851166000001}

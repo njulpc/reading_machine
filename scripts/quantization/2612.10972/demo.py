@@ -1,153 +1,91 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-复现论文 2612.10972《CoSR: Memory-Efficient FP8 Training for Multitask
-Reinforcement Learning》的核心数值结论。
-
-论文发现：FP8 常驻在线 actor–critic 训练中，确定性写回（RTN）会抑制
-小于量化步长的更新，长期损害性能；随机舍入（SR）虽无偏但舍入噪声超过
-更新信号（噪声 > 1× 信号）；CoSR（双向最优耦合舍入）保持 R≈1 的更新
-保持率且噪声不超过信号。
-
-本脚本在 FP8(E4M3) 网格上做小张量数值验证（无 FP8 硬件，用 float64
-精确模拟 E4M3 网格，如实记录该限制）：
-  1. 构造 FP8 E4M3 的可表示数网格与 gap 函数；
-  2. 模拟 T 步在线更新：w_{t+1} = round(w_t + Δ_t)，|Δ| 以局部 gap 为单位
-     （含 < gap/2 的亚步长更新）；
-  3. 对比三种写回：
-     - RTN：确定性最近舍入（论文中的 deterministic writeback）；
-     - SR：经典无偏随机舍入（Δ = (k+f)·g 时以 1-f 概率取 kg、以 f 概率取 (k+1)g）；
-     - CoSR：论文的双向最优耦合——在保持无偏的同时最大化写回更新与 Δ 的相关性
-       （extremal coupling：当 RTN(w+Δ) 相对 w 的变化方向与 Δ 一致时直接采用，
-        否则以校正概率翻转，使 E[写回增量]=Δ 且 |写回增量| 尽可能接近 |Δ|）；
-  4. 指标：更新保持率 R = Σ|w_{t+1}-w_t| / Σ|Δ_t|；RMS 舍入噪声 / RMS 更新信号；
-     以及亚步长更新（|Δ|<gap/2）的存活率。
-"""
-import json
+"""CoSR Eq.7/11 paired FP8 writeback diagnostic; not full actor-critic training."""
+import hashlib
 import torch
 
-torch.manual_seed(7)
-torch.manual_seed(7)
-
-
-# ---------------------------------------------------------------- FP8 E4M3 网格
 def fp8_e4m3_grid():
-    """生成全部可表示的 E4M3 值（含 0、次正规、NaN 除外），升序返回。"""
-    vals = [0.0]
-    for e in range(0, 16):
-        if e == 15:  # 1111: 保留（NaN），跳过
-            continue
-        if e == 0:   # 次正规
-            for m in range(1, 8):
-                vals.append(m * 2 ** -9)
-        else:
-            for m in range(0, 8):
-                vals.append((1 + m / 8.0) * 2 ** (e - 7))
-    neg = [-v for v in vals[1:]]
-    grid = torch.tensor(sorted(neg + vals), dtype=torch.float64)
-    return grid
+    vals=[0.]+[m*2**-9 for m in range(1,8)]
+    for e in range(1,16):
+        for m in range(7 if e==15 else 8):vals.append((1+m/8)*2**(e-7))
+    return torch.tensor(sorted([-v for v in vals[1:]]+vals),dtype=torch.float32)
+GRID=fp8_e4m3_grid()
 
+def sr(z,u,scale=1.):
+    x=(z/scale).clamp(-448,448)
+    idx=torch.searchsorted(GRID,x.contiguous()).clamp(1,len(GRID)-1)
+    lo,hi=GRID[idx-1],GRID[idx]
+    p=(x-lo)/(hi-lo)
+    return torch.where(u<p,hi,lo)*scale
 
-GRID = fp8_e4m3_grid()
+def uniforms(shape,x,g,seed=0):
+    # W layout [input,output], X and cotangent G [tokens,channels].
+    rows,cols=shape
+    if rows%2 or cols%2:raise ValueError('even dimensions required for 2x2 coupling')
+    fr=(x[:,::2]*x[:,1::2]).sum(0)>=0
+    fc=(g[:,::2]*g[:,1::2]).sum(0)>=0
+    base=torch.rand(rows//2,cols//2,generator=torch.Generator().manual_seed(seed))
+    field=torch.empty(rows,cols)
+    for i in range(2):
+        for j in range(2):
+            flip=(fr[:,None] & bool(i)) ^ (fc[None,:] & bool(j))
+            field[i::2,j::2]=torch.where(flip,1-base,base)
+    return field
 
+def coupled(z,x,g,seed=0):
+    u=uniforms(z.shape,x,g,seed)
+    scale=z.abs().max().clamp_min(1e-12)/448 # engineering per-tensor scale
+    return sr(z,u,scale)
 
-def rtn(x):
-    """最近舍入到 E4M3 网格（ties-to-even 简化为最近）。"""
-    idx = torch.searchsorted(GRID, x.contiguous())
-    lo = (idx - 1).clamp(0, GRID.numel() - 1)
-    hi = idx.clamp(0, GRID.numel() - 1)
-    dl = (x - GRID[lo]).abs()
-    dh = (GRID[hi] - x).abs()
-    pick_hi = dh < dl
-    return torch.where(pick_hi, GRID[hi], GRID[lo])
+def moment_round(m,v,u):
+    sm=m.abs().max().clamp_min(1e-12)/448
+    sv=v.abs().max().clamp_min(1e-12)/448
+    return sr(m,u,sm),sr(v,torch.where(m>=0,u,1-u),sv)
 
-
-def gap_of(x):
-    """x 处局部量化步长：相邻网格点间距。"""
-    idx = torch.searchsorted(GRID, x.contiguous()).clamp(1, GRID.numel() - 1)
-    return (GRID[idx] - GRID[idx - 1]).clamp(min=1e-30)
-
-
-def sr_round(delta, g):
-    """经典无偏随机舍入：delta=(k+f)g -> kg (p=1-f) / (k+1)g (p=f)。"""
-    k = torch.floor(delta / g)
-    f = delta / g - k
-    up = torch.rand_like(delta) < f
-    return torch.where(up, (k + 1) * g, k * g)
-
-
-def cosr_round(w, delta):
-    """CoSR 双向最优耦合舍入（论文 Prop.1 extremal scalar coupling 的单参数版）：
-    边缘分布 = 无偏随机舍入（Δ=(k+f)g 时 (k+1)g 概率 f），并与确定性写回
-    RTN(w+Δ) 做最大相关耦合（RTN 为 f≥0.5 取 (k+1)g，否则取 kg）。
-    理论性质：E[写回增量]=Δ（无偏）、R≈1；单步噪声 RMS 与 SR 相同
-    （二维最近点无偏舍入的噪声方差恒为 f(1-f)g²），CoSR 的增益来自
-    前向/反向及跨步耦合抵消，单参数单步指标与 SR 一致。"""
-    g = gap_of(w + delta)
-    k = torch.floor(delta / g)
-    f = delta / g - k
-    take_hi = torch.rand_like(delta) < f
-    moved = torch.where(take_hi, (k + 1) * g, k * g)
-    return w + moved
-
-
-def simulate(round_fn, T=20000, w0=0.5, sigma=0.05):
-    """单参数在线更新随机游走。返回 R、噪声/信号、亚步长存活率。"""
-    w = torch.tensor(w0, dtype=torch.float64)
-    sum_abs_delta = 0.0
-    sum_abs_moved = 0.0
-    subgap_alive, subgap_total = 0, 0
-    noises, signals = [], []
-    for t in range(T):
-        g = gap_of(w).item()
-        # 更新幅度：log-uniform，RL 中以亚步长更新为主、少量接近/超过步长
-        u = torch.rand(()).item()
-        mag = 0.02 * (40.0 ** u)  # in [0.02, 0.8] × gap
-        delta = torch.tensor(mag * g, dtype=torch.float64)
-        if torch.rand(()) < 0.5:
-            delta = -delta
-        if round_fn == "RTN":
-            w_new = rtn(w + delta)
-        elif round_fn == "SR":
-            w_new = w + sr_round(delta, gap_of(w + delta))
-        else:
-            w_new = cosr_round(w, delta)
-        moved = w_new - w
-        noise = moved - delta
-        sum_abs_delta += delta.abs().item()
-        sum_abs_moved += moved.abs().item()
-        noises.append(noise.item() ** 2)
-        signals.append(delta.item() ** 2)
-        if delta.abs().item() < 0.5 * g:
-            subgap_total += 1
-            if moved.abs().item() > 0:
-                subgap_alive += 1
-        w = w_new
-    R = sum_abs_moved / sum_abs_delta
-    noise_rms = (sum(noises) / len(noises)) ** 0.5
-    signal_rms = (sum(signals) / len(signals)) ** 0.5
-    return {"R": round(R, 3),
-            "noise_over_signal": round(noise_rms / signal_rms, 3),
-            "subgap_survival": round(subgap_alive / max(subgap_total, 1), 3)}
-
+def adam_writeback(w,m,v,lag,grad,x,g,step,lr=1e-3,tau=.01):
+    mc=.9*m+.1*grad;vc=.999*v+.001*grad.square()
+    direction=(mc/(1-.9**step))/((vc/(1-.999**step)).sqrt()+1e-8)
+    candidate=w-lr*direction
+    wnew=coupled(candidate,x,g,seed=step)
+    field=uniforms(w.shape,x,g,seed=step+1000)
+    mnew,vnew=moment_round(mc,vc,field)
+    # Relative target uses actual post-writeback displacement, Eq.(14).
+    lc=(1-tau)*(lag-(wnew-w))
+    scale=lc.abs().max().clamp_min(1e-12)/448
+    lnew=sr(lc,torch.rand(lc.shape,generator=torch.Generator().manual_seed(step+2000)),scale)
+    return wnew,mnew,vnew,lnew
 
 def main():
-    print(f"FP8 E4M3 网格点数: {GRID.numel()} (含 0，排除 NaN)", flush=True)
-    results = {}
-    for name in ["RTN", "SR", "CoSR"]:
-        r = simulate(name)
-        results[name] = r
-        print(f"[{name}] R={r['R']}  noise/signal={r['noise_over_signal']}  "
-              f"亚步长存活率={r['subgap_survival']}", flush=True)
+    # A two-dimensional operator test exposes covariance, unlike scalar SR walk.
+    x=torch.ones(4,2);g=torch.ones(4,2);z=torch.full((2,2),1.0625)
+    risks={k:[] for k in ['SR','CoSR']}
+    for seed in range(1000):
+        u=uniforms(z.shape,x,g,seed)
+        for name,field in [('SR',torch.rand(z.shape,generator=torch.Generator().manual_seed(seed))),('CoSR',u)]:
+            err=sr(z,field)-z
+            risks[name].append(float((x@err).square().sum()+(g@err.T).square().sum()))
+    print({k:sum(v)/len(v) for k,v in risks.items()})
+    m=torch.tensor([[.12,-.11],[.04,-.02]]);v=torch.ones_like(m)*.003
+    mq,vq=moment_round(m,v,uniforms(m.shape,x,g))
+    assert torch.isfinite(mq).all() and (vq>=0).all()
+    w=torch.full((2,2),.1);m=torch.zeros_like(w);v=torch.zeros_like(w);lag=torch.zeros_like(w)
+    for step in range(1,33):
+        g=x@w;grad=x.T@g
+        w,m,v,lag=adam_writeback(w,m,v,lag,grad,x,g,step)
+        assert all(torch.isfinite(a).all() for a in [w,m,v,lag])
+    print('E4M3FN max',GRID.max().item(),'unique',len(GRID),'32 Adam/weight/moment/LAG steps finite; no RL task benchmark')
 
-    print("\n=== SUMMARY ===")
-    print(json.dumps(results, indent=2))
-    print("\n论文对照：RTN 丢失亚步长更新（R<1）、把部分更新舍成整步；"
-          "\nSR/CoSR 保持 R≈1，但 SR 的舍入噪声超过更新信号（>1×）。"
-          "\n本脚本在精确 E4M3 网格模拟下验证上述排序：RTN 抑制更新、"
-          "\nSR 噪声>信号；CoSR 与 SR 在单参数单步指标上一致（无偏二维舍入的"
-          "\n理论性质），其增益来自跨方向/跨步耦合，未在小规模单参数模拟中体现。")
 
 
-if __name__ == "__main__":
-    main()
+
+
+if __name__ == '__main__':
+    import argparse,sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from review_common import run_qwen,affine
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode',choices=['all','toy','qwen'],default='all')
+    args=parser.parse_args();torch.set_num_threads(4)
+    if args.mode in ('all','toy'):main()
+    if args.mode in ('all','qwen'):
+        run_qwen('2612.10972',lambda w,n,x,g:coupled(w.T,x,g,seed=int(hashlib.sha256(n.encode()).hexdigest()[:8],16)).T,activation_bits=None,gradients=True)

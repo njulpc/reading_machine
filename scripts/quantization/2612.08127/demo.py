@@ -1,27 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-复现论文 2612.08127《Distributional Fidelity Matters: Recovering Low-Bit
-Diffusion Generators》的核心论点（小张量概念验证）。
-
-论文论点：低比特扩散生成器 PTQ 后分布退化严重（PixArt-OneStep W2A4 的
-COCO-2k FID 84.64 → 恢复后 52.28）；回归目标（同 prompt+noise 的 latent MSE）
-恢复不足，分布匹配（DM，score-based 方向沿 few-step 轨迹）恢复更好，
-尤其在分布偏移（COCO→MJHQ 泛化）上。
-
-本脚本用确定性小型生成器模拟（扩散骨干与 PixArt 检查点不可得，
-算力不足，如实记录）：
-  1. 真值生成器 G*(z) = [tanh(2 z1), sin(1.5 z2)]（固定非线性，可精确计算）；
-  2. "全精度教师" = 用 MLP 拟合 G* 得到的网络；"量化学生" = 教师权重
-     被约束到 4 级均匀网格（模拟 W2A4 的权值网格）；
-  3. 两种恢复（各用 256 个噪声样本）：
-     (a) Regression：min E||G(z_i) − G*(z_i)||²（点wise 回归，论文基线）；
-     (b) DM：对加噪输入 z+σε 匹配输出分布的一二阶矩（分布级目标的简化，
-        对应论文分布匹配的思想，score 项以一阶矩近似）；
-  4. 在源噪声 z~N(0,I) 与偏移噪声（缩放 1.6× + 旋转 30°，模拟 COCO→MJHQ）
-     上评测恢复后学生与真值输出的 2-Wasserstein 距离（高斯近似）。
-"""
-import json
+"""Small score-denoiser recovery diagnostic; not image diffusion or FID reproduction."""
+import json, copy, math
 import torch
 import torch.nn as nn
 
@@ -31,10 +11,21 @@ torch.manual_seed(5)
 class Gen(nn.Module):
     def __init__(self, h=64):
         super().__init__()
+        self.quantized = False
         self.net = nn.Sequential(nn.Linear(2, h), nn.Tanh(), nn.Linear(h, h), nn.Tanh(), nn.Linear(h, 2))
 
     def forward(self, z):
-        return self.net(z)
+        for layer in self.net:
+            if self.quantized and isinstance(layer, nn.Linear):
+                wd=layer.weight.detach();lo=wd.min();hi=wd.max()
+                scale=(hi-lo).clamp_min(1e-12)/3
+                dq=((wd-lo)/scale).round().clamp(0,3)*scale+lo
+                w=dq+(layer.weight-layer.weight.detach())
+                zs=z.detach().abs().amax(-1,keepdim=True).clamp_min(1e-12)/7
+                zq=(z.detach()/zs).round().clamp(-7,7)*zs+(z-z.detach())
+                z=torch.nn.functional.linear(zq,w,layer.bias)
+            else:z=layer(z)
+        return z
 
 
 def g_true(z):
@@ -53,6 +44,7 @@ def coarse_quant(model, levels=4):
             grid = torch.linspace(lo, hi, levels)
             idx = ((p - lo) / (hi - lo) * (levels - 1)).round().long().clamp(0, levels - 1)
             p.copy_(grid[idx])
+    m.quantized=True
     return m
 
 
@@ -64,32 +56,39 @@ def moment_stats(x):
 
 def w2_gauss(p_mean, p_cov, q_mean, q_cov):
     mean_term = ((p_mean - q_mean) ** 2).sum()
-    cs = torch.linalg.cholesky(p_cov + 1e-6 * torch.eye(p_cov.shape[0]))
-    m = cs @ (q_cov + 1e-6 * torch.eye(q_cov.shape[0])) @ cs.T
-    eig = torch.linalg.eigvalsh(m)
-    return (mean_term + torch.trace(p_cov + q_cov) -
-            2 * eig.clamp(min=0).sqrt().sum()).item()
+    ev,vec=torch.linalg.eigh(p_cov.double())
+    root=(vec*ev.clamp_min(0).sqrt())@vec.T
+    eig=torch.linalg.eigvalsh(root@q_cov.double()@root)
+    return (mean_term+torch.trace(p_cov+q_cov)-2*eig.clamp_min(0).sqrt().sum()).clamp_min(0).item()
 
 
-def train_recovery(student, mode, steps=600, n=256, lr=5e-3):
-    if n <= 32:
-        steps = 300  # 有限监督：模拟论文沿 few-step 轨迹的少量样本
-        lr = 3e-3
-    opt = torch.optim.Adam(student.parameters(), lr=lr)
-    g = torch.Generator().manual_seed(123)
+def train_recovery(student,mode,steps=100,n=256,lr=1e-3):
+    # Fixed-noise single-step specialization; score model predicts epsilon.
+    sigma=.4
+    dr=Gen();optr=torch.optim.Adam(dr.parameters(),lr=3e-3)
+    for _ in range(300):
+        clean=g_true(torch.randn(n,2));eps=torch.randn_like(clean)
+        loss=(dr(clean+sigma*eps)-eps).square().mean()
+        optr.zero_grad();loss.backward();optr.step()
+    dr.eval().requires_grad_(False)
+    df=copy.deepcopy(dr).requires_grad_(True)
+    optf=torch.optim.Adam(df.parameters(),lr=1e-3)
+    opt=torch.optim.Adam(student.parameters(),lr=lr)
     for _ in range(steps):
-        z = torch.randn(n, 2, generator=g)
-        if mode == "regression":
+        if mode=='dm':
+            for _ in range(2):
+                clean=student(torch.randn(n,2)).detach();eps=torch.randn_like(clean)
+                loss=(df(clean+sigma*eps)-eps).square().mean()
+                optf.zero_grad();loss.backward();optf.step()
+        z=torch.randn(n,2);x=student(z)
+        if mode=='regression':loss=(x-g_true(z)).square().mean()
+        else:
             with torch.no_grad():
-                target = g_true(z)
-            loss = ((student(z) - target) ** 2).mean()
-        else:  # DM：加噪输入下匹配输出分布矩
-            eps = 0.4 * torch.randn(n, 2, generator=g)
-            with torch.no_grad():
-                t1, t2 = moment_stats(g_true(z + eps))
-            s1, s2 = moment_stats(student(z + eps))
-            loss = ((s1 - t1) ** 2).mean() + ((s2 - t2) ** 2).mean()
-        opt.zero_grad(); loss.backward(); opt.step()
+                xt=x+sigma*torch.randn_like(x)
+                xf=xt-sigma*df(xt);xr=xt-sigma*dr(xt)
+                direction=(xf-xr)/(x-xr).abs().mean(-1,keepdim=True).clamp_min(1e-6)
+            loss=.5*(x-(x-direction).detach()).square().sum(-1).mean()
+        opt.zero_grad();loss.backward();opt.step()
     return student
 
 
@@ -103,7 +102,7 @@ def main():
         loss = ((teacher(z) - g_true(z)) ** 2).mean()
         opt.zero_grad(); loss.backward(); opt.step()
 
-    R = torch.tensor([[0.8, -0.6], [0.6, 0.8]])  # 30° 旋转
+    R = torch.tensor([[math.cos(math.pi/6), -0.5], [0.5, math.cos(math.pi/6)]])  # 30° 旋转
     def shifted(n, g):
         z = torch.randn(n, 2, generator=g) * 1.6
         return z @ R.T
@@ -133,12 +132,22 @@ def main():
 
     print("\n=== SUMMARY ===")
     print(json.dumps(rows, indent=2))
-    print("\n论文对照：W2A4 量化使生成分布显著退化（本玩具 2-W≈0.3–0.41），"
-          "\n恢复目标可将其降低约两个数量级；论文称 DM 在分布偏移下优于回归，"
-          "\n本确定性玩具中回归恢复更干净（函数可精确拟合），该优势未复现——"
-          "\n论文的 DM 优势依赖扩散 few-step 轨迹的有限监督与真实分布偏移，"
-          "\n玩具设定无法等价模拟（如实记录）。扩散骨干（PixArt/SDXL）未复现。")
+    print('Numerical score-recovery only; fixed sigma .4, no few-step image trajectory; no FID or generalization claim.')
 
 
-if __name__ == "__main__":
-    main()
+
+
+
+
+
+if __name__ == '__main__':
+    import argparse,sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from review_common import run_qwen,affine
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode',choices=['all','toy','qwen'],default='all')
+    args=parser.parse_args();torch.set_num_threads(4)
+    if args.mode in ('all','toy'):main()
+    if args.mode in ('all','qwen'):
+        run_qwen('2612.08127',lambda w,n,x,g:affine(w,2,128),activation_bits=4,gradients=False)

@@ -1,25 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-复现论文 2612.09494《BitAcc: An End-to-End High-Performance Processing-Near-
-Memory BitNet Decoding Accelerator》中的可复现部分。
-
-论文核心数字（硬件相关，依赖 RTL/DDR5 PnM 模拟器，无法在本机复现）：
-  - bank 级 PE 占 16-Gb DDR5 die 面积 32.95%；
-  - 对比 BitNet.cpp 端到端吞吐最高 +2.93×（32-token 3.77× / 2048-token 1.69×）；
-  - BitNet b1.58 解码每 token 在 DRAM 与处理器间搬运 1.07–2.13 GB，
-    低于 roofline 脊点 4.3–10.2×（即带宽受限）。
-
-本脚本验证两件可在 CPU 上复现的事：
-  1. 三值（{-1,0,+1}，2-bit 打包）权重 × INT8 激活的乘加单元功能正确性
-     （对应 BitAcc 的 multiplier-free ternary datapath：权重无乘法器，
-     仅符号选择 + 累加）；
-  2. 复算论文的带宽/强度数字：对 125M–7B 规模的 BitNet 配置，
-     计算每 token 权重搬运字节数（2-bit/权重 × 参数量 + KV cache 随
-     上下文增长的项），验证 "1.07–2.13 GB/token @ 较长上下文" 的量级，
-     并给出算术强度（FLOP/byte）与 roofline 脊点比较（论文的 4.3–10.2×
-     低于脊点的论证：batch=1 解码算术强度 < 1 FLOP/byte）。
-"""
+"""Partial numerical diagnostic; see README for paper differences and validation scope."""
 import json
 import torch
 
@@ -28,6 +9,7 @@ torch.manual_seed(1)
 
 def pack_ternary(w):
     """把 {-1,0,+1} 权重打包为 2-bit/权重（00=0, 01=+1, 11=-1）。"""
+    if not torch.isin(w,torch.tensor([-1,0,1])).all(): raise ValueError("not ternary")
     codes = {0: 0, 1: 1, -1: 3}
     flat = w.flatten()
     packed = torch.zeros((flat.numel() + 3) // 4, dtype=torch.uint8)
@@ -44,6 +26,7 @@ def ternary_matmul_packed(packed, n_rows, n_cols, x):
         acc = 0
         for j in range(n_cols):
             code = (packed[(i * n_cols + j) // 4].item() >> (((i * n_cols + j) % 4) * 2)) & 3
+            if code == 2: raise ValueError("reserved code")
             if code == 1:
                 acc += int(x[j])
             elif code == 3:
@@ -60,7 +43,7 @@ def bandwidth_per_token(model_params, ctx_len, kv_bytes_per_token_all_layers):
     """每 token 解码的 DRAM 搬运量：
     权重：2-bit × 参数量；KV cache：读 ctx_len × 全部层每 token KV 字节（写回 1 token）。"""
     weight_bytes = model_params * 2 / 8
-    kv_bytes = ctx_len * kv_bytes_per_token_all_layers
+    kv_bytes = (ctx_len + 1) * kv_bytes_per_token_all_layers
     return weight_bytes, kv_bytes
 
 
@@ -74,6 +57,7 @@ def main():
     got = ternary_matmul_packed(packed, 16, 24, x)
     ref = ref_matmul(w, x)
     ok = torch.equal(got, ref)
+    assert ok
     ratio = packed.numel() / (w.numel() * 4)  # vs FP32 存储
     print(f"[ternary datapath] 功能正确: {ok}  压缩(FP32→2-bit): {1/ratio:.1f}×", flush=True)
 
@@ -83,7 +67,7 @@ def main():
     for name, P, L, D in [("BitNet 125M", 125e6, 16, 768),
                           ("BitNet 1.3B", 1.3e9, 24, 2048),
                           ("BitNet 7B", 7e9, 32, 4096)]:
-        kv_per_token_all = L * 2 * D * 2  # L 层 × (K+V) × 8bit × D 宽
+        kv_per_token_all = L * 2 * D * 2  # illustrative MHA, BF16 KV: 2 bytes per element
         for ctx in [32, 2048]:
             wb, kv = bandwidth_per_token(P, ctx, kv_per_token_all)
             total = (wb + kv) / 1e9
@@ -95,10 +79,25 @@ def main():
     print(json.dumps({"ternary_datapath_correct": ok,
                       "packing_ratio_vs_fp32": round(float(1 / ratio), 1),
                       "bandwidth_GB_per_token": results}, indent=2))
-    print("\n论文对照：BitNet b1.58 每 token 搬运 1.07–2.13 GB（DDR↔处理器），"
-          "\nroofline 脊点以下 4.3–10.2×（带宽受限）；本脚本复算同量级数字。"
-          "\nbank PE 面积 32.95% 与 +2.93× 吞吐为 RTL/模拟器结果，未复现（如实记录）。")
+    print('Illustrative 2-bit weights + BF16 MHA KV read/write accounting. Not checkpoint traffic, roofline, or hardware speedup validation.')
 
 
-if __name__ == "__main__":
-    main()
+
+
+
+def ternary(w):
+    scale=w.abs().mean(1,keepdim=True).clamp_min(1e-12)
+    return (w/scale).round().clamp(-1,1)*scale
+
+
+if __name__ == '__main__':
+    import argparse,sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from review_common import run_qwen,affine
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode',choices=['all','toy','qwen'],default='all')
+    args=parser.parse_args();torch.set_num_threads(4)
+    if args.mode in ('all','toy'):main()
+    if args.mode in ('all','qwen'):
+        run_qwen('2612.09494',lambda w,n,x,g:ternary(w),activation_bits=8,gradients=False)

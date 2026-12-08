@@ -1,29 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-复现论文 2612.09052《Dhīr: Sovereign Compact Foundation Models Pretrained from
-Scratch on TPUs》中与模型压缩相关的核心结论：
-
-  论文相关结论：Dhīr 2B（dense，2.03B 参数）以 BF16 训练并发布，
-  量化到 4-bit（GGUF Q4_K_M）后为 1.29 GB 文件，在 7 个基准上
-  仅比 BF16 差约 1.5 分。
-
-本脚本（等价效果类复现，非论文模型本身——Dhīr 权重虽以 Apache 2.0 发布，
-但 2B/5B 全量下载与多基准评测超出本机算力，故采用同量级 small LM 做
-方法学复现）：
-  1. 目标模型：Qwen3-0.6B（本机已缓存）；
-  2. 复现 Q4_K_M 风格的 weight-only 量化：group=128 非对称 INT4
-     （每 group 一个 scale 与一个 zero-point），W8 为同结构 INT8；
-  3. 对照 BF16 原始权重，评测：
-     (a) 40 句固定文本的困惑度（PPL）；
-     (b) 40 道手工常识/知识选择题（四选一，字母匹配判分）；
-     (c) 量化后磁盘占用估算（参数×bit + 每 group 元数据）。
-  4. 结论与论文的「4-bit ≈ BF16 − 约 1.5 分」对照。
-
-环境与限制：CPU 推理；fake-quant（量化→反量化后前向），数值效果与
-真实 4-bit kernel 一致（权重被约束在 4-bit 网格上）。
-"""
+"""Qwen numerical RTN diagnostic; not GGUF or a reproduction of full paper benchmarks."""
 import time, json, re
+from pathlib import Path
+import sys, os
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from review_common import affine, export_layers
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -118,35 +100,26 @@ QA = [
 ]
 
 
-def fake_quant_weight(w, bits, group=GROUP):
-    out, inn = w.shape
-    pad = (group - inn % group) % group
-    g = torch.nn.functional.pad(w.detach().float(), (0, pad)).reshape(out, -1, group)
-    qmax = 2 ** bits - 1
-    mn, mx = g.min(-1, keepdim=True).values, g.max(-1, keepdim=True).values
-    scale = (mx - mn).clamp(min=1e-8) / qmax
-    zero = torch.round(-mn / scale).clamp(0, qmax)
-    q = torch.round(g / scale + zero).clamp(0, qmax)
-    return ((q - zero) * scale).reshape(out, -1)[:, :inn].to(w.dtype)
+def fake_quant_weight(w, bits, group=128):
+    return affine(w,bits,group)
 
 
 def set_precision(model, bits):
-    for _, mod in model.named_modules():
-        if isinstance(mod, torch.nn.Linear):
+    for name, mod in model.named_modules():
+        if isinstance(mod, torch.nn.Linear) and name != "lm_head":
             if not hasattr(mod, "_orig_weight"):
                 mod._orig_weight = mod.weight.data.clone()
             mod.weight.data = (mod._orig_weight.clone() if bits is None
                                else fake_quant_weight(mod._orig_weight, bits))
 
 
-def est_size_bytes(model, bits, group=GROUP):
-    total, meta = 0, 0
-    for _, mod in model.named_modules():
-        if isinstance(mod, torch.nn.Linear):
-            o, i = mod.weight.shape
-            total += o * i * bits / 8
-            meta += o * (i // group + (1 if i % group else 0)) * 6  # fp16 scale + int8-ish zero
-    return total + meta
+def est_size_bytes(model,bits,group=128):
+    # Hypothetical packed weights, fp32 scales + uint8 zeros; actual exports remain FP32.
+    quant={id(m.weight):m.weight for n,m in model.named_modules() if isinstance(m,torch.nn.Linear) and n!='lm_head'}
+    total=sum(p.numel()*p.element_size() for p in model.parameters() if id(p) not in quant)
+    for w in quant.values():
+        o,i=w.shape; total+= (o*i*bits+7)//8 + o*((i+group-1)//group)*5
+    return total
 
 
 @torch.no_grad()
@@ -155,8 +128,8 @@ def perplexity(model, tok, texts):
     for t in texts:
         ids = tok(t, return_tensors="pt").input_ids
         logits = model(ids, labels=ids).loss
-        nll += logits.item() * ids.shape[1]
-        ntok += ids.shape[1]
+        nll += logits.item() * (ids.shape[1]-1)
+        ntok += (ids.shape[1]-1)
     return 2.718281828 ** (nll / ntok)
 
 
@@ -177,14 +150,14 @@ def qa_accuracy(model, tok):
 
 def main():
     tok = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float32).eval()
+    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).eval()
 
     fp32_bytes = sum(p.numel() * 4 for p in model.parameters())
-    res = {"model": MODEL_ID, "note": "Q4_K_M-style weight-only group-128 asymmetric INT4 (RTN fake-quant)",
+    res = {"model": MODEL_ID, "note": "ordinary group128 asymmetric RTN, not Q4_K_M; hypothetical packed byte estimate",
            "fp32_param_bytes": fp32_bytes}
     print(f"FP32 param bytes: {fp32_bytes/1e9:.2f} GB", flush=True)
 
-    for label, bits in [("BF16", None), ("W4", 4), ("W8", 8)]:
+    for label, bits in [("FP32", None), ("W4", 4), ("W8", 8)]:
         t0 = time.time()
         set_precision(model, bits)
         ppl = perplexity(model, tok, PPL_TEXTS)
@@ -196,16 +169,18 @@ def main():
         print(f"[{label}] PPL={ppl:.2f} QA={c}/{n} est_size={size/1e9:.3f} GB "
               f"({time.time()-t0:.0f}s)", flush=True)
 
-    b = res["BF16"]
-    res["W4_vs_BF16"] = {"ppl_delta": round(res["W4"]["ppl"] - b["ppl"], 3),
+    b = res["FP32"]
+    res["W4_vs_FP32"] = {"ppl_delta": round(res["W4"]["ppl"] - b["ppl"], 3),
                          "size_ratio": round(res["W4"]["est_weight_bytes"] / fp32_bytes, 3)}
-    res["W8_vs_BF16"] = {"ppl_delta": round(res["W8"]["ppl"] - b["ppl"], 3),
+    res["W8_vs_FP32"] = {"ppl_delta": round(res["W8"]["ppl"] - b["ppl"], 3),
                          "size_ratio": round(res["W8"]["est_weight_bytes"] / fp32_bytes, 3)}
     print("\n=== SUMMARY ===")
     print(json.dumps(res, indent=2, ensure_ascii=False))
-    print("\n论文对照：Dhīr 2B Q4_K_M 为 1.29 GB、7 基准平均约 −1.5 分（BF16 为参照）。"
-          "\n本脚本在 Qwen3-0.6B 上验证同风格 4-bit 权重量化的 PPL/QA 退化幅度与压缩比。")
+    exported=export_layers(model,Path(os.environ.get('QUANT_EXPORT_ROOT','/private/tmp/quant_review09'))/Path(__file__).parent.name)
+    print('EXPORT_VERIFIED',exported)
+
 
 
 if __name__ == "__main__":
+    torch.set_num_threads(4)
     main()

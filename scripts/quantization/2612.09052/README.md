@@ -1,41 +1,49 @@
-# 复现：Dhīr 的 4-bit 权重量化效果类复现（arXiv 2612.09052）
+# Dhīr（arXiv:2612.09052）审查后的数值诊断
 
-## 论文
-- **标题**: Dhīr: Sovereign Compact Foundation Models Pretrained from Scratch on TPUs
-- **arXiv**: 2612.09052（v1 提交 2026-12-05，cs.CL）
-- **核心结论（与压缩相关部分）**: Dhīr 2B（dense，2.03B 参数）量化到 4-bit（GGUF Q4_K_M）后为 **1.29 GB** 文件，7 个基准上仅比 BF16 差约 **1.5** 分。
+## 代码审查与验证
 
-## 本复现内容
-Dhīr 权重虽以 Apache 2.0 发布，但 2B/5B 全量下载与 7 基准评测超出本机算力，故采用**同量级小模型 Qwen3-0.6B 做方法学等价复现**：
-1. 实现 Q4_K_M 风格的 weight-only 量化：group=128 非对称 INT4（每 group 一个 scale + zero-point），W8 为同结构 INT8；fake-quant 前向（权重被约束到 4-bit 网格，数值效果与真实 4-bit kernel 一致）；
-2. 对照 BF16 原始权重，评测：
-   - 40 句固定文本的困惑度（PPL）；
-   - 40 道手工常识选择题（四选一）准确率；
-   - 量化后磁盘占用估算（参数×bit + group 元数据）。
+审查日期：2026-12-09。算法一致性结论：**不一致**。这不是完整论文复现。
 
-## 运行环境
-- macOS，CPU；torch 2.8.0 / transformers 4.57.6；Qwen/Qwen3-0.6B（HF 缓存）
+依据：[原论文 v1 HTML](https://arxiv.org/html/2612.09052v1)，重点核对 §2.6；全文可获取。分类分析文件：`papers/2026-12/quantization/2612.09052/tech_analysis.md`。原分析若与原文冲突，以原文为准。
 
-## 运行方法
+### 差异与修复
+
+纠正 FP32 被标为 BF16、PPL 的预测 token 数应为长度减1、单边区间/常量组的仿射量化、共享 lm_head/embedding 被连带改写、尺寸漏计未量化参数。撤回 Q4_K_M 等价、真实文件压缩及与论文七基准等价的说法。
+
+### 实际实现与配置
+
+Qwen3-0.6B 的196个主干Linear，W4/W8、输入维group128非对称RTN，FP32激活/embedding/lm_head；40句固定文本及40道手写QA，无校准/重要性矩阵。报告假设 bit-pack 权重+每组FP32 scale/uint8 zero+未量化参数的字节估算。
+
+### 未完成项与证据边界
+
+论文为 Dhīr 模型、GGUF 混合4/6-bit及多语言 importance matrix；本目录只是普通RTN对照，没有该模型、量化器、训练或七项任务评测。不能用本结果确认论文量化保真结论。
+
+### 本次执行记录
+
+**真实 Qwen3-0.6B：已跑通本目录的数值量化路径。完整论文方法：未跑通。未使用 mock。**
+
+真实Qwen：196个主干Linear完成W4/W8替换及前向/短生成评测，最后W8状态196层浮点替换张量导出精确回读。详细数值见下方本次输出摘录。 进程退出码 **0**，包括合成/任务测试与导出的总耗时 **55.70 秒**。存在并行CPU评测，耗时仅作运行记录，不作为性能基准。
+
+环境：Apple M4 / 16 GiB，macOS 26.6.2，Python 3.9.6，torch 2.8.0、transformers 4.57.6、datasets 4.5.0、NumPy 2.0.2、safetensors 0.7.0。主动使用CPU、4线程；本次检测MPS可用，但没有使用。真实模型与tokenizer来自HF缓存 revision `c1899de289a04d12100db370d81485cdf75e47ca`。
+
+在 `/Volumes/mac_data/workspace/kimi_论文/reading_machine` 实际执行：
+
 ```bash
-/usr/bin/python3 demo.py    # 约 15-25 分钟（CPU，PPL 逐句前向 + 120 次生成）
+HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.09052/demo.py
+PYTHONPYCACHEPREFIX=/private/tmp/pycache09 /usr/bin/python3 scripts/quantization/test_review.py
+PYTHONPYCACHEPREFIX=/private/tmp/pycache09 /usr/bin/python3 -m compileall -q scripts/quantization/2612.* scripts/quantization/review_common.py scripts/quantization/test_review.py
 ```
 
-## 验证记录（2026-12-09 实测）
-```
-[BF16] PPL=9.48  QA=31/40  est_size=2.384 GB (28s)
-[W4]   PPL=11.95 QA=27/40  est_size=0.326 GB (30s)   <- 压缩 7.3×
-[W8]   PPL=9.35  QA=33/40  est_size=0.624 GB (31s)   <- 无损
-SUMMARY: W4_vs_BF16 ppl_delta=+2.476 size_ratio=0.137; W8_vs_BF16 ppl_delta=-0.131
-```
-- 命令：`/usr/bin/python3 demo.py`；环境：macOS CPU，torch 2.8.0 / transformers 4.57.6，约 90 秒。
+语法/导入检查通过；10项公式与回归测试全部通过，覆盖单边量化、W2²、STE、bias码、尾部打包、选项、列配对、QR/Lloyd、CoSR和双向LSTM。若demo提供 `--mode toy/qwen/all`，默认all分别执行小模型与真实Qwen路径；09052/10185直接执行完整任务评测。
 
-## 与论文对照
-- 论文：Dhīr 2B Q4_K_M 为 1.29 GB、7 基准平均约 −1.5 分（BF16 为参照）；
-- 本复现：Qwen3-0.6B 同风格 W4 为 0.33 GB（7.3× 压缩），PPL +2.48、40 题常识 QA −4 点（−10% 相对）。方向一致（4-bit 权重量化 ≈ 可用、~7× 压缩），小模型相对退化略大于 2B 模型属预期；
-- W8 基本无损（PPL −0.13、QA +2 点）。
+导出在 `/private/tmp/quant_review09/2612.09052`：逐层FP32替换张量和清单，恢复需要原始checkpoint、同名层替换及本目录的激活hook（若有）。这不是独立模型、packed低位部署或压缩文件大小证明。embedding/lm_head保持原始FP32；未提交模型/缓存。`run.log` 已更新为本次真实命令与输出，原来的过强结论不再沿用。
 
-## 限制
-- 非论文模型本身（训练栈 TPU/MaxText、131k 词表、印度语言等不可复现）；
-- CPU 推理，题量与句量按算力缩减；
-- fake-quant 未走真实 GGUF kernel（无 llama.cpp 依赖）。
+本次输出摘录：
+
+```text
+[FP32] PPL=9.47 QA=31/40 est_size=2.384 GB (17s)
+[W4] PPL=11.60 QA=27/40 est_size=0.860 GB (17s)
+[W8] PPL=9.35 QA=33/40 est_size=1.080 GB (17s)
+```
+
+LibreSSL/非采样生成参数警告不影响退出码；BiLSTM还有torch.ao弃用和qnnpack reduce_range警告。不能把成功退出、有限值或单次小数据结果解释为论文精度、可靠性或速度复现。

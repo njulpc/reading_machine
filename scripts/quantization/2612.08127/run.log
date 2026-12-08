@@ -1,28 +1,34 @@
-quantized_unrecovered_source: W2=0.4087
-quantized_unrecovered_shifted: W2=0.2958
-n256_regression_source: W2=-0.0
-n256_regression_shifted: W2=0.0002
-n256_dm_source: W2=0.0026
-n256_dm_shifted: W2=0.0016
-n24_regression_source: W2=0.0008
-n24_regression_shifted: W2=0.0003
-n24_dm_source: W2=0.0017
-n24_dm_shifted: W2=0.0009
+Review date: 2026-12-09
+Command: HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.08127/demo.py
+Exit: 0
+Elapsed seconds: 11.218934834
+
+quantized_unrecovered_source: W2=0.3946
+quantized_unrecovered_shifted: W2=0.2855
+n256_regression_source: W2=0.0529
+n256_regression_shifted: W2=0.0475
+n256_dm_source: W2=0.1306
+n256_dm_shifted: W2=0.0947
+n24_regression_source: W2=0.0175
+n24_regression_shifted: W2=0.0097
+n24_dm_source: W2=0.0556
+n24_dm_shifted: W2=0.0649
 
 === SUMMARY ===
 {
-  "quantized_unrecovered_source": 0.4087,
-  "quantized_unrecovered_shifted": 0.2958,
-  "n256_regression_source": -0.0,
-  "n256_regression_shifted": 0.0002,
-  "n256_dm_source": 0.0026,
-  "n256_dm_shifted": 0.0016,
-  "n24_regression_source": 0.0008,
-  "n24_regression_shifted": 0.0003,
-  "n24_dm_source": 0.0017,
-  "n24_dm_shifted": 0.0009
+  "quantized_unrecovered_source": 0.3946,
+  "quantized_unrecovered_shifted": 0.2855,
+  "n256_regression_source": 0.0529,
+  "n256_regression_shifted": 0.0475,
+  "n256_dm_source": 0.1306,
+  "n256_dm_shifted": 0.0947,
+  "n24_regression_source": 0.0175,
+  "n24_regression_shifted": 0.0097,
+  "n24_dm_source": 0.0556,
+  "n24_dm_shifted": 0.0649
 }
-
-论文对照：W2A4 量化使生成分布显著退化，分布级恢复优于点wise 回归、
-在分布偏移（COCO→MJHQ）下优势更大。本脚本为确定性生成器上的概念验证：
-若 DM 在 shifted 上 W2 更低则机制一致；扩散骨干（PixArt/SDXL）未复现。
+Numerical score-recovery only; fixed sigma .4, no few-step image trajectory; no FID or generalization claim.
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+QWEN_RESULT {"paper": "2612.08127", "source": "Qwen/Qwen3-0.6B", "real_qwen": true, "scope": "numerical operator diagnostic, not complete paper method", "tokens": 14, "layers": 196, "changed_layers": 196, "weights": 440401920, "fp_ce": 4.913778305053711, "quant_ce": 16.013919830322266, "generated_ids": [4071, 47, 45596, 89], "activation_bits": 4, "export_verified_layers": 196, "seconds": 6.100405125}

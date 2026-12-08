@@ -1,26 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-复现论文 2612.09186《Bit Flips in Edge AI: Effects of Quantization, Kernels,
-and Accelerators on Neural Network Fault Behavior》的核心结论。
-
-论文核心结论：
-  1. "INT8 模型对内存位翻转更鲁棒"按每比特成立，但以往研究只注入权重；
-  2. INT8 模型中的 32-bit 整型 bias 才是最脆弱的参数（高位翻转致命）；
-  3. FP32 权重被单比特翻转打到 near-random（前人有 SRAM 注入证据）；
-  4. 二值化对辐射敏感性 −39%，但严重错误占比 +12 点（前人）。
-
-本脚本做软件级故障注入（无真实辐射/硬件平台，CPU 上 PyTorch 注入
-存储参数的单比特翻转，如实记录）：
-  1. 训练小型 CNN 对合成 28×28 图像做 4 分类（物体半径即类别，信号干净）；
-  2. 两种部署的"存储语义"：
-     - FP32 模型：权重/bias 以 FP32 存储（翻转作用于 32-bit 模式）；
-     - INT8 模型：权重以 int8 存储、bias 以 int32 存储（翻转作用于对应
-       位宽，对应论文 INT8 部署构成），评测时反量化；
-  3. 场景：等翻转数对照、每比特内存等剂量对照（FP32 权重字节 4×，故 4× 翻转数）、
-     bias 翻转、位位置研究（符号位/高位/低位）；
-  4. 对照论文方向性结论。
-"""
+"""Partial numerical diagnostic; see README for paper differences and validation scope."""
 import json
 import torch
 import torch.nn as nn
@@ -58,16 +38,24 @@ class SmallCNN(nn.Module):
         return self.fc(x.flatten(1))
 
 
-def int8_deploy(model):
-    """返回 int8 语义部署副本：权重 int8 网格、bias int32 语义。"""
-    m = SmallCNN()
-    m.load_state_dict(model.state_dict())
+def int8_deploy(model,calibration):
+    m=SmallCNN();m.load_state_dict(model.state_dict());m.eval()
+    handles=[]
+    for mod in [m.conv1,m.conv2,m.fc]:
+        mod.register_buffer('input_scale',torch.tensor(1.))
+        def calibrate(layer,args):
+            layer.input_scale.copy_(args[0].detach().abs().max().clamp_min(1e-12)/127)
+        handles.append(mod.register_forward_pre_hook(calibrate))
+    with torch.no_grad():m(calibration)
+    for h in handles:h.remove()
     with torch.no_grad():
-        for mod in [m.conv1, m.conv2, m.fc]:
-            s = mod.weight.abs().max().clamp(min=1e-12) / 127.0
-            mod.weight.data = torch.round(mod.weight / s).clamp(-127, 127) * s
-            sb = mod.bias.abs().max().clamp(min=1e-12) / (2 ** 31 - 1)
-            mod.bias.data = torch.round(mod.bias / sb) * sb
+        for mod in [m.conv1,m.conv2,m.fc]:
+            dims=tuple(range(1,mod.weight.ndim))
+            s=mod.weight.abs().amax(dims,keepdim=True).clamp_min(1e-12)/127
+            mod.weight.copy_((mod.weight/s).round().clamp(-127,127)*s)
+            sb=s.flatten()*mod.input_scale
+            bq=(mod.bias.double()/sb.double()).round().clamp(-2**31,2**31-1).to(torch.int32)
+            mod.bias.copy_(bq.float()*sb)
     return m
 
 
@@ -78,10 +66,10 @@ def stored_tensors(model, int8_semantics):
     W, B, meta = [], [], []
     for m in mods:
         if int8_semantics:
-            s = m.weight.data.abs().max().clamp(min=1e-12) / 127.0
+            s = m.weight.data.abs().amax(tuple(range(1,m.weight.ndim)),keepdim=True).clamp_min(1e-12) / 127.0
             wq = torch.round(m.weight.data / s).clamp(-127, 127).to(torch.int8)
-            sb = m.bias.data.abs().max().clamp(min=1e-12) / (2 ** 31 - 1)
-            bq = torch.round(m.bias.data / sb).to(torch.int32)
+            sb = s.flatten()*m.input_scale
+            bq = torch.round(m.bias.data.double() / sb.double()).clamp(-2**31,2**31-1).to(torch.int32)
             W.append(wq.clone()); B.append(bq.clone())
             meta.append((s, sb))
         else:
@@ -130,7 +118,9 @@ def evaluate_stored(xte, yte, W, B, meta, int8_semantics):
             mod.weight.data = W[i].clone()
             mod.bias.data = B[i].clone()
     m.eval()
-    return (m(xte).argmax(1) == yte).float().mean().item() * 100
+    out=m(xte)
+    valid=torch.isfinite(out).all(1)
+    return ((out.argmax(1) == yte)&valid).float().mean().item() * 100
 
 
 def run_random_scenario(model, xte, yte, int8_semantics, n_w, n_b, repeats=30):
@@ -140,9 +130,9 @@ def run_random_scenario(model, xte, yte, int8_semantics, n_w, n_b, repeats=30):
         W = [w.clone() for w in base[0]]
         B = [b.clone() for b in base[1]]
         for _ in range(n_w):
-            flip_random(W[int(torch.randint(0, 3, (1,), generator=GEN))], GEN)
+            flip_random(W[int(torch.multinomial(torch.tensor([w.numel()*w.element_size() for w in W],dtype=torch.float),1,generator=GEN))], GEN)
         for _ in range(n_b):
-            flip_random(B[int(torch.randint(0, 3, (1,), generator=GEN))], GEN)
+            flip_random(B[int(torch.multinomial(torch.tensor([b.numel()*b.element_size() for b in B],dtype=torch.float),1,generator=GEN))], GEN)
         accs.append(evaluate_stored(xte, yte, W, B, base[2], int8_semantics))
     return sum(accs) / len(accs)
 
@@ -190,7 +180,7 @@ def main():
     model.eval()
     base_acc = (model(xte).argmax(1) == yte).float().mean().item() * 100
 
-    int8m = int8_deploy(model)
+    int8m = int8_deploy(model,xtr[:256])
     int8_acc = (int8m(xte).argmax(1) == yte).float().mean().item() * 100
     w_bytes_fp32 = sum(m.weight.numel() * 4 for m in [model.conv1, model.conv2, model.fc])
     w_bytes_int8 = sum(m.weight.numel() for m in [model.conv1, model.conv2, model.fc])
@@ -225,12 +215,27 @@ def main():
 
     print("\n=== SUMMARY ===")
     print(json.dumps(results, indent=2, ensure_ascii=False))
-    print("\n论文对照：INT8 权重按每比特内存远较 FP32 鲁棒（x32 翻转 −1.05 vs FP32 x32 −44.85）；"
-          "\n32-bit bias 是最脆弱对象——单个符号位翻转即 −13.84 点，"
-          "\n而 INT8 权重的符号/高位/低位翻转均无害（100.0）。"
-          "\n本脚本软件注入验证同一方向；四平台（x86/Arm/FPGA/INT8 toolchain）"
-          "\n与辐射实验未复现（如实记录）。")
+    print('Software stored-parameter diagnostic only. Float execution, no TFLite/accelerator or radiation validation. Nonfinite outputs counted as failures.')
 
 
-if __name__ == "__main__":
-    main()
+
+
+
+
+def fault_quant(w,name):
+    scale=w.abs().amax(1,keepdim=True).clamp_min(1e-12)/127
+    codes=(w/scale).round().clamp(-127,127).to(torch.int8)
+    if name=='model.layers.0.self_attn.q_proj':flip_at(codes,0,7)
+    return codes.float()*scale
+
+if __name__ == '__main__':
+    import argparse,sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from review_common import run_qwen,affine
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode',choices=['all','toy','qwen'],default='all')
+    args=parser.parse_args();torch.set_num_threads(4)
+    if args.mode in ('all','toy'):main()
+    if args.mode in ('all','qwen'):
+        run_qwen('2612.09186',lambda w,n,x,g:fault_quant(w,n),activation_bits=None,gradients=False)

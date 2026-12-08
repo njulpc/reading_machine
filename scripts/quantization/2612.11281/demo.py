@@ -1,22 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-复现论文 2612.11281《Where the Weights Are: Embedding-Aware Pruning, Distillation,
-and Quantization of BiLSTM Sentiment Classifiers for CPU Deployment》的压缩流水线机制。
-
-论文核心结论（本脚本逐项做机制验证）：
-  1. BiLSTM 情感分类器 1.45M 参数、88% 在嵌入层：对 recurrent/dense 权重
-     做 97% 彩票式幅度剪枝仅损失 0.27 点精度，但不缩小磁盘模型（稀疏格式不省）；
-  2. 词表缩减 3.4× 仅花 0.14 点；
-  3. INT8 量化经 ONNX 导出的推理比 PyTorch 自带 INT8 快 3.6×；
-  4. 最简单流水线（词表缩减 + INT8）最优：4.7× 更小，94.14 vs 94.33；
-  5. 压缩阶段不可加性：剪枝 + 词表缩减联合成本 0.79 点 vs 单独成本之和 0.41 点。
-
-本脚本构造与论文同结构的迷你 BiLSTM：2000 词词表、64 维嵌入（嵌入占 ~90%
-参数），情感标签由词袋情感词计数决定，验证上述机制。数据集为程序合成
-（离线可复现），绝对数值不与论文对比，机制结论逐项对照。
-"""
-import copy, time, json, random
+"""Partial numerical diagnostic; see README for paper differences and validation scope."""
+import copy, time, json, random, io, importlib.util
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -27,10 +12,10 @@ torch.manual_seed(42)
 V_FREQ = 48          # 高频词（承载情感信号 + 常见中性词）
 V_RARE = 1952        # 低频干扰词（每词仅出现 1–2 次，类似真实词表长尾）
 V = V_FREQ + V_RARE
-POS = list(range(0, 12))
-NEG = list(range(12, 24))
-NEU = list(range(24, V_FREQ))
-RARE = list(range(V_FREQ, V))
+POS = list(range(2, 14))
+NEG = list(range(14, 26))
+NEU = list(range(26, V_FREQ+2))
+RARE = list(range(V_FREQ+2, V+2))
 
 
 def make_sample(rng):
@@ -72,10 +57,8 @@ class BiLSTMClf(nn.Module):
     def forward(self, x, lens):
         e = self.emb(x)
         packed = nn.utils.rnn.pack_padded_sequence(e, lens, batch_first=True)
-        out, _ = self.lstm(packed)
-        out, _ = nn.utils.rnn.pad_packed_sequence(out, batch_first=True)
-        idx = (lens - 1).view(-1, 1, 1).expand(-1, 1, out.size(2))
-        return self.fc(out.gather(1, idx).squeeze(1))
+        _, (hidden, _) = self.lstm(packed)
+        return self.fc(torch.cat([hidden[-2],hidden[-1]],dim=1))
 
 
 def param_breakdown(model):
@@ -84,7 +67,7 @@ def param_breakdown(model):
 
 
 def disk_bytes(model):
-    return sum(p.numel() * 4 for p in model.parameters())
+    buf=io.BytesIO(); torch.save(model.state_dict(),buf); return len(buf.getvalue())
 
 
 def train(model, data, epochs=5, lr=5e-3, seed=0):
@@ -128,24 +111,9 @@ def magnitude_prune(model, sparsity):
 
 
 def int8_dynamic_quantize(model):
-    m = copy.deepcopy(model)
-    with torch.no_grad():
-        for _, mod in m.named_modules():
-            if isinstance(mod, nn.LSTM):
-                for name in ["weight_ih_l0", "weight_hh_l0", "weight_ih_l0_reverse", "weight_hh_l0_reverse"]:
-                    w = getattr(mod, name)
-                    s = w.abs().max() / 127.0
-                    if s > 0:
-                        setattr(mod, name, nn.Parameter(torch.round(w / s).clamp(-127, 127) * s))
-            elif isinstance(mod, nn.Linear):
-                s = mod.weight.abs().max() / 127.0
-                if s > 0:
-                    mod.weight.data = torch.round(mod.weight / s).clamp(-127, 127) * s
-            elif isinstance(mod, nn.Embedding):
-                s = mod.weight.abs().max() / 127.0
-                if s > 0:
-                    mod.weight.data = torch.round(mod.weight / s).clamp(-127, 127) * s
-    return m
+    # Actual packed dynamic qint8 LSTM and Linear; embeddings stay float.
+    torch.backends.quantized.engine='qnnpack'
+    return torch.ao.quantization.quantize_dynamic(copy.deepcopy(model).eval(),{nn.LSTM,nn.Linear},dtype=torch.qint8)
 
 
 def benchmark(model, data, iters=8):
@@ -163,7 +131,7 @@ def main():
     train_data = make_dataset(6000, seed=1)
     test_data = make_dataset(800, seed=2)
 
-    base = BiLSTMClf(V + 1)  # +1 for PAD
+    base = BiLSTMClf(V + 2)  # PAD=0, UNK=1
     emb_n, other_n = param_breakdown(base)
     print(f"模型参数: total={emb_n+other_n} (emb={emb_n}, {emb_n/(emb_n+other_n)*100:.1f}%, "
           f"recurrent+dense={other_n})  论文: 1.45M, 88% 在嵌入", flush=True)
@@ -184,7 +152,7 @@ def main():
     print(f"[prune90%] acc={acc_p90:.2f} (Δ={acc_p90-acc_base:+.2f})", flush=True)
 
     # 2) 词表缩减：仅保留高频词 + UNK
-    KEEP = V_FREQ + 1  # PAD + 高频
+    KEEP = V_FREQ + 2  # PAD + 高频
     small = BiLSTMClf(KEEP)
     small.emb.weight.data[:KEEP] = base.emb.weight.data[:KEEP]
     small.lstm.load_state_dict(base.lstm.state_dict())
@@ -193,21 +161,21 @@ def main():
 
     def recode(data):
         # 低频词 -> UNK(1)？词表缩减后无 UNK 行，直接丢弃低频词（论文为词表裁剪）
-        return [( [t for t in seq if t < V_FREQ], lab) for seq, lab in data]
+        return [( [t if t < KEEP else 1 for t in seq], lab) for seq, lab in data]
 
     small_test = recode(test_data)
     acc_vocab = evaluate(small, small_test)
-    print(f"[vocab↓] 词表 {V+1}->{KEEP} ({ratio_vocab:.1f}×) acc={acc_vocab:.2f} "
+    print(f"[vocab↓] 词表 {V+2}->{KEEP} ({ratio_vocab:.1f}×) acc={acc_vocab:.2f} "
           f"(Δ={acc_vocab-acc_base:+.2f})  论文: 3.4× 仅 −0.14 点", flush=True)
 
     # 3) INT8 量化精度中立性 + 计时
     q8 = int8_dynamic_quantize(base)
     acc_q8 = evaluate(q8, test_data)
     t_q8 = benchmark(q8, test_data)
-    onnx_status = "onnx/onnxruntime 未安装，ONNX 3.6× 路径未复现（见 README）"
+    onnx_status = "ONNX full pipeline not implemented; installed=" + str([bool(importlib.util.find_spec(n)) for n in ["onnx","onnxruntime"]])
     print(f"[int8] acc={acc_q8:.2f} (Δ={acc_q8-acc_base:+.2f}) "
-          f"fp32={t_fp32*1000:.1f}ms fake-int8={t_q8*1000:.1f}ms "
-          f"(fake-quant 仍 fp32 计算, 不期望加速; {onnx_status})", flush=True)
+          f"fp32={t_fp32*1000:.1f}ms dynamic-int8={t_q8*1000:.1f}ms "
+          f"(真实 qint8 LSTM/Linear，FP32 embedding; {onnx_status})", flush=True)
 
     # 4) 不可加性：剪枝 + 词表缩减
     pruned_small = magnitude_prune(small, 0.97)
@@ -228,7 +196,7 @@ def main():
         "structure": {"emb_params": emb_n, "other_params": other_n,
                       "emb_pct": round(emb_n / (emb_n + other_n) * 100, 1)},
         "baseline": {"acc": round(acc_base, 2), "disk_KB": round(size_base / 1024)},
-        "prune97": {"acc": round(acc_pruned, 2), "disk_same": True},
+        "prune97": {"acc": round(acc_pruned, 2), "disk_same": disk_bytes(pruned)==size_base},
         "prune90": {"acc": round(acc_p90, 2)},
         "vocab_reduction": {"ratio": round(ratio_vocab, 1), "acc": round(acc_vocab, 2)},
         "int8": {"acc": round(acc_q8, 2), "onnx_speedup": "not reproduced"},
@@ -238,5 +206,21 @@ def main():
     }, indent=2, ensure_ascii=False))
 
 
-if __name__ == "__main__":
-    main()
+
+def symmetric8(w):
+    scale=w.abs().amax(1,keepdim=True).clamp_min(1e-12)/127
+    return (w/scale).round().clamp(-127,127)*scale
+
+
+
+if __name__ == '__main__':
+    import argparse,sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from review_common import run_qwen,affine
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode',choices=['all','toy','qwen'],default='all')
+    args=parser.parse_args();torch.set_num_threads(4)
+    if args.mode in ('all','toy'):main()
+    if args.mode in ('all','qwen'):
+        run_qwen('2612.11281',lambda w,n,x,g:symmetric8(w),activation_bits=None,gradients=False)

@@ -1,29 +1,11 @@
-FP8 E4M3 网格点数: 239 (含 0，排除 NaN)
-[RTN] R=0.57  noise/signal=0.792  亚步长存活率=0.002
-[SR] R=1.016  noise/signal=1.218  亚步长存活率=0.148
-[CoSR] R=1.048  noise/signal=1.22  亚步长存活率=0.148
+Review date: 2026-12-09
+Command: HF_HUB_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.10972/demo.py
+Exit: 0
+Elapsed seconds: 13.445435083
 
-=== SUMMARY ===
-{
-  "RTN": {
-    "R": 0.57,
-    "noise_over_signal": 0.792,
-    "subgap_survival": 0.002
-  },
-  "SR": {
-    "R": 1.016,
-    "noise_over_signal": 1.218,
-    "subgap_survival": 0.148
-  },
-  "CoSR": {
-    "R": 1.048,
-    "noise_over_signal": 1.22,
-    "subgap_survival": 0.148
-  }
-}
-
-论文对照：RTN 丢失亚步长更新（R<1）、把部分更新舍成整步；
-SR/CoSR 保持 R≈1，但 SR 的舍入噪声超过更新信号（>1×）。
-本脚本在精确 E4M3 网格模拟下验证上述排序：RTN 抑制更新、
-SR 噪声>信号；CoSR 与 SR 在单参数单步指标上一致（无偏二维舍入的
-理论性质），其增益来自跨方向/跨步耦合，未在小规模单参数模拟中体现。
+{'SR': 0.123, 'CoSR': 0.0}
+E4M3FN max 448.0 unique 253 32 Adam/weight/moment/LAG steps finite; no RL task benchmark
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+QWEN_RESULT {"paper": "2612.10972", "source": "Qwen/Qwen3-0.6B", "real_qwen": true, "scope": "numerical operator diagnostic, not complete paper method", "tokens": 14, "layers": 196, "changed_layers": 196, "weights": 440401920, "fp_ce": 4.913778305053711, "quant_ce": 4.994021892547607, "generated_ids": [3555, 525, 279, 7567], "activation_bits": null, "export_verified_layers": 196, "seconds": 11.180353875}

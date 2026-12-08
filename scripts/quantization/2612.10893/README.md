@@ -1,38 +1,49 @@
-# 复现：TurboQuant 方向向量量化（arXiv 2612.10893）
+# TurboQuant / Vehicular Estimator（arXiv:2612.10893）审查后的数值诊断
 
-## 论文
-- **标题**: Joint Interpretability-Guided Pruning and Near-Optimal Weight Quantisation for Deep Vehicular Channel Estimators
-- **arXiv**: 2612.10893（v1 提交 2026-12-07，cs.LG）
-- **核心结论**: TurboQuant 适配到 weight-normalized 卷积滤波器的方向向量后，per-filter 重构失真与信息论下界相差 **≤2.7×**（任意比特宽）；4-bit 联合流水线在所有剪枝水平下保持 BER；2-bit 在 **86.2×** 压缩比下链路仍可用而均匀 PTQ 崩坏。
+## 代码审查与验证
 
-## 本复现内容
-按论文算法要素自行实现（无官方实现、无车载信道数据集，如实记录）：
-1. 构造模拟卷积滤波器向量（d=64），weight normalization：w=g·v, ||v||=1；
-2. 随机 Hadamard 旋转降低相干性；子向量（sub=2）PQ：每坐标 b 比特 = 每子向量 2^{2b} 码字；
-3. 码本用球面/Euclidean Lloyd 在**真实分布**（旋转后单位方向向量的子向量）上训练；
-4. per-filter 失真 D=||v−v̂||²/d，对照率失真下界 D_LB=σ²·2^{−2b}（σ²=方向向量每坐标实测方差 ≈1/d）；
-5. 对照均匀标量 PTQ（per-tensor 对称舍入）。
+审查日期：2026-12-09。算法一致性结论：**部分一致**。这不是完整论文复现。
 
-## 运行环境
-- macOS，CPU；torch 2.8.0；纯小张量
+依据：[原论文 v1 HTML](https://arxiv.org/html/2612.10893v1)，重点核对 §5.2、§6.2；全文可获取。分类分析文件：`papers/2026-12/quantization/2612.10893/tech_analysis.md`。原分析若与原文冲突，以原文为准。
 
-## 运行方法
+### 差异与修复
+
+原球面2维PQ丢弃各子向量幅度，导致高位宽失真不降，并非论文算法。改为层名稳定哈希生成QR正交旋转、方向乘sqrt(d)、标准高斯标量Lloyd–Max、反旋转乘原FP32幅度；不再强行归一化重构向量。
+
+### 实际实现与配置
+
+合成128×64方向验证2/3/4bit；标准高斯码本在[-8,8]确定性16001点积分、最多150轮，是数值近似。Qwen对完整输入维按层生成QR，4bit逐坐标，逐输出方向幅度FP32、激活FP32，无数据校准。
+
+### 未完成项与证据边界
+
+没有 REACH/LRP结构化剪枝、重新训练、DPA-RDCNN或802.11p链路/BER评测。有限样本比值不是对理论期望上界的证明；Qwen保持lm_head/embedding，但并未实现信道模型的skip/head特殊处理。
+
+### 本次执行记录
+
+**真实 Qwen3-0.6B：已跑通本目录的数值量化路径。完整论文方法：未跑通。未使用 mock。**
+
+真实Qwen：196个主干Linear、440,401,920权重，14 token；CE 4.913778 → 5.717750；生成4 token `[7281, 11, 10339, 279]`。权重/logits/loss有限值检查通过，196层浮点替换张量导出回读精确相等。 进程退出码 **0**，包括合成/任务测试与导出的总耗时 **38.97 秒**。存在并行CPU评测，耗时仅作运行记录，不作为性能基准。
+
+环境：Apple M4 / 16 GiB，macOS 26.6.2，Python 3.9.6，torch 2.8.0、transformers 4.57.6、datasets 4.5.0、NumPy 2.0.2、safetensors 0.7.0。主动使用CPU、4线程；本次检测MPS可用，但没有使用。真实模型与tokenizer来自HF缓存 revision `c1899de289a04d12100db370d81485cdf75e47ca`。
+
+在 `/Volumes/mac_data/workspace/kimi_论文/reading_machine` 实际执行：
+
 ```bash
-/usr/bin/python3 demo.py    # 约 8 秒
+HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.10893/demo.py
+PYTHONPYCACHEPREFIX=/private/tmp/pycache09 /usr/bin/python3 scripts/quantization/test_review.py
+PYTHONPYCACHEPREFIX=/private/tmp/pycache09 /usr/bin/python3 -m compileall -q scripts/quantization/2612.* scripts/quantization/review_common.py scripts/quantization/test_review.py
 ```
 
-## 验证记录（2026-12-09 实测）
-```
-[2-bit] TurboQuant D/d=3.84e-03 | 均匀PTQ D/d=7.59e-03 | 下界=9.77e-04 | 比下界 3.94× | 优于均匀 2.0×
-[3-bit] TurboQuant D/d=3.66e-03 | 均匀PTQ D/d=1.01e-03 | 下界=2.44e-04 | 比下界 15.0× | 优于均匀 0.3×
-[4-bit] TurboQuant D/d=3.65e-03 | 均匀PTQ D/d=1.87e-04 | 下界=6.10e-05 | 比下界 59.8× | 优于均匀 0.1×
-```
-（注：早先版本因码本规模错误（2^b 而非 2^{b·sub}）与训练分布不匹配，全面劣化于均匀 PTQ 且失真随比特宽不下降——已修正为上述结果。）
+语法/导入检查通过；10项公式与回归测试全部通过，覆盖单边量化、W2²、STE、bias码、尾部打包、选项、列配对、QR/Lloyd、CoSR和双向LSTM。若demo提供 `--mode toy/qwen/all`，默认all分别执行小模型与真实Qwen路径；09052/10185直接执行完整任务评测。
 
-## 与论文对照
-- ✅ **2-bit 下 TurboQuant ≫ 均匀 PTQ**（2.0× 更优）：论文核心方向（2-bit 均匀 PTQ 崩坏）得到验证；
-- ⚠️ **失真/下界比值**: 2-bit 3.94×（论文 ≤2.7× 同量级）；3/4-bit 比值偏大（15–60×）。原因：高比特宽时 2 维子向量的 PQ 结构受限（论文使用更高维子向量与精细球面码），且高斯率失真下界在高比特宽时趋紧而我们的简化实现未达最优。论文精确 2.7× 常数未复现（如实记录）；
-- ⚠️ 剪枝流水线与 BER/信道级联评测未复现（无数据集）。
+导出在 `/private/tmp/quant_review09/2612.10893`：逐层FP32替换张量和清单，恢复需要原始checkpoint、同名层替换及本目录的激活hook（若有）。这不是独立模型、packed低位部署或压缩文件大小证明。embedding/lm_head保持原始FP32；未提交模型/缓存。`run.log` 已更新为本次真实命令与输出，原来的过强结论不再沿用。
 
-## 限制
-自实现球面码本（Lloyd 训练）≠ 论文官方码本构造；子向量维数 2（论文更高）；高比特宽下界比值偏大已如实标注。
+本次输出摘录：
+
+```text
+{'bits': 2, 'mse_per_coord': 0.001785089261829853, 'ratio_to_asymptotic_reference': 1.8279314041137695}
+{'bits': 3, 'mse_per_coord': 0.0005176690174266696, 'ratio_to_asymptotic_reference': 2.1203722953796387}
+{'bits': 4, 'mse_per_coord': 0.00014288815145846456, 'ratio_to_asymptotic_reference': 2.3410794734954834}
+```
+
+LibreSSL/非采样生成参数警告不影响退出码；BiLSTM还有torch.ao弃用和qnnpack reduce_range警告。不能把成功退出、有限值或单次小数据结果解释为论文精度、可靠性或速度复现。

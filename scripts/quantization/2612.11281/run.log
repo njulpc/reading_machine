@@ -1,44 +1,61 @@
-模型参数: total=138626 (emb=128064, 92.4%, recurrent+dense=10562)  论文: 1.45M, 88% 在嵌入
-[baseline] acc=96.00 disk=542 KB
-[prune97%] acc=64.12 (Δ=-31.88) disk=542 KB (稠密存储不变)
-[prune90%] acc=88.50 (Δ=-7.50)
-[vocab↓] 词表 2001->49 (10.1×) acc=97.38 (Δ=+1.38)  论文: 3.4× 仅 −0.14 点
-[int8] acc=95.88 (Δ=-0.12) fp32=1.1ms fake-int8=1.1ms (fake-quant 仍 fp32 计算, 不期望加速; onnx/onnxruntime 未安装，ONNX 3.6× 路径未复现（见 README）)
-[non-additive] 联合Δ=-29.62 点, 单独之和=-30.50 点 (论文: 0.79 vs 0.41, 不可加)
-[simple vocab+int8] acc=97.50 size=54 KB (论文: 4.7× 更小且近乎无损)
+Review date: 2026-12-09
+Command: HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPYCACHEPREFIX=/private/tmp/pycache09 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 QUANT_EXPORT_ROOT=/private/tmp/quant_review09 /usr/bin/python3 -u scripts/quantization/2612.11281/demo.py
+Exit: 0
+Elapsed seconds: 6.5299555410000005
+
+模型参数: total=138690 (emb=128128, 92.4%, recurrent+dense=10562)  论文: 1.45M, 88% 在嵌入
+[baseline] acc=99.12 disk=545 KB
+[prune97%] acc=78.50 (Δ=-20.62) disk=545 KB (稠密存储不变)
+[prune90%] acc=94.25 (Δ=-4.88)
+[vocab↓] 词表 2002->50 (9.5×) acc=99.62 (Δ=+0.50)  论文: 3.4× 仅 −0.14 点
+/Volumes/mac_data/workspace/kimi_论文/reading_machine/scripts/quantization/2612.11281/demo.py:116: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10.
+For migrations of users:
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e)
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e)
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return torch.ao.quantization.quantize_dynamic(copy.deepcopy(model).eval(),{nn.LSTM,nn.Linear},dtype=torch.qint8)
+[W1209 03:18:40.747291000 qlinear_dynamic.cpp:251] Warning: Currently, qnnpack incorrectly ignores reduce_range when it is set to true; this may change in a future release. (function operator())
+[int8] acc=99.12 (Δ=+0.00) fp32=1.1ms dynamic-int8=1.5ms (真实 qint8 LSTM/Linear，FP32 embedding; ONNX full pipeline not implemented; installed=[False, False])
+[non-additive] 联合Δ=-21.12 点, 单独之和=-20.12 点 (论文: 0.79 vs 0.41, 不可加)
+[simple vocab+int8] acc=99.62 size=31 KB (论文: 4.7× 更小且近乎无损)
 
 === SUMMARY ===
 {
   "structure": {
-    "emb_params": 128064,
+    "emb_params": 128128,
     "other_params": 10562,
     "emb_pct": 92.4
   },
   "baseline": {
-    "acc": 96.0,
-    "disk_KB": 542
+    "acc": 99.12,
+    "disk_KB": 545
   },
   "prune97": {
-    "acc": 64.12,
+    "acc": 78.5,
     "disk_same": true
   },
   "prune90": {
-    "acc": 88.5
+    "acc": 94.25
   },
   "vocab_reduction": {
-    "ratio": 10.1,
-    "acc": 97.38
+    "ratio": 9.5,
+    "acc": 99.62
   },
   "int8": {
-    "acc": 95.88,
+    "acc": 99.12,
     "onnx_speedup": "not reproduced"
   },
   "non_additive": {
-    "joint_delta": -29.62,
-    "solo_sum_delta": -30.5
+    "joint_delta": -21.12,
+    "solo_sum_delta": -20.12
   },
   "simple_vocab_int8": {
-    "acc": 97.5,
-    "disk_KB": 54
+    "acc": 99.62,
+    "disk_KB": 31
   }
 }
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+QWEN_RESULT {"paper": "2612.11281", "source": "Qwen/Qwen3-0.6B", "real_qwen": true, "scope": "numerical operator diagnostic, not complete paper method", "tokens": 14, "layers": 196, "changed_layers": 196, "weights": 440401920, "fp_ce": 4.913778305053711, "quant_ce": 5.0882158279418945, "generated_ids": [3555, 525, 279, 7567], "activation_bits": null, "export_verified_layers": 196, "seconds": 3.770454208}
