@@ -1,0 +1,21 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+========================================================================
+Certunda 复现 demo：顺序敏感性 + 认证舍入（Qwen3-0.6B 真实层）
+========================================================================
+
+[A] BF16 不同归约顺序：reverse vs normal 不一致比例 62.3%； chunk128 vs chunk64 不一致比例 56.8%
+  => '固定执行顺序'方案换序/换分块即破坏逐比特一致（论文动机成立）
+
+[B] 认证舍入 toy：FP32 分块累加最大误差 3.344e-07，界 2.297e-04，判定 界内(认证成功)
+
+数值精度对比
+  实现                    | 与 FP64 精确参考的最大绝对误差
+  BF16 顺序 A             | 3.837e-02         
+  BF16 顺序 B             | 2.638e-02         
+  FP32 一次 matmul        | 2.456e-06         
+  认证舍入(FP32分块+FP64重算兜底) | 3.344e-07         
+[C] 整数 base-2 running max softmax：tile 64/128/512 最大概率差 0.00e+00
+
+完成。限制：toy 误差界非论文硬件验证模型；未做跨硬件比特一致性（见 README）。

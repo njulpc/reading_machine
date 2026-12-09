@@ -1,0 +1,19 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+========================================================================
+SPT1 复现 demo：Qwen3-0.6B MLP 三值配对稀疏量化
+========================================================================
+[0] FP32 困惑度: 34.488
+[1] 参数: 全模型 596M，MLP 投影 264M
+[2] 编码单元验证：每对非零数最大值 = 1（应为 1）
+[3] SPT1 应用于全部 MLP (16s): 零比例 50.0%, 有效约 1.03 bit/weight, 困惑度 10461584.229 (Δ +10461549.741)
+
+MLP 权重量化对比（仅 MLP 投影）
+  方案        | bit/weight(MLP) | MLP 体积(MiB) | 困惑度         | Δ           
+  BF16      | 16              | 504         | 34.49       | -           
+  Q4 式 INT4 | 4.5(含 scale)    | 142         | 48.17       | +13.68      
+  SPT1 三值配对 | 1.03            | 32          | 10461584.23 | +10461549.74
+
+[4] 解析对比（论文实测）：Q4_0 346.04 MiB vs SPT1 159.99 MiB（整模型）
+完成。限制：无 QAT/SDK 实测速度（见 README）。

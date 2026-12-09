@@ -1,0 +1,53 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.10449,Teaching through Trajectories: Shaping Student Reasoning with On-Policy Distillation,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.10571,Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.10616,JoyInside-Perception-VL: Two-Stage Predictive-Encoder Self-Distillation for Codec-Based Video-Language Models,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.10638,Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.10663,Asymmetric Temporal Modulation Distillation for Streaming Multi-Frame Infrared Small Target Detection,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.10844,IPD: Iterative-Prompt Distillation for Online Domain Adaptation,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.10977,Hands-on Policy Distillation for Diffusion,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.11172,Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.11667,SWELL: Distilling LLM Judgment of Corporate Disclosure into Persistent Equity Characteristics,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.11691,Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.11878,PRQ: Vector Quantization with Pseudo-Random Implicit Codebooks,quantization,精读,"Mon, 7 Dec 2026","quantization, low-bit"
+2612.11982,FlashMEM: Bridging Agent Memory and Efficient LLM Inference,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.11997,"How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination",quantization,精读,"Mon, 7 Dec 2026","quantization, low-bit"
+2612.12010,LAMP: Efficient Online Video Understanding via Read-While-Write KV Cache,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.12029,Rearchitecting the KV Cache for On-CPU LLM Serving,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.12060,CrossWave enables reduced-sensing microscopy through cross-wavelength knowledge distillation,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.12081,Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.12107,"RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation",other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.12152,BasisFlow: Accelerating Flow Matching Model via Global Temporal-Basis Distillation,knowledge_distillation,基础分析,"Mon, 7 Dec 2026",knowledge distillation
+2612.12167,Bicameral: Memory-Efficient Transformer via Latent Tensor Rematerialization,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.12170,BLADE: Block-Level Adaptive Mask Discovery with Error Compensation,pruning,基础分析,"Mon, 7 Dec 2026","pruning, sparsity"
+2612.12221,Time Flies: Preserving Temporal Information in Video LLMs at Ultra-Low Token Budgets,other,基础分析,"Mon, 7 Dec 2026",model compression
+2612.12225,DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12340,Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning,pruning,基础分析,"Tue, 8 Dec 2026","pruning, sparsity"
+2612.12344,StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-Video Generation,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12385,LoopDistill: Student-Aware Knowledge Distillation for Looped Language Models,knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation
+2612.12433,Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12434,RiboLoop: A parameter-efficient and interpretable RNA foundation Model,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12468,Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations,quantization,精读,"Tue, 8 Dec 2026","quantization, low-bit"
+2612.12491,Shortening Reasoning Traces in Quantized Models via Risk-Adaptive Probe Scheduling,quantization,精读,"Tue, 8 Dec 2026","quantization, low-bit"
+2612.12493,Recoverable Context Compression for Long-Horizon LLM Agents,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12505,OmniVol: Cross-Modal Budget Allocation for Omni-LLMs,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12549,WaDi: Weight Direction-aware Distillation for Few-step Visual Generation,knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation
+2612.12553,Match While Alive: A Survival View of On-Policy Trajectory Distillation,knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation
+2612.12571,Query-Aware Layer Pruning for On-Device Video VLMs,pruning,基础分析,"Tue, 8 Dec 2026","pruning, sparsity"
+2612.12635,Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution,quantization,精读,"Tue, 8 Dec 2026","quantization, low-bit"
+2612.12649,RADI: Reasoning Anchor Guided Implicit Chain-of-Thought Distillation for Conversational Stance Detection,knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation
+2612.12722,A Tile-Based Sparse Grouped-Query Attention Accelerator for Long-Context LLMs,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.12939,Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention,pruning,基础分析,"Tue, 8 Dec 2026","pruning, sparsity"
+2612.12957,Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving,quantization,精读,"Tue, 8 Dec 2026","quantization, low-bit"
+2612.12969,SP-OPD: Safety-Preserving On-Policy Distillation via Gradient-Guided Token Masking,knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation
+2612.13017,Trajectory-Aware Precision Scheduling for FP4 Attention in Video Diffusion Transformers,quantization,精读,"Tue, 8 Dec 2026","quantization, low-bit"
+2612.13263,VoxNexus-MT-0.6B: Compact Multilingual Translation from Structural Compression to Ultra-Low Bits,quantization,精读,"Tue, 8 Dec 2026","quantization, low-bit"
+2612.13312,Mathematics as a Search Space: Discovering Algorithms for Visual Token Reduction,pruning,基础分析,"Tue, 8 Dec 2026","pruning, sparsity"
+2612.13337,Learning Generalist CT Representations through Heterogeneous Multi-Model Distillation,knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation
+2612.13358,Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.13385,Scaling Looped Language Models: Regularization and Efficiency in Depth,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.13386,Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs,pruning,基础分析,"Tue, 8 Dec 2026","pruning, sparsity"
+2612.13422,From Unstructured Sparsity to Structured Execution for Sparse-Dense Matrix Multiplication on CPUs,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.13428,Improving Hybrid Attention for Efficient Autoregressive Video Generation,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.13518,OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams,other,基础分析,"Tue, 8 Dec 2026",model compression
+2612.13544,"Recovery, Transfer and Forgetting with On-Policy Distillation",knowledge_distillation,基础分析,"Tue, 8 Dec 2026",knowledge distillation

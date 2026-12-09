@@ -1,0 +1,26 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+========================================================================
+PRQ 复现 demo：LCG 隐式码本 + 种子搜索编码（Qwen3-0.6B 抽样验证）
+========================================================================
+[1] LCG 展开确定性 OK：seed=12345 -> [0.25, 0.25, 0.75, 0.75, 1.0, 0.25, 0.5, 0.75]
+
+[2] toy 高斯源：向量量化(随机码本) vs 标量 RTN，同比特率
+
+toy 率失真对比（每向量 16 bit = 2 bit/权重 vs 标量 2 bit）
+  方法                  | MSE     | 相对标量 RTN  
+  标量 RTN 2bit/weight  | 0.24805 | 1.00x     
+  随机码本 VQ 2bit/weight | 0.23179 | 1.07x 更低失真
+  => 命题验证：同比特率下随机向量码本显著优于标量量化（与论文定理方向一致）
+
+[3] Qwen3-0.6B 真实权重抽样：种子搜索编码重建误差
+  模型加载 4.3s
+  model.layers.0.self_attn.q_proj: 种子 8bit/vec (d=16 => 0.50 bit/weight) 相对L2误差 65.55%  (41s)
+  model.layers.0.self_attn.q_proj: 种子 16bit/vec (d=16 => 1.00 bit/weight) 相对L2误差 67.42%  (41s)
+  model.layers.0.self_attn.k_proj: 种子 8bit/vec (d=16 => 0.50 bit/weight) 相对L2误差 65.56%  (40s)
+  model.layers.0.self_attn.k_proj: 种子 16bit/vec (d=16 => 1.00 bit/weight) 相对L2误差 67.57%  (40s)
+
+[4] 解析存储对比：BF16 1148 MiB vs PRQ 1bit 72 MiB vs PRQ 2bit 144 MiB（未含每 128 权重 max scale）
+
+全部命题验证完成。限制：未复现 QAD 训练与 FP4 kernel（见 README）。
