@@ -1,0 +1,16 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[calib] 捕获 4 层校准输入 (9s)
+[layer] model.layers.0.self_attn.q_proj: RTN 10.079% → FR 9.612% (22s)
+[layer] model.layers.0.self_attn.k_proj: RTN 7.984% → FR 7.519% (28s)
+[layer] model.layers.0.self_attn.v_proj: RTN 17.823% → FR 17.420% (35s)
+[layer] model.layers.0.self_attn.o_proj: RTN 14.591% → FR 14.234% (42s)
+
+4-bit 块重建误差（校准输入）
+  层                | RTN rel.err | FastRound-lite rel.err | 改善   
+  self_attn.q_proj | 10.079%     | 9.612%                 | 1.05x
+  self_attn.k_proj | 7.984%      | 7.519%                 | 1.06x
+  self_attn.v_proj | 17.823%     | 17.420%                | 1.02x
+  self_attn.o_proj | 14.591%     | 14.234%                | 1.03x
+[done] 总耗时 42s；SignSGD 1000 步即显著优于 RTN

@@ -1,0 +1,35 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] Qwen3-0.6B loaded in 32.4s
+[info] 197 个 Linear 层参与量化
+[baseline] FP32 PPL = 34.4876  (R_ppl = 0.02900)
+[run] fp4_e8m0(基线,g128) 无故障 PPL=2707.533 (231s)
+[run] fp4_e8m0(基线,g128) f=0.1% PPL=4620.496
+[run] fp4_e8m0(基线,g128) f=1.0% PPL=35507.114
+[run] fp4_e8m0(基线,g128) f=3.0% PPL=2750219.932
+[run] fr-fp4 g_FP16(16+128,FP16 scale) 无故障 PPL=7149.538 (39s)
+[run] fr-fp4 g_FP16(16+128,FP16 scale) f=0.1% PPL=4976.776
+[run] fr-fp4 g_FP16(16+128,FP16 scale) f=1.0% PPL=79533.505
+[run] fr-fp4 g_FP16(16+128,FP16 scale) f=3.0% PPL=3371914.506
+[run] fr-fp4 g_E4M3(16+64,E4M3 scale) 无故障 PPL=1008984.290 (30s)
+[run] fr-fp4 g_E4M3(16+64,E4M3 scale) f=0.1% PPL=508929.502
+[run] fr-fp4 g_E4M3(16+64,E4M3 scale) f=1.0% PPL=1072263.835
+[run] fr-fp4 g_E4M3(16+64,E4M3 scale) f=3.0% PPL=1754526.499
+
+[total] 1513s
+
+FR-FP4 复现结果（Qwen3-0.6B，CPU 假量化）
+  配置                               | 故障率  | PPL         | PPL/FP32   | R_ppl(=1/PPL)
+  fp4_e8m0(基线,g128)                | 0%   | 2707.533    | 78.5075    | 0.00037      
+  fp4_e8m0(基线,g128)                | 0.1% | 4620.496    | 133.9757   | 0.00022      
+  fp4_e8m0(基线,g128)                | 1.0% | 35507.114   | 1029.5629  | 0.00003      
+  fp4_e8m0(基线,g128)                | 3.0% | 2750219.932 | 79745.2724 | 0.00000      
+  fr-fp4 g_FP16(16+128,FP16 scale) | 0%   | 7149.538    | 207.3077   | 0.00014      
+  fr-fp4 g_FP16(16+128,FP16 scale) | 0.1% | 4976.776    | 144.3064   | 0.00020      
+  fr-fp4 g_FP16(16+128,FP16 scale) | 1.0% | 79533.505   | 2306.1505  | 0.00001      
+  fr-fp4 g_FP16(16+128,FP16 scale) | 3.0% | 3371914.506 | 97771.9046 | 0.00000      
+  fr-fp4 g_E4M3(16+64,E4M3 scale)  | 0%   | 1008984.290 | 29256.4700 | 0.00000      
+  fr-fp4 g_E4M3(16+64,E4M3 scale)  | 0.1% | 508929.502  | 14756.9005 | 0.00000      
+  fr-fp4 g_E4M3(16+64,E4M3 scale)  | 1.0% | 1072263.835 | 31091.3213 | 0.00000      
+  fr-fp4 g_E4M3(16+64,E4M3 scale)  | 3.0% | 1754526.499 | 50874.1835 | 0.00000      

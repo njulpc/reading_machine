@@ -1,0 +1,20 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[eval] FP32 PPL = 34.488  (620s)
+
+线性层 L2 相对误差（前 6 层代表）
+  格式              | 平均 L2 相对误差 | vs INT 同预算
+  INT4(阵列级)       | 53.9750%   | —         
+  ASIQ M2S2(4bit) | 48.6922%   | —         
+  INT5(阵列级)       | 26.4302%   | —         
+  ASIQ M3S2(5bit) | 17.6665%   | —         
+[ppl] INT4(阵列级): 16339162.67 (644s)
+[ppl] ASIQ M2S2(4bit): 2243430.63 (743s)
+
+全模型困惑度（EVAL 8 句）
+  配置              | PPL         | 相对 FP32   
+  FP32            | 34.49       | 1.00x     
+  INT4(阵列级)       | 16339162.67 | 473769.74x
+  ASIQ M2S2(4bit) | 2243430.63  | 65050.43x 
+[done] 总耗时 743s；模型参数量 596M

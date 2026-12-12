@@ -1,0 +1,17 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] model ready 9.5s
+[ctx] target=2048 actual=2048
+[ctx=2048] errs={'NVFP4(16-block E4M3 scale)': 0.8392, 'NVFP4+通道平滑(BiTonic 风格)': 1.38616}
+[ctx] target=8192 actual=8192
+[ctx=8192] errs={'NVFP4(16-block E4M3 scale)': 0.75141, 'NVFP4+通道平滑(BiTonic 风格)': 1.4322}
+
+[total] 257s
+
+BiTonic NVFP4 KV 复现：注意力输出相对误差（Qwen3-0.6B 第 1 层）
+  上下文长度 | KV 配置                      | 注意力输出相对 L2 误差 | vs BF16 误差倍数
+  2048  | NVFP4(16-block E4M3 scale) | 0.83920       | 1.000x      
+  2048  | NVFP4+通道平滑(BiTonic 风格)     | 1.38616       | 1.652x      
+  8192  | NVFP4(16-block E4M3 scale) | 0.75141       | 1.000x      
+  8192  | NVFP4+通道平滑(BiTonic 风格)     | 1.43220       | 1.906x      

@@ -1,0 +1,24 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[calib] 捕获 197 层输入 (9s)
+[alloc] 敏感层 24/197 → 8-bit，其余 → 4-bit，平均 4.49 bit
+
+敏感性评分与分配
+  层(按评分 Top-8)     | 三合一评分  | 分配   
+  self_attn.k_proj | 0.0703 | 8-bit
+  self_attn.k_proj | 0.0687 | 8-bit
+  self_attn.v_proj | 0.0660 | 8-bit
+  self_attn.v_proj | 0.0640 | 8-bit
+  self_attn.k_proj | 0.0638 | 8-bit
+  self_attn.q_proj | 0.0630 | 8-bit
+  self_attn.v_proj | 0.0614 | 8-bit
+  self_attn.q_proj | 0.0606 | 8-bit
+[mat] 均匀 4-bit MAT = 0.6143 (26s)
+[mat] 混合 4.49-bit MAT = 0.6150
+
+接受率代理对比
+  配置          | 平均 bit | MAT(一致率)
+  均匀          | 4.00   | 0.6143  
+  OPQSpec 式混合 | 4.49   | 0.6150  
+[done] 总耗时 35s

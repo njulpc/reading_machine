@@ -1,0 +1,15 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 32a715e4-5827-4868-965b-24345ac48966)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/tokenizer_config.json
+Retrying in 1s [Retry 1/5].
+`torch_dtype` is deprecated! Use `dtype` instead!
+[head] FP 头(DASH): rank 2→2 top5 64.0% agree 100.0% (26s)
+[head] 1-bit 头(BiDASH): rank 2→23 top5 36.0% agree 37.2% (35s)
+[head] 1-bit + 稠密对齐校准: rank 2→0 top5 100.0% agree 0.0% (40s)
+
+二值头开放词汇排序语义保持
+  头配置             | GT rank(FP) | GT rank(量化) | Top-5 recall | 一致率@1 
+  FP 头(DASH)      | 2           | 2           | 64.0%        | 100.0%
+  1-bit 头(BiDASH) | 2           | 23          | 36.0%        | 37.2% 
+  1-bit + 稠密对齐校准  | 2           | 0           | 100.0%       | 0.0%  
+[done] 总耗时 40s；预期：1-bit 使 rank 退化，校准后部分恢复（DSA 效应方向）

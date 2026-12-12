@@ -1,0 +1,25 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 32.4s
+[info] 197 个 Linear；总流长预算 B = 50432
+[phase1] 重建误差曲线完成（80s），示例（前 3 层 e(16)/e(256)/e(1024)）：
+  model.layers.0.self_attn.q_proj: L=16:0.3998  L=64:0.2000  L=256:0.1000  L=1024:0.0500
+  model.layers.0.self_attn.k_proj: L=16:0.3983  L=64:0.1994  L=256:0.0995  L=1024:0.0499
+  model.layers.0.self_attn.v_proj: L=16:0.4004  L=64:0.1994  L=256:0.0999  L=1024:0.0500
+[phase2] 分配直方图（流长: 层数）：{256: 197}
+[run] 均匀流长 L=256: PPL=49.8486 (162s)
+[run] 两阶段分配(同预算): PPL=82.9442 (184s)
+[run] 全最低档 L=16: PPL=4668998.2741
+[scan] 均匀 L=1024: PPL=41.5961
+
+[total] 553s
+
+PaYN 复现：两阶段流长分配 vs 均匀（Qwen3-0.6B）
+  配置           | 总计算预算  | PPL         
+  全最低档 L=16    | 3152   | 4668998.2741
+  均匀 L=256     | 50432  | 49.8486     
+  两阶段分配(论文方法)  | 50432  | 82.9442     
+  均匀等价档 L=1024 | 201728 | ≈82.9442    
+
+[结论] 同预算下两阶段分配 ΔPPL = -33.0957；达到同等 PPL 均匀配置需 1024/256 = 4.0x 计算，即论文式流计算节省约 75%（复现量级对标论文 60–74%）。

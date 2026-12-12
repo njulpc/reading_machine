@@ -1,0 +1,23 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 32.4s
+[stats] 197 个 Linear 输入激活通道统计（256s）
+[stats] 全局：max channel absmax = 3722.9, median = 1.639, ratio = 2271.2x
+  model.layers.2.mlp.down_proj: max=3722.9 median=0.325 ratio=11465x
+  model.layers.27.mlp.down_proj: max=1637.9 median=1.731 ratio=946x
+  model.layers.26.mlp.down_proj: max=743.4 median=3.387 ratio=220x
+  model.layers.27.mlp.gate_proj: max=521.7 median=3.777 ratio=138x
+  model.layers.27.mlp.up_proj: max=521.7 median=3.777 ratio=138x
+[baseline] FP32 PPL = 34.4876
+[run] naive per-tensor INT8(absmax): PPL=67.1824 (1s)
+[run] per-token INT8(absmax): PPL=38.4573 (1s)
+[run] per-tensor INT8 + 幅度截断(0.999 分位): PPL=73771.2670 (1s)
+
+[total] 292s
+
+AnchorNorm 复现：激活 outlier 与 INT8 崩溃（Qwen3-0.6B）
+  激活量化方式                           | PPL        | ΔPPL vs FP32 | 相对劣化      
+  naive per-tensor INT8(absmax)    | 67.1824    | +32.6948     | 1.9480x   
+  per-token INT8(absmax)           | 38.4573    | +3.9697      | 1.1151x   
+  per-tensor INT8 + 幅度截断(0.999 分位) | 73771.2670 | +73736.7794  | 2139.0688x

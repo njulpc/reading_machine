@@ -1,0 +1,16 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[ctx] tokens=1024
+[capture] 28 层 K/V (16s)
+[layer] model.layers.0.self_attn: kivi=0.13468 rotate=1.71744 guided=0.12986
+[layer] model.layers.1.self_attn: kivi=0.11053 rotate=1.80251 guided=0.11054
+[layer] model.layers.2.self_attn: kivi=0.12872 rotate=1.70893 guided=0.12416
+[layer] model.layers.3.self_attn: kivi=0.13669 rotate=1.58092 guided=0.13483
+
+2-bit KV 量化注意力输出 NMSE
+  配置           | 注意力输出 NMSE(几何平均)
+  kivi2bit     | 0.127218        
+  rotate       | 1.700586        
+  query-guided | 0.124505        
+[done] 总耗时 16s；稠密-独立投影 regime 下旋转应劣于不旋转（论文结论方向）

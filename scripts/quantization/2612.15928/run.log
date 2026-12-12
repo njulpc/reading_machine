@@ -1,0 +1,20 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[pass1] 代表层 err 56.861% → 53.151% (586s)
+[pass2] 代表层 err 56.861% → 51.645% (754s)
+
+逐趟精化误差（前 6 层代表）
+  配置             | 代表层平均 L2 相对误差
+  仅三值核心(1 pass)  | 56.861%      
+  +第1趟低秩修正(r=16) | 53.151%      
+  +第2趟低秩修正(r=16) | 51.645%      
+[ppl] 三值核心(1 pass): 253743.74 (893s)
+[ppl] 核心+1 趟修正(2 pass): 154811.03 (940s)
+
+全模型困惑度（EVAL 8 句）
+  配置               | PPL       | 相对 FP32 
+  FP32             | 34.49     | 1.00x   
+  三值核心(1 pass)     | 253743.74 | 7357.54x
+  核心+1 趟修正(2 pass) | 154811.03 | 4488.89x
+[done] 总耗时 961s

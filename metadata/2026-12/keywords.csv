@@ -1,0 +1,71 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.15379,FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs,quantization,精读,2026-12-10,quantization;quantize;FP4
+2612.13790,BiTonic: Unlocking NVFP4 KV Cache for Long-Context LLM Decoding on FP8 Tensor Cores,quantization,精读,2026-12-08,quantization;low-bit;KV cache;token;INT4;FP4;attention;cache
+2612.14305,"Price, Don't Erase: An Amplitude Budget That Generalizes Per-Token Normalization",quantization,精读,2026-12-09,quantization;low-bit;token;outlier;attention
+2612.12358,Precision As You Need: A Stochastic-Computing Mixture-of-Precision Neural Network Accelerator,quantization,精读,2026-12-08,quantization;mixed precision;binary
+2612.14972,CoPE: Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning,pruning,基础分析,2026-12-09,pruning;compress;sparsity;sparse;attention
+2612.14464,REFILL: Post-Answer Cache Completion with Pixel Pre-Pruning for Efficient Multi-Turn Vision-Language Models,pruning,基础分析,2026-12-09,pruning;KV cache;token;cache;image
+2612.15200,LORE: Learning to Omit Redundant Experts,pruning,基础分析,2026-12-09,pruning;compress;token;MoE
+2612.15005,LoopDAS: Delta-Guided Activation Sparsity for Efficient Inference in Looped Language Models,pruning,基础分析,2026-12-09,pruning;sparsity;token;sparse;cache
+2612.15336,"Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",pruning,基础分析,2026-12-10,pruning;model compression;compress;token;round;image
+2612.14095,VED-OPD: Visual Evidence Direction-driven On-Policy Distillation for Medical Visual Reasoning,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;distill;teacher;student;round;image
+2612.14033,Knowledge distillation on regression tasks for healthcare time series using neural ordinary differential equations,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;knowledge distillation;distill;teacher;student;outlier;round;MoE
+2612.14931,"Lock the Start, Soften the Rest: Split-Position Knowledge Distillation for Input-Free Continual Learning",knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;knowledge distillation;distill;teacher;token;attention
+2612.12794,Unifying Trajectory and Distribution Supervision for Efficient Two-Step Diffusion Generation,knowledge_distillation,基础分析,2026-12-08,knowledge_distillation;compress;distill;teacher;student;video
+2612.13983,Decoupled Dual-Consumer Manifold Distillation: Accelerating Frozen Hierarchical Speech Models,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;quantization;compress;distill
+2612.14481,Text-to-Image Diffusion Distillation with Conditional Attraction and Marginal Repulsion,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;distill;teacher;image
+2612.15222,When a Teacher Contradicts Its Own Rules: Rule-Constrained On-Policy Distillation,knowledge_distillation,基础分析,2026-12-10,knowledge_distillation;distill;teacher;student
+2612.15428,$π^2$-Flow: Analyzing and Improving $π$-Flow,knowledge_distillation,基础分析,2026-12-10,knowledge_distillation;distill;teacher;student;image
+2612.15491,Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers,knowledge_distillation,基础分析,2026-12-10,knowledge_distillation;distill;teacher;student;attention
+2612.12232,Anomaly-Distilled Lightweight Transformers for Visual Anomaly Detection,knowledge_distillation,基础分析,2026-12-08,knowledge_distillation;distill;detection
+2612.13444,DoZero: Tiny Portuguese Embedding Models Trained from Scratch,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;knowledge distillation;distill;teacher;student;token;round;embedding
+2612.14442,CTC-Based Token-to-Frame Knowledge Distillation for End-to-End Speech Translation,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;knowledge distillation;distill;token
+2612.14489,H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection,knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;distill;teacher;attention;detection
+2612.13468,"Robust, Then Precise: Making Video Models Great Point Trackers",knowledge_distillation,基础分析,2026-12-09,knowledge_distillation;distill;student;video
+2612.12523,"Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool Routing for AI Agents",other,基础分析,2026-12-08,other;quantize;pruning;token;cache
+2612.13071,Importance-Matrix Control and the Recovery of Unlearned Behavior in llama.cpp,other,基础分析,2026-12-08,other;quantization;quantize;round
+2612.12529,Do Mixture-of-Experts Transformers Repair Routing Errors?,other,基础分析,2026-12-08,other;quantization;pruning;token;MoE
+2612.14376,AuthorityKV: Preventing Authority Reversals in KV-Cache Compression,other,基础分析,2026-12-09,other;compress;token;cache
+2612.14415,ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA,other,基础分析,2026-12-09,other;compress;token;cache
+2612.14563,LoST: Localized Sparse Fine-Tuning for Large-Scale Pre-Trained Models,other,基础分析,2026-12-09,other;sparsity;sparse
+2612.13030,Native Sparse Time Attention for High-Dimensional Multivariate Forecasting,other,基础分析,2026-12-08,other;compress;sparsity;sparse;attention
+2612.13625,FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning,other,基础分析,2026-12-09,other;pruning;token;sparse;round;LoRA;attention;image
+2612.14001,Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations,other,基础分析,2026-12-09,other;sparsity;sparse
+2612.14019,KVBytePack: Diagnosing Byte-Level Prompt-Cache Breaks and Modeling Byte-Exact KV-Cache Compression,other,基础分析,2026-12-09,other;compress;token;round;cache
+2612.14231,QUASAR: Query-Adaptive Sparse Attention with Recovery for Video Generation,other,基础分析,2026-12-09,other;sparsity;sparse;attention;video
+2612.14237,Rolling KV Caches for Efficient Streaming Inference of Time-Series Foundation Models,other,基础分析,2026-12-09,other;KV cache;cache
+2612.14279,AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference,other,基础分析,2026-12-09,other;compress;pruning;token;sparse;attention;cache
+2612.14391,ASAP-3R: Towards Training-Free Extreme Sparsity in Geometric Foundation Models,other,基础分析,2026-12-09,other;sparsity;sparse;attention
+2612.11463,CausalViT: A Native Causal Vision Encoder at Million-Token Scale,other,基础分析,2026-12-08,other;distill;token;sparse;attention;video;image
+2612.12334,Demand-Aware Visual-Token Transmission for Multi-User Wireless-Edge VLM Inference,other,基础分析,2026-12-08,other;token
+2612.13504,What Memory Do World Models Need?,other,基础分析,2026-12-09,other;compress;attention;video
+2612.14970,Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents,other,基础分析,2026-12-09,other;distill;teacher;token;embedding
+2612.14545,"Score Frames, Select Tokens: Question-Weighted Cross-Frame Token Coverage for Video Large Language Models",other,基础分析,2026-12-09,other;compress;token;video;image
+2612.14885,Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading,other,基础分析,2026-12-09,other;compress;token;MoE;cache
+2612.16186,ASIQ: Adaptive-Scale Integer Quantization and FeFET-RRAM Computing-in-Memory Co-Design for Accurate Low-Bit Transformer Inference,quantization,精读,2026-12-10,quantization;low-bit;sparse;outlier
+2612.16476,Accurate Rounding Needn't Be Slow: FastRound for Post-Training Quantization of Vision Transformers,quantization,精读,2026-12-10,quantization;low-bit;round;image
+2612.16478,Outlier-Preserved Quantization for Speculative Decoding,quantization,精读,2026-12-10,quantization;low-bit;compress;token;outlier
+2612.15928,LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine,quantization,精读,2026-12-10,quantization;low-bit;distill;ternary
+2612.16389,Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches,quantization,精读,2026-12-10,quantization;quantize;compress;KV cache;token;sparse;MoE;attention;cache
+2612.16873,Preserving Open-Vocabulary Semantics in Binary Head One-Stage Detectors,quantization,精读,2026-12-10,quantization;distill;binary;detection
+2612.16624,Failure Channel Exclusion is All Network Pruning Methods Need,pruning,基础分析,2026-12-10,pruning;image
+2612.15974,When Logits Lie: Attacking and Defending Federated LLM Distillation,knowledge_distillation,基础分析,2026-12-10,knowledge_distillation;distill;token;outlier;detection
+2612.16368,ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation,knowledge_distillation,基础分析,2026-12-10,knowledge_distillation;compress;distill;teacher;student;token;image
+2612.16783,CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models,knowledge_distillation,基础分析,2026-12-10,knowledge_distillation;distill;teacher;student
+2612.14543,Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU,other,基础分析,2026-12-09,other;KV cache;sparse;attention;flash;SSD;cache
+2612.15081,Software Techniques to Accelerate Sparse Layers in Very Large Embedding Models,other,基础分析,2026-12-09,other;sparsity;sparse;LoRA;embedding
+2612.15037,Latent Geometry Compression for Spatially Intelligent Multimodal LLMs,other,基础分析,2026-12-09,other;compress;teacher;token
+2612.13126,V-Socrate: Socratic Multi-Agent Keyframe Selection for Long Video Understanding,other,基础分析,2026-12-08,other;token;sparse;LoRA;video
+2612.13092,Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M,other,基础分析,2026-12-08,other;round;embedding
+2612.15740,SuBitKV: Sub-Bit KV Cache Compression for Autoregressive Video Generation,other,基础分析,2026-12-10,other;quantization;compress;distill;KV cache;cache;video
+2612.16243,KVCC: Compiling KV Cache Optimizations into Production Inference Engines,other,基础分析,2026-12-10,other;KV cache;cache
+2612.16444,"FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models",other,基础分析,2026-12-10,other;compress;token
+2612.15818,Healing Unlocks Deep Cross-Layer KV Cache Compression,other,基础分析,2026-12-10,other;quantization;compress;distill;KV cache;token;cache
+2612.16349,Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion,other,基础分析,2026-12-10,other;sparse;attention;flash;video
+2612.16608,GeoFocus: Reallocating Visual Tokens to Where MLLMs Look for Training-Free Ultra-High-Resolution Remote Sensing VQA,other,基础分析,2026-12-10,other;token;round;attention;image
+2612.16694,Edit What Matters: Context-Aware Sparse Inference for Visual Editing,other,基础分析,2026-12-10,other;distill;token;sparse;image
+2612.16596,CS-LoRA: Gradient-Guided Channel Aggregation and Sparse Output Mapping for Low-Rank Adaptation,other,基础分析,2026-12-10,other;sparse;LoRA;image
+2612.16084,APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving,other,基础分析,2026-12-10,other;token;MoE;SSD
+2612.16196,BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving,other,基础分析,2026-12-10,other;KV cache;SSD;cache
+2612.15728,SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash,other,基础分析,2026-12-10,other;sparse;attention;flash;cache
+2612.16402,Joint KV Cache Scheduling and Resource Allocation for Collaborative LLM Inference in Wireless Edge Networks,other,基础分析,2026-12-10,other;KV cache;cache
