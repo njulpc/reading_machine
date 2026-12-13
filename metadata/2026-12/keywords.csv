@@ -1,0 +1,12 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.17189,Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models,pruning,基础分析,2026-12-11,pruning;sparsity;round
+2612.17024,DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models,knowledge_distillation,基础分析,2026-12-11,knowledge_distillation;distill;teacher;student;flow matching;safety
+2612.17052,Diagnose Before You Distill: Few-Step World-Action Models Without Training,knowledge_distillation,基础分析,2026-12-11,knowledge_distillation;distill;student;flash;video
+2612.17319,On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models,knowledge_distillation,基础分析,2026-12-11,knowledge_distillation;distill;teacher;student;round;safety
+2612.17344,SoPhy: Physically Plausible Video Generation via Self-Distillation,knowledge_distillation,基础分析,2026-12-11,knowledge_distillation;distill;teacher;student;sparse;video
+2612.17062,From Contrastive Embeddings to Generative Manifolds: Vocabulary-Free Output Heads for Small Language Models,other,基础分析,2026-12-11,other;token;embedding;vocabulary
+2612.17080,LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers,other,基础分析,2026-12-11,other;KV cache;token;round;MoE;cache;memory;early exit
+2612.17084,"Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models",other,基础分析,2026-12-11,other;KV cache;token;cache;memory
+2612.17137,Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU,other,基础分析,2026-12-11,other;token;MoE;flash;cache;memory
+2612.17232,EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices,other,基础分析,2026-12-11,other;token;attention;cache;video
+2612.17316,VOLT: 3D Medical Foundation Model for Volumetric Latent Tokenization,other,基础分析,2026-12-11,other;quantization;distill;teacher;token;binary;round;medical

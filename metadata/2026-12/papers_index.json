@@ -1,0 +1,232 @@
+{
+ "report_date": "2026-12-13",
+ "run_date": "2026-12-14",
+ "generated_at": "2026-12-14 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-11",
+  "R-2": "2026-12-12",
+  "R-1": "2026-12-13"
+ },
+ "dedup_source_branches": 67,
+ "historical_analyzed_ids_count": 1071,
+ "excluded_duplicate_ids": [],
+ "window_relevant_total": 11,
+ "new_papers_count": 11,
+ "new_per_day": {
+  "2026-12-11": 11
+ },
+ "total_papers": 11,
+ "categories": {
+  "pruning": 1,
+  "knowledge_distillation": 4,
+  "other": 6
+ },
+ "analysis_levels": {
+  "基础分析": 11
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 210,
+  "announcement_days_covered": [
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11"
+  ],
+  "abs_pages_fetched": 921,
+  "window_candidates_reviewed": 123,
+  "window_days_without_announcement": [
+   "2026-12-12",
+   "2026-12-13"
+  ]
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.17189",
+   "title": "Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 01:47",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "CoVeR：用 Copula 融合多指标的\"保守否决\"选出可剪层，再用自适应低秩模块重构被剪层动态，LLaMA2/Qwen3 在 20–60% 层稀疏下保持 SOTA 竞争力且可训练参数省约 4×。"
+  },
+  {
+   "arxiv_id": "2612.17024",
+   "title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 00:15",
+   "primary_subject": "Robotics (cs.RO)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "DoS-VLA：两阶段把 CBF-QP 安全教师（RL 自适应引导强度）经事件感知流匹配蒸馏进 VLA 学生，无特权几何信息下 SafeLIBERO 安全成功率 66.94%、任务成功率 81.00%。"
+  },
+  {
+   "arxiv_id": "2612.17052",
+   "title": "Diagnose Before You Distill: Few-Step World-Action Models Without Training",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 00:32",
+   "primary_subject": "Robotics (cs.RO)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "先诊断少步推理三大失效（条件失配、单步 CFG 过强、纯噪声端点速度失准）再做免训练修正，挽回最多 96% 性能损失；修正后 LingBot-VA 以 10.3× 加速反超蒸馏学生 4.6 点。"
+  },
+  {
+   "arxiv_id": "2612.17319",
+   "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 02:57",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "用 V-信息框架解释 on-policy 自蒸馏\"思维坍缩\"：特权上下文越长越相关剪得越多，以模型自身 rollout 为特权时坍缩最强；还揭示学生会继承教师对上下文的信任而易被误导。"
+  },
+  {
+   "arxiv_id": "2612.17344",
+   "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 02:59",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "SoPhy：把视频扩散模型改造为关键帧插值教师，通过对齐中间特征成对关系将\"物理合理性\"自蒸馏给无条件学生，EMA 更新教师持续获益。"
+  },
+  {
+   "arxiv_id": "2612.17062",
+   "title": "From Contrastive Embeddings to Generative Manifolds: Vocabulary-Free Output Heads for Small Language Models",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 00:38",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 6
+   },
+   "one_line": "IsoLM：SLM 以冻结对比语义流形（ZCA 白化+球面归一化+残差适配器+偏置 MLP）替换词表嵌入/解嵌入矩阵，4.77M 参数模型以 4.6× 更小体积全面超过 22M Scratch 基线，罕见词 PPL 最高改善 1495×。"
+  },
+  {
+   "arxiv_id": "2612.17080",
+   "title": "LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 00:51",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "LoopExit：循环 Transformer 的 prefill 中途退出+各层共享 midpoint KV+末端局部窗口，prefill 计算与常驻 KV 近乎减半，128K TTFT 加速 1.92–1.98×，解码 PPL 反而降 1.1–1.4%。"
+  },
+  {
+   "arxiv_id": "2612.17084",
+   "title": "Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 00:52",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 10,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "SGF：免训练固定约 19MB 语义重力场替代 KV cache，RULER 128K 得 87.1（全量 KV 72.5），外推至 4M tokens 仍有 82.4（全量 KV 需 25.8GB），为免训练方法中 1M/2M 最高分。"
+  },
+  {
+   "arxiv_id": "2612.17137",
+   "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 01:15",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "HBFetch：MoE 专家常驻 HBF、选中专家经 copy list 由 GPU 触发在执行前迁回 HBM，单卡服务 5.8× 更大模型，15–52 tok/s，解码吞吐较 PCIe 专家卸载高 7.96×。"
+  },
+  {
+   "arxiv_id": "2612.17232",
+   "title": "EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 02:14",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "EfficientStream：流式视频 LLM 缓存而非重建上下文、混合模型仅从注意力层驱逐旧 chunk 到磁盘并可回灌，GPU 上 2.6× 加速，iPhone 17 Pro 直播一小时仅耗 8% 电量、TTFT 0.12s。"
+  },
+  {
+   "arxiv_id": "2612.17316",
+   "title": "VOLT: 3D Medical Foundation Model for Volumetric Latent Tokenization",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-11",
+   "v1_local": "2026-12-11 02:57",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "VOLT：免报告两阶段预训练 3D 医学 FM——深度洗牌重建+加性二值球面量化(ABSQ)把体数据压成紧凑码字，重构 PSNR 较 MedVAE +4.19dB，冻结编码器下游分割/VQA/报告全面改善。"
+  }
+ ]
+}
