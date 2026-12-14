@@ -1,0 +1,105 @@
+{
+ "report_date": "2026-12-14",
+ "run_date": "2026-12-15",
+ "generated_at": "2026-12-15 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-12",
+  "R-2": "2026-12-13",
+  "R-1": "2026-12-14"
+ },
+ "dedup_source_branches": 68,
+ "historical_analyzed_ids_count": 1082,
+ "excluded_duplicate_ids": [],
+ "window_relevant_total": 3,
+ "new_papers_count": 3,
+ "new_per_day": {
+  "2026-12-12": 3
+ },
+ "total_papers": 3,
+ "categories": {
+  "knowledge_distillation": 1,
+  "other": 2
+ },
+ "analysis_levels": {
+  "基础分析": 3
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 29,
+  "announcement_days_covered": [
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14"
+  ],
+  "abs_pages_fetched": 605,
+  "window_candidates_reviewed": 93,
+  "window_candidates_all_v1": "2026-12-12",
+  "window_days_without_announcement": [
+   "2026-12-13",
+   "2026-12-14"
+  ],
+  "out_of_window_in_monday_batch": 426
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.18933",
+   "title": "There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-12",
+   "v1_local": "2026-12-12 02:05",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "JBiFM：给双向流匹配加一个 teacher-forced 高阶一致性项，把模型在自身步到达的重建状态上的速度对齐回真实状态，4 步重建 SSIM 较 BiFM +16.9 点、蒸馏 SD3-Medium 1 步 FID −7.52。"
+  },
+  {
+   "arxiv_id": "2612.18764",
+   "title": "Algorithm-Architecture-Front-End Co-Design for Streaming Keyword Spotting and Barge-In on Non-Cacheable-Memory IoT Microcontrollers",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-12",
+   "v1_local": "2026-12-12 00:16",
+   "primary_subject": "Sound (cs.SD)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 6,
+    "reproducibility": 5
+   },
+   "one_line": "无 NPU IoT 微控制器上的 KWS/barge-in 协同设计：因果 INT8 QAT + 二元 KL 蒸馏 + INT8 SIMD 位掩码环形缓冲，3.83 MMAC/s 干翻重 5.43–21.02× 的基线，状态全部压进 22.74 KiB SRAM。"
+  },
+  {
+   "arxiv_id": "2612.18973",
+   "title": "TAME: Training-Free Approximate Multiplier Error Compensation for Transformer Accelerators",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-12",
+   "v1_local": "2026-12-12 02:32",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "TAME：为每个近似 GEMM 学一组 scale/bias（小校准集闭式回归、免训练），首次把整数近似乘法器带进十亿参数 LLM——Llama-2-7B 校准 1.4 小时几乎无损，AxM 核面积/延迟/功耗最多降 24.0%/19.8%/34.9%。"
+  }
+ ]
+}

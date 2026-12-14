@@ -1,0 +1,4 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.18933,There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching,knowledge_distillation,基础分析,2026-12-12,knowledge_distillation;distill;teacher;student;round;flow matching
+2612.18764,Algorithm-Architecture-Front-End Co-Design for Streaming Keyword Spotting and Barge-In on Non-Cacheable-Memory IoT Microcontrollers,other,基础分析,2026-12-12,other;quantization;distill;binary;INT8;flash;SRAM;cache;memory;microcontroller;keyword spotting
+2612.18973,TAME: Training-Free Approximate Multiplier Error Compensation for Transformer Accelerators,other,基础分析,2026-12-12,other;approximate multiplier
