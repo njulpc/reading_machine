@@ -1,0 +1,39 @@
+[1/6] 加载 Qwen3-0.6B ...
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+  模型加载 4.8s；MLP inter=3072，每专家 384 通道
+[2/6] 校准前向（捕获 MLP 输入/输出激活）...
+  layer0: calib tokens x=(139, 1024) out_norm/res_norm=5.803
+  layer1: calib tokens x=(139, 1024) out_norm/res_norm=0.694
+  layer2: calib tokens x=(139, 1024) out_norm/res_norm=148.716
+  layer3: calib tokens x=(139, 1024) out_norm/res_norm=0.004
+[3/6] 构建逐专家误差表 err(e,b)、路由分数、层敏感度 ...
+  layer0: sens=5.803  err(e,4bit)=[0.01883, 0.02356, 0.02359, 0.02396, 0.02569, 0.0235, 0.02372, 0.02115]
+  layer1: sens=0.694  err(e,4bit)=[0.0331, 0.04122, 0.02927, 0.03538, 0.04015, 0.04261, 0.03885, 0.0374]
+  layer2: sens=148.716  err(e,4bit)=[0.01031, 0.0195, 0.04337, 0.0117, 0.11071, 0.0404, 0.04465, 0.03464]
+  layer3: sens=0.004  err(e,4bit)=[0.0362, 0.0369, 0.04512, 0.03539, 0.0274, 0.02552, 0.022, 0.02202]
+[4/6] 免执行误差预测 + 预算内联合搜索 ...
+  layer0: 联合搜索 -> 专家数 k=8, 位宽=[4, 4, 4, 4, 4, 4, 4, 4], 预测误差=1.067708
+  layer1: 联合搜索 -> 专家数 k=5, 位宽=[8, 8, 8, 4, 4], 预测误差=0.172660
+  layer2: 联合搜索 -> 专家数 k=4, 位宽=[8, 8, 8, 8], 预测误差=0.051142
+  layer3: 联合搜索 -> 专家数 k=8, 位宽=[4, 4, 4, 4, 4, 4, 4, 4], 预测误差=0.001057
+[5/6] 预测器校验：随机 20 个可行配置的预测 vs 实测 ...
+  layer0: Kendall tau(预测, 实测) = -0.122
+  layer1: Kendall tau(预测, 实测) = 0.206
+  layer2: Kendall tau(预测, 实测) = 0.479
+  layer3: Kendall tau(预测, 实测) = 0.155
+[6/6] 端到端评估（假量化作用于模型权重，评测困惑度）...
+  FP32 基线 PPL = 34.4876
+  uniform4-8experts: PPL=41.0619
+  fixed-top4-8bit: PPL=89.1443
+  joint(ours): PPL=40.8615
+
+结果汇总（窗口论文 2612.31103 复现）
+  配置                | 存储(bit/权重) | 预测误差(Σ层)  | 实测MLP误差  | PPL    
+  uniform4-8experts | 4.00       | 48.162406 | 0.085317 | 41.0619
+  fixed-top4-8bit   | 4.00       | 2.452596  | 1.183991 | 89.1443
+  joint(ours)       | 4.00       | 1.292567  | 0.250529 | 40.8615
+
+总耗时 21.3s
+结果已写入 /Volumes/mac_data/workspace/kimi_论文/worktrees/arxiv-2026-12-22/scripts/quantization/2612.31103/results.json

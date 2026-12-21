@@ -1,0 +1,6 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.31103,Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference,quantization,精读,2026-12-19,quantization;token;MoE;memory;offloading;mixed-precision;calibration;bit budget;energy
+2612.31117,Hardware-Aware Language Model Quantization for a Many-Core AI Inference Accelerator,quantization,精读,2026-12-19,quantization;compress;round;memory;mixed-precision;edge;throughput
+2612.31084,"One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",knowledge_distillation,基础分析,2026-12-19,knowledge_distillation;distill;rollout;calibration;self-distillation
+2612.31063,DARTCache: Dual-Stage Temporal Reuse Planning for Efficient Inversion-Based Editing,other,基础分析,2026-12-19,other;cache;calibration;inversion
+2612.31146,FlashTransducer: Memory-Efficient RNN-T with IO Awareness,other,基础分析,2026-12-19,other;memory;vocabulary;ISA;throughput;fused kernel;RNN-T;ASR

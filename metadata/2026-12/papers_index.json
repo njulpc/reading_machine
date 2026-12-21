@@ -1,0 +1,140 @@
+{
+ "report_date": "2026-12-21",
+ "run_date": "2026-12-22",
+ "generated_at": "2026-12-22 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-19",
+  "R-2": "2026-12-20",
+  "R-1": "2026-12-21"
+ },
+ "dedup_source_branches": 70,
+ "historical_analyzed_ids_count": 1125,
+ "excluded_duplicate_ids": [],
+ "window_relevant_total": 5,
+ "new_papers_count": 5,
+ "new_per_day": {
+  "2026-12-19": 5
+ },
+ "window_candidates_per_day": {
+  "2026-12-19": 77,
+  "2026-12-20": 0,
+  "2026-12-21": 0
+ },
+ "total_papers": 5,
+ "categories": {
+  "quantization": 2,
+  "knowledge_distillation": 1,
+  "other": 2
+ },
+ "analysis_levels": {
+  "精读": 2,
+  "基础分析": 3
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 50,
+  "abs_pages_fetched": 652,
+  "window_candidates_reviewed": 77,
+  "ann_batch_distribution": {
+   "2026-12-15": 27,
+   "2026-12-16": 28,
+   "2026-12-17": 311,
+   "2026-12-18": 736,
+   "2026-12-21": 652
+  },
+  "note": "2026-12-20/12-21 提交的论文在本批次（公告日 2026-12-22 前的周一 12-21 公告）尚未出现在 new 列表；三天窗口内 v1-local=12-20/12-21 的论文截至运行时未检出，将由下一轮运行自动回查。",
+  "dedup_method": "跨日期/分类/关键词按规范化 ID 去重后，与 70 个历史远端分支的 tech_analysis.md ID 集合（1125 个）比对，交集为空"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.31103",
+   "title": "Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 00:31",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "端侧 MoE 运行时联合优化专家数量与逐专家精度：在共享平均位预算下按 token/层自适应分配，用校准感知误差预测免执行评估候选配置；Qwen3-30B-A3B 在 Jetson Orin Nano/Pixel 11 上解码提速 2.45–4.15×、每 token 能耗降 49.9–73.8%，平均精度损失仅 1.31–3.02 点，优于固定位数+经验专家数的动态分配。"
+  },
+  {
+   "arxiv_id": "2612.31117",
+   "title": "Hardware-Aware Language Model Quantization for a Many-Core AI Inference Accelerator",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 00:39",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "面向多核 AI 推理加速器的硬件感知全栈 PTQ：把量化当作精度/存储/吞吐联合优化而非最小化量化误差，将 MXFP/NVFP 等块格式及非标准构造（元素/scale 数据类型、group size、层级 scale）纳入统一搜索空间，在 4B–35B 稠密与 MoE 模型上评估混精分配与码本量化，给出纸面有效与真正改善 Pareto 前沿的格式结论。"
+  },
+  {
+   "arxiv_id": "2612.31084",
+   "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 00:21",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "自蒸馏推理边际：单一 LM 通过从自身 rollout 蒸馏“推理边际”同时获得推理模式与快速校准决策模式，多视角自洽理论刻画蒸馏什么、保留何种残差不确定性；双速设计无推理开销同时提升准确率与校准。"
+  },
+  {
+   "arxiv_id": "2612.31063",
+   "title": "DARTCache: Dual-Stage Temporal Reuse Planning for Efficient Inversion-Based Editing",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 00:10",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "DARTCache：免训练双阶段缓存规划——以轨迹变分暴露（TVE）二次目标联合决定 inversion/denoising 两阶段刷新位置与预算分配；RF-Inversion/OT-RF 端到端 2.80×/2.67× 提速，LPIPS 0.107/0.137。"
+  },
+  {
+   "arxiv_id": "2612.31146",
+   "title": "FlashTransducer: Memory-Efficient RNN-T with IO Awareness",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 00:53",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "FlashTransducer：精确 IO 感知融合核利用 RNN-T 动态规划每格只需 3 个标量的性质，深融合变体把 joint 内存从 O(BTU(V+H)) 降到 O(BTU)（+33% GEMM FLOPs 换重算），浅融合零额外 FLOPs，joint 网络与损失较 NVIDIA Apex 快至 18%、省 33–48% 内存。"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+[1/5] 加载 Qwen3-0.6B ...
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+  模型加载 5.8s；参数量(线性层) 440M
+[2/5] 校准前向（捕获线性层输入激活）...
+  校准完成
+[3/5] 计算逐输出通道加权误差 ...
+  通道总数 344064
+[4/5] 拉格朗日价格扫描求解两种分配 ...
+  error-only: 6.33 bit, 模拟吞吐 3.581, λ=0.008
+  joint:      6.27 bit, 模拟吞吐 3.649, λ=0.004, μ=0.012
+  格式占比 error-only: {'FP16': 0.0026, 'INT8.g128': 0.0914, 'INT6.g128': 0.9057, 'INT4.g128': 0.0003, 'FP4.mx.g32': 0.0}
+  格式占比 joint:      {'FP16': 0.002, 'INT8.g128': 0.0849, 'INT6.g128': 0.8892, 'INT4.g128': 0.0239, 'FP4.mx.g32': 0.0}
+[5/5] 端到端评估（全模型逐通道假量化，评测困惑度）...
+  FP32 基线 PPL = 34.4876
+  uniform INT4: PPL=40.5693
+  error-only: PPL=37.7010
+  joint(ours): PPL=36.1269
+
+结果汇总（窗口论文 2612.31117 复现）
+  方案                | 存储(bit/权重) | 模拟解码吞吐 | PPL     | ΔPPL vs FP32
+  uniform INT4.g128 | 4.12       | 12.412 | 40.5693 | +6.0817     
+  error-only        | 6.33       | 3.581  | 37.7010 | +3.2134     
+  joint(ours)       | 6.27       | 3.649  | 36.1269 | +1.6394     
+
+总耗时 35.5s
+结果已写入 /Volumes/mac_data/workspace/kimi_论文/worktrees/arxiv-2026-12-22/scripts/quantization/2612.31117/results.json

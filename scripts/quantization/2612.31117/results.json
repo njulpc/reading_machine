@@ -1,0 +1,49 @@
+{
+ "fp32_ppl": 34.4875608167521,
+ "hardware_model": {
+  "FP16": {
+   "elem": 16,
+   "scale": 0,
+   "group": 1,
+   "speed": 1.0
+  },
+  "INT8.g128": {
+   "elem": 8,
+   "scale": 16,
+   "group": 128,
+   "speed": 1.6
+  },
+  "INT6.g128": {
+   "elem": 6,
+   "scale": 16,
+   "group": 128,
+   "speed": 1.4
+  },
+  "INT4.g128": {
+   "elem": 4,
+   "scale": 16,
+   "group": 128,
+   "speed": 3.2
+  },
+  "FP4.mx.g32": {
+   "elem": 4,
+   "scale": 8,
+   "group": 32,
+   "speed": 2.6
+  }
+ },
+ "budget_bits": 6.5,
+ "uniform_int4": {
+  "ppl": 40.569253128489045
+ },
+ "error-only": {
+  "ppl": 37.70100228656056,
+  "bits": 6.33267879486084,
+  "sim_throughput": 3.580747365951538
+ },
+ "joint(ours)": {
+  "ppl": 36.126931768871735,
+  "bits": 6.26677942276001,
+  "sim_throughput": 3.6493992805480957
+ }
+}
