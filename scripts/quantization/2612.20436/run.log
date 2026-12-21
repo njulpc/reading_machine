@@ -1,0 +1,18 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 9.3s
+[calib] 捕获 4 层 MLP 输入 h: [(306, 1024), (306, 1024), (306, 1024), (306, 1024)]
+[decomp] joint=7473.277832  sum(fixed-route)=7592.040788  sum(|routing residual|)=4238.226269
+[decomp] additive(frozen) / joint = 1.02  (>1 说明单专家失真不能加性预测联合失真；论文发现残差负相关抵消)
+[rank] additive(frozen) vs joint Kendall tau = +0.700
+[rank] additive(standard) vs joint Kendall tau = -0.500
+
+MoE 混合精度分配复现（合成8专家, Qwen3-0.6B FFN 切块）
+  方法              | 平均比特 | 平均联合失真(越低越好) 
+  uniform 3-bit   | 3.00 | 431595.640015
+  additive 评分分配   | 3.00 | 129906.907837
+  两阶段(仅Fisher初始化) | 3.00 | 129906.907837
+  两阶段(init+坐标精调)  | 2.91 | 129601.276001
+
+[done]

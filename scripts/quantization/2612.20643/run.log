@@ -1,0 +1,26 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 71.6s
+[lora] 挂载 8 个 LoRA (r=8, q/v, layers0-3)
+[ste] 初始奖励 -2.2170
+[ste] step 0: reward=-1.8829 漂移/更新范数=3.501e+01 翻转=0.3701
+[ste] step 1: reward=-1.6430 漂移/更新范数=4.166e+01 翻转=0.2370
+[ste] step 2: reward=-1.5353 漂移/更新范数=2.665e+01 翻转=0.0667
+[ste] step 3: reward=-1.2367 漂移/更新范数=3.053e+01 翻转=0.0667
+[ste] step 4: reward=-0.9545 漂移/更新范数=2.241e+01 翻转=0.1590
+[ste] step 5: reward=-1.3636 漂移/更新范数=3.925e+01 翻转=0.1333
+[tan] 初始奖励 -1.3636
+[tan] step 0: reward=-0.9188 漂移/更新范数=4.017e+01 翻转=0.1000 cos(FP32)=-0.026
+[tan] step 1: reward=-0.7458 漂移/更新范数=2.475e+01 翻转=0.1000 cos(FP32)=-0.142
+[tan] step 2: reward=-0.7043 漂移/更新范数=1.667e+01 翻转=0.0000 cos(FP32)=-0.076
+[tan] step 3: reward=-0.6790 漂移/更新范数=1.944e+01 翻转=0.0000 cos(FP32)=-0.057
+[tan] step 4: reward=-0.6604 漂移/更新范数=1.799e+01 翻转=0.0000 cos(FP32)=-0.017
+[tan] step 5: reward=-0.6452 漂移/更新范数=1.616e+01 翻转=0.0000 cos(FP32)=0.022
+
+TanPPO 估计器小规模数值复现（Qwen3-0.6B 4-bit + LoRA）
+  方法                   | Δ奖励     | 漂移/更新范数(越低越连续) | argmax翻转率(越低越好) | 梯度cos(FP32参照)
+  STE-PPO(加权FP4)       | +0.8534 | 3.259e+01      | 0.1721          | -            
+  TanPPO(切线+输出正则+前重权重) | +0.7184 | 2.253e+01      | 0.0333          | -0.049       
+
+[done]

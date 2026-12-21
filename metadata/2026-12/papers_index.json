@@ -1,0 +1,695 @@
+{
+ "report_date": "2026-12-15",
+ "run_date": "2026-12-16",
+ "generated_at": "2026-12-16 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-13",
+  "R-2": "2026-12-14",
+  "R-1": "2026-12-15"
+ },
+ "dedup_source_branches": 69,
+ "historical_analyzed_ids_count": 1085,
+ "excluded_duplicate_ids": [],
+ "window_relevant_total": 40,
+ "new_papers_count": 40,
+ "new_per_day": {
+  "2026-12-13": 15,
+  "2026-12-14": 21,
+  "2026-12-15": 4
+ },
+ "window_candidates_per_day": {
+  "2026-12-13": 278,
+  "2026-12-14": 496,
+  "2026-12-15": 104
+ },
+ "total_papers": 40,
+ "categories": {
+  "quantization": 8,
+  "pruning": 9,
+  "knowledge_distillation": 8,
+  "other": 15
+ },
+ "analysis_levels": {
+  "精读": 8,
+  "基础分析": 32
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 61,
+  "abs_pages_fetched": 1258,
+  "window_candidates_reviewed": 878,
+  "dedup_method": "跨日期/分类/关键词按规范化 ID 去重后，与 69 个历史远端分支的 tech_analysis.md ID 集合（1085 个）比对，交集为空"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.20204",
+   "title": "Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 03:46",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "OQER：按“输出梯度二阶矩×输入激活统计”加权量化残差的低秩重建，把有限校正预算对准答案翻转方向；3-bit LLaVA-1.5-7B 上 rank64（+0.4bit/weight）消除 57.5% POPE、33.1% MME 的教师分歧，显著优于激活加权重建。"
+  },
+  {
+   "arxiv_id": "2612.20436",
+   "title": "What to Measure When Allocating Precision in MoE Models",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 13:13",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "MoE 混合精度分配研究：将联合失真精确分解为固定路由失真+有符号路由残差，发现残差强负相关会抵消、固定路由分量在低精度下主导排序；两阶段分配器在 Qwen3-30B-A3B 等三个 MoE 上平均 2-bit 量化精度损失<3 点，H100 吞吐 2.47× FP16、省 79.7% 显存。"
+  },
+  {
+   "arxiv_id": "2612.20546",
+   "title": "Fisher-Hessian Based Mixed-Format Quantization",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 16:46",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "FH-MFQ：Fisher 加权 Hessian 刻画通道重要性与参数间依赖，在通道级自适应选择 INT4/FP4 混合格式，即插即用接入现有量化流程；LLaMA-2/3 上 WikiText2 困惑度最高改善 1.19，一致优于单格式与近期混合格式方法。"
+  },
+  {
+   "arxiv_id": "2612.20643",
+   "title": "TanPPO: 4-Bit Reinforcement Learning for Diffusion Models",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 18:57",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "TanPPO：揭示 4-bit 下 PPO 失败的两个机制（激活取整使小的 adapter 更新变成不连续预测跳变、高斯策略把梯度权重压到直通梯度最不准的后期去噪步），用切空间一阶 score 投影+前段日程加权，NVFP4 下 PickScore +0.64~+0.76 且 rollout 提速 2.55×。"
+  },
+  {
+   "arxiv_id": "2612.20748",
+   "title": "Digit-Budget Quantization: Cheap Weights for Hardwired Language Models",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 21:21",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "DBQ：把 CSD 数字个数作为硬件代价加入 GPTQ 误差补偿环，一个旋钮贯通精度与硅成本；0.5B–3B 四个语言模型上省 26–27% int8 数字仅花 0.01–0.06 困惑度，45nm 综合 R²=0.994，等硬件成本下全面优于 per-channel int4。"
+  },
+  {
+   "arxiv_id": "2612.21345",
+   "title": "VLE-Quant: Accurate Quantization of Vision-Language Encoders via Diversity-Aware Calibration and Representation Preservation",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 10:17",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 5,
+    "compression": 5,
+    "innovation": 5,
+    "reproducibility": 6
+   },
+   "one_line": "VLE-Quant：首个面向可复用视觉-语言编码器的系统化量化研究，提出语义多样性校准样本选择+视觉-语言对齐与表征蒸馏两阶段精调；指出 VLE 量化对校准数据高度敏感，三轴评测（域内保真/跨域泛化/多模态集成）下达到 SOTA。"
+  },
+  {
+   "arxiv_id": "2612.21533",
+   "title": "Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 13:48",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "SinkRound：双向归因发现学到的正交旋转主要在“注意力汇”这一个近输入不变位置上起作用，据此保留免训练 Hadamard 旋转、只对汇 token 学逐通道取整偏移（最小化输出 KL）；校准计算量降一个数量级以上，8 个 3-bit (W3A3KV3) 基准多数超过端到端学习旋转。"
+  },
+  {
+   "arxiv_id": "2612.20510",
+   "title": "Prototype Quantisation for On-Device Open-Vocabulary Recognition: Protocols, Pitfalls, and Catalogue Capacity",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 15:28",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "原型量化协议研究：指出逐类单 scale 的常用存储协议浪费容量，改为逐嵌入坐标 scale 后 4-bit 原型与全精度统计不可分、2-bit 仅约 1 个精度点代价；512KB 预算下可部署类别目录从 2048 扩到 8192，无需重训练/重新验证/新硬件。"
+  },
+  {
+   "arxiv_id": "2612.20225",
+   "title": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 04:22",
+   "primary_subject": "Robotics (cs.RO)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "Deletion Tuning：只学 MLP 升维投影上的元素级二值掩码、不改预训练权重；4B 世界模型删除<1% 权重即达 FFT 改进的 96.7–98.5%，掩码仅 29.1–41.2 MiB，源域遗忘比 FFT 少 5.5×、比参数匹配 LoRA 少 3.3×。"
+  },
+  {
+   "arxiv_id": "2612.20431",
+   "title": "MIGPruner: Exploring Adaptive Visual Token Allocation via Marginal Information Gain for Efficient MLLMs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 13:06",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 7
+   },
+   "one_line": "MIGPruner：免训练渐进式视觉 token 剪枝——LLM 前用边际信息增益（VMIG）自适应定预算，LLM 内用语义涌现增益（SEG）削弱位置偏置；LLaVA-1.5-7B 仅 32 token 保留 96.1% 平均性能，LLaVA-NeXT-7B 160 token 降 38.4% 延迟、83.4% TFLOPs。"
+  },
+  {
+   "arxiv_id": "2612.20448",
+   "title": "The Cost of Pruning Looped Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 13:37",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 7
+   },
+   "one_line": "循环 LLM 剪枝成本研究：等算力节省下“整轮剪枝（loop removal）”远便宜于“层剪枝”（25% 节省时 0.1–1.4 分 vs 14–42 分）；损失取决于循环是否 settle 以及剪哪些循环；LoopCD 对比解码只能部分挽回整轮剪枝损失。"
+  },
+  {
+   "arxiv_id": "2612.20615",
+   "title": "ResGraft: Two-Regime Residual-Write Attribution and Selective Grafting for Long-Video MLLMs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 18:17",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "ResGraft：长视频 MLLM 两阶段 token 压缩——Gram 归因+DPO 校准打分+VIF 门控，再做兼容性门控的同级嫁接；一个冻结 checkpoint 在 LongVideoBench/Video-MME/MLVU 超全部压缩基线，token-层比 GlimpsePrune 少 42.2%，吞吐 +20.6%。"
+  },
+  {
+   "arxiv_id": "2612.21007",
+   "title": "Closed-Gate Activations Carry One Bit: Binary-Gated Static Biases, Downstream Cascades, and Zero-Cost Sparsity Compensation in Gated MLPs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 01:50",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "门控 MLP 机理发现：深部关闭门激活只携带约 1 bit 信息；据此把被剪神经元的条件均值代数折叠进层偏置（CATS+MaskedFold），零额外矩阵乘匹配稠密精度，MLP 层解码提速 1.23–1.45×（70B 1.48×）。"
+  },
+  {
+   "arxiv_id": "2612.21026",
+   "title": "One Set, Every Step: Horizon-Resolved Token Pruning for Vision-Language-Action Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 02:07",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "HorizonPrune：面向动作块 VLA 的免训练时域 token 剪枝——未来动作覆盖选择+风险触发候选刷新+跨帧证据重验证；LIBERO/SimplerEnv 上 1.47×/1.45× 推理提速且成功率不降，骨干 FLOPs 降到 30%，真实机器人 1.62× 提速。"
+  },
+  {
+   "arxiv_id": "2612.21270",
+   "title": "SensitiveSplat: Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self Distillation",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 08:27",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "SensitiveSplat：渲染敏感度分数（RSS）识别低贡献高斯做原则性剪枝+自蒸馏保真；多数据集多剪枝水平下 PSNR 比前法最高 +3 dB，渲染提速 2.4×，RSS 可作为通用排序信号迁移到已有骨干。"
+  },
+  {
+   "arxiv_id": "2612.21645",
+   "title": "RTP: Recall Then Prune for the Recall-Interference Paradox in High-Resolution MLLMs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 15:19",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "RTP：指出高分辨率 MLLM“召回-干扰”悖论，两阶段法先隐状态辅助召回（HSAR）再后验充分剪枝（PSP）；Qwen3-VL-8B 在 V*/HR-Bench 4K/8K 达 95.3/82.8/81.5，PSP 在解码前移除 45.9–70.0% 裁剪。"
+  },
+  {
+   "arxiv_id": "2612.22363",
+   "title": "CP-VLA: Coding Prior-Guided Visual Token Pruning for Efficient Vision-Language-Action Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 22:37",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 7
+   },
+   "one_line": "CP-VLA：用 HEVC 码流的 CU 划分深度做免神经网络计算的视觉 token 剪枝先验，叠加空间覆盖约束与关键帧回退；LIBERO 四套件上 OpenVLA-OFT 延迟 1.81× 提速且成功率有竞争力。"
+  },
+  {
+   "arxiv_id": "2612.20324",
+   "title": "Why Use Rollouts Only Once? Encore: Efficient On-Policy Distillation with Anchored Rollout Reuse",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 08:26",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 7
+   },
+   "one_line": "Encore：on-policy 蒸馏的 rollout 复用加速——PPO 式重要性比裁剪支持每批 2–8 遍复用，2 个 1.7B 学生上最高 4.4× 提速且不损精度；机理是 OPD 梯度跨批高度一致（余弦 0.98），而 RLVR 中该一致性缺失。"
+  },
+  {
+   "arxiv_id": "2612.20878",
+   "title": "DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 23:35",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "DIGE：粒度解耦 on-policy 蒸馏——模仿信号在 token 级、信息信号在推理步级优化，折扣未来信息回报分配信用，二阶段转 RLVR；9 个基准平均最好，4B/8B 模型分别 +24.33/+21.77 点，非思考模式追平思考模式。"
+  },
+  {
+   "arxiv_id": "2612.21229",
+   "title": "Does Better Rationale Generation Improve Classification? Context-Aware Fusion and Dual-Head Reasoning Distillation for Small Language Models",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 07:03",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 5,
+    "innovation": 6,
+    "reproducibility": 5
+   },
+   "one_line": "面向电商相关性分类的小模型双头推理蒸馏：MLP 融合数值统计+判别头，LM 头提供结构化教师理由监督；数值融合 ROC-AUC 约 0.69→0.70，联合理由监督再 +35 个基点，GRPO 使教师因子一致性 +100 个基点但分类指标无明显提升。"
+  },
+  {
+   "arxiv_id": "2612.21380",
+   "title": "DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 10:52",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "DriveDistill：实时自动驾驶 VLA 统一蒸馏框架，解耦时间敏感动作预测与事后语言生成；SimLingo/OmniDrive 视觉-语言推理分别提速 4.5×/8.1×，纯视觉驾驶最高 60.4×/12.3×，驾驶分 87.08 接近教师 87.75。"
+  },
+  {
+   "arxiv_id": "2612.21381",
+   "title": "Structured Category-wise Selective On-Policy Distillation",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 10:52",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "SCS-OPD：发现 token 级 OPD 中“类别内分歧下降反而恶化类别对齐”，改用类别对齐做主更新、残差项经双试验更新选择性门控；Qwen3 四个数学基准上比 Reverse-KL OPD +0.4~+2.8 点、比 EOPD +0.7~+3.2 点，开销仅 +15.5%。"
+  },
+  {
+   "arxiv_id": "2612.21617",
+   "title": "Beyond Teacher Preference: Adapting On-Policy Distillation to Student Capability",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 14:56",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "SCOUT-OPD：实证发现低排名教师 token 有时表现更好（学生高熵、低 KL 前缀处），用学生续写结果做不确定性感知目标纠偏；Qwen3-8B 教师带 0.6B/1.7B/4B 学生 Pass@8 分别 +2.95/+4.20/+4.66 点，只纠偏约 0.004% token、省 2.0–7.6× 成本。"
+  },
+  {
+   "arxiv_id": "2612.21623",
+   "title": "One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 15:02",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "R³-OPD：一次 rollout 的离线 on-policy 视觉蒸馏——免训练反事实重读定位视觉敏感位置、压成六事件目标、离线复用教师；10 个基准全部最高精度，训练 GPU 时比在线视觉 OPD 省 10.5–11.7×。"
+  },
+  {
+   "arxiv_id": "2612.22025",
+   "title": "Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 19:28",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "Nanbeige4.3-3B：循环 Transformer 紧凑智能体，SFT 与 RL 之间插入带响应级奖励加权的 on-policy 蒸馏桥接师生能力差距；41 个基准全面超 ≤4B 基线并整体领先 9B/15B 模型。"
+  },
+  {
+   "arxiv_id": "2612.20134",
+   "title": "ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 01:23",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "ScaleShift：发现 NVFP4 KV cache 下解码注意力不再受显存带宽约束，瓶颈在去量化与 softmax；把 FP4 原始值直接送混合精度 MMA、块 scale 施加于部分结果、定最大值+2 的幂缩放防溢出；B200 解码注意力最高 1.50×、vLLM 端到端吞吐 1.15×。"
+  },
+  {
+   "arxiv_id": "2612.20420",
+   "title": "Cell Cache (C$^2$): Unlocking Updates in Compressed Memory",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 12:46",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Cell Cache：指出合并式压缩内存因“写入顺序丢失+scale 不变归一化稀释”而不可更新，把每槽组织成少量可寻址单元（key/value/最后写入时间），同 key 覆盖写；文本四次连续更正后准确率 7.0%→95.3%，流视频 21.9%→97.4%，存储仅为逐槽 delta-rule 内存的 1/20。"
+  },
+  {
+   "arxiv_id": "2612.20844",
+   "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-13",
+   "v1_local": "2026-12-13 23:00",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 4
+   },
+   "one_line": "Delta-Softmax：阈值化余弦核实现 key 选择性擦除+零衰减持久事实，页对齐内核+Survival-Time RoPE 把训练期软衰减转成推理期物理页删除；262K token 状态压缩 12× 至 689 MB、零困惑度损失，LongBench v2 超满内存（54.87% vs 53.28%）。"
+  },
+  {
+   "arxiv_id": "2612.21308",
+   "title": "LatentJoin: Subspace RoPE-Phase Repair and Spectral Anomaly Governance for Fork-Join KV Reuse in Autonomous Network Agent Systems",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 09:36",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "LatentJoin：MLA 模型 fork-join KV 复用直接在 512 维压缩潜空间修复 RoPE 相位（不解包成 16 头，省 8.89× 内存/流量），并加谱潜锥守卫防 HijackKV 投毒；单节点 join TTFT 4.05×，两节点 2K/4K token 分别 6.38×/10.41×，攻击成功率 90–95%→0%。"
+  },
+  {
+   "arxiv_id": "2612.21489",
+   "title": "Lease: Certified Reuse of Sparse Attention Routes for Long-Context Decoding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 12:53",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Lease：解码期稀疏注意力路由的“租约”式精确复用——前缀 key 冻结使分数漂移有界，每步一次比较即可证明路由仍精确，失效时范数+低秩筛找回所有可进入块；Llama-3.1-8B 128K 下只给 4.5% 块打分、路由 9.1×、解码 1.28× 提速且分数逐层逐步精确复现。"
+  },
+  {
+   "arxiv_id": "2612.21497",
+   "title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 13:00",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 3
+   },
+   "one_line": "Page Parcels：围绕固宽指数码+异常值流的逐位无损编解码器组织内存系统——独立可解码变长块、块向量索引、跨帧边界打包；4 个 LLM 上 BF16 净足迹 70.9–71.2%、混合精度 84.4–88.2%，BF16 流量降 24.7–28.7%，roofline 投影解码 1.26–1.40×。"
+  },
+  {
+   "arxiv_id": "2612.21620",
+   "title": "Can Sparse Attention Prove What It Keeps? Coarse-to-Fine Mass Bounds for Memory-Constrained Long-Context Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 15:00",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Canopy：粗到细树+球/通道范围草图双向界定注意力质量，预算模式 12.5% token 帽下 LongBench/RULER 最准（RULER-48K +1.3 超 DHSA），认证模式以每行质量保证落在稠密注意力 0.3 分内。"
+  },
+  {
+   "arxiv_id": "2612.21712",
+   "title": "Reusing Sparse Attention Routes Across Depth and Position with Hashed Challengers",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 16:04",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Baton：跨层跨位置复用稀疏注意力路由，用符号随机投影草图（范数增广成余弦+精确打分候选集定阈）找回所有挑战者，证明新路由以 ≥1−k·e^(−2Bt²) 概率等于全路由；Qwen2.5-7B 128K 下 99.998% 单元一致、只打 11% 块、TTFT −12%。"
+  },
+  {
+   "arxiv_id": "2612.21735",
+   "title": "Virtualizing Long-Context KV Caches with Multipole Far-Field Approximations: Zero-Sync GPU-LRU Offloading Beyond VRAM Limits",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 16:19",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "MethodOff：多极远场近似把 KV 精度与 VRAM 驻存解耦——BIRCH 多极摘要驻留 VRAM、原始 CSR 压缩 KV 页放主机内存零拷贝 UVA；KV VRAM 降 3.5–11.7×，RTX 5090 上 128k Llama-3.1-8B 22.7 GB VRAM 45.5 tok/s，H100 上 1,048,568 token 批次 326.6 tok/s。"
+  },
+  {
+   "arxiv_id": "2612.21969",
+   "title": "Quantization-Aware Non-Linear Primitives: A Self-Contained RVV ISA Extension for AI Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 18:56",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "量化感知 RVV ISA 扩展：为 7 个非线性原语覆盖 FP32/BF16/FP16，由量化存储格式的精度目标导出算子级精度判据，无需逐函数逐模型调参；RoBERTa/DeiT-Tiny/Qwen2-0.5B 端到端精度损失 <1%，较优化 RVV 软件 1.05–3.45× 加速，12nm 下达 2.4 pJ/Op、每 FPU 仅 25 kGE。"
+  },
+  {
+   "arxiv_id": "2612.22551",
+   "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-14",
+   "v1_local": "2026-12-14 23:51",
+   "primary_subject": "Cryptography and Security (cs.CR)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "长程智能体上下文压缩证据保持基准：同压缩率下各方法证据保持从 0 到全量不等，位置截断在长 agent 记录上反而保持最多；摘要会添加记录中不存在的名字，学习型 token 剪枝几乎不保原文但答案分接近完好。"
+  },
+  {
+   "arxiv_id": "2612.22581",
+   "title": "Keep the Recent, Tier the Past: Bounded KV Memory for Streaming Video with Hybrid VLMs",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-15",
+   "v1_local": "2026-12-15 00:07",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "Varve：流式视频有界 KV 记忆的年龄分层保留策略——先按年龄段分配历史内存再按重要性选 token，免训练、与查询无关；Qwen3.5-9B 同内存下 7 基准对 6 个 KV 压缩基线前二，18.3× 压缩保持 90% 全 KV 精度。"
+  },
+  {
+   "arxiv_id": "2612.22645",
+   "title": "Selective Partial Sum Reuse for Bit-Sliced Matrix Multiplication",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-15",
+   "v1_local": "2026-12-15 00:37",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "位切片 GEMM 选择性部分和复用：只保留高贡献重复位向量模式（热模式）做预算化编码+片上预计算缓存，把复用范围与模式缓存容量解耦；LLM 权重 GEMM 上对依赖型与 LUT 型加速器分别 1.32×/1.38× 几何平均加速。"
+  },
+  {
+   "arxiv_id": "2612.22688",
+   "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-15",
+   "v1_local": "2026-12-15 00:59",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Coda：自投机解码+层级 KV 缓存协同实现无损卸载——草稿期只留小 KV 子集、验证期才从主机整载，日志结构 KV 页+带宽感知调度+层级流水预取；H100 NVL 吞吐 1.30–2.79×、GH200 2.16–3.44×，较 SOTA 无损卸载再提 23–48%。"
+  },
+  {
+   "arxiv_id": "2612.22714",
+   "title": "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-15",
+   "v1_local": "2026-12-15 01:14",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "DEFECT：查询校准的混精 KV 缓存压缩——以 pre-RoPE 二维坐标对为码本学习/精度分配/存储布局/融合解码共同单元，按查询能量加权重建误差+全局预算求解；2.13 BPE 下存储较 BF16 降 7.33×，检索推理与 2.41–4.61 BPE 基线相当，A800 大批量最高 1.59×。"
+  }
+ ]
+}

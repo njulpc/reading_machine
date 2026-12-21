@@ -1,0 +1,20 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 16.0s
+[eval] FP32 ppl = 34.4876
+[calib] 捕获 197 层统计, 2.6s
+[rtn] ppl = 1539.6110  (1.2s)
+[act_r64] ppl = 111.0273  ||D||/||R|| mean=0.339  (68.6s)
+[oqer_r64] ppl = 95.4870  ||D||/||R|| mean=0.400  (69.6s)
+[oqer_r32] ppl = 129.7971  ||D||/||R|| mean=0.302  (69.7s)
+
+OQER 复现结果（Qwen3-0.6B，3-bit）
+  配置              | 额外存储(bit/weight)        | ppl      
+  FP32            | -                       | 34.4876  
+  W3 RTN          | 0                       | 1539.6110
+  W3 + 激活加权低秩 r64 | 64*(out+in)/(out*in)*16 | 111.0273 
+  W3 + OQER r64   | 同上                      | 95.4870  
+  W3 + OQER r32   | 减半                      | 129.7971 
+
+[done]

@@ -1,0 +1,22 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 71.7s
+[eval] FP32 ppl = 34.4876
+[calib] 197 层, 4.5s
+[ref] per-channel int4 RTN: 总数字=535787837 平均数字/权重=0.899
+[dbq λ=0.0] 数字=565222959 (105.5% of RTN) ppl=48.7951 (60.6s)
+[dbq λ=0.02] 数字=287118435 (53.6% of RTN) ppl=3150621.8455 (49.2s)
+[dbq λ=0.05] 数字=287116432 (53.6% of RTN) ppl=849025.1622 (49.1s)
+[dbq λ=0.1] 数字=287116173 (53.6% of RTN) ppl=738802.2217 (49.1s)
+[dbq λ=0.2] 数字=287116090 (53.6% of RTN) ppl=2312016.3703 (48.7s)
+
+DBQ 复现（Qwen3-0.6B，int4 网格 + CSD 数字预算）
+  λ    | 数字数(相对RTN) | ppl         
+  0.00 | 105.5%     | 48.7951     
+  0.02 | 53.6%      | 3150621.8455
+  0.05 | 53.6%      | 849025.1622 
+  0.10 | 53.6%      | 738802.2217 
+  0.20 | 53.6%      | 2312016.3703
+
+[done]

@@ -1,0 +1,22 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 00e97d37-ef5b-41e1-b384-bb919ef8b6f8)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: b30c3aca-97da-4e12-88cc-ccb1c820a01a)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/generation_config.json
+Retrying in 2s [Retry 2/5].
+[load] 92.7s
+[eval] FP32 ppl = 34.4876
+[calib] 197 层, 5.0s
+[int4] 加权失真=0.0357 ppl=90.2284 (8.1s)
+[fp4] 加权失真=0.5703 ppl=10518.9853 (7.5s)
+[mix] 加权失真=0.0123 ppl=73.9664 (10.9s) int4通道=468109 fp4通道=27891
+
+FH-MFQ 复现（Qwen3-0.6B，4-bit）
+  配置              | 校准加权失真 | ppl        | 通道选择                   
+  FP32            | -      | 34.4876    | -                      
+  W4 INT4(逐行对称)   | 0.036  | 90.2284    | 全部 INT4                
+  W4 FP4(E2M1 逐行) | 0.570  | 10518.9853 | 全部 FP4                 
+  W4 FH-MFQ 混合    | 0.012  | 73.9664    | INT4 468109 / FP4 27891
+
+[done]

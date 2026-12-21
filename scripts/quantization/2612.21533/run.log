@@ -1,0 +1,22 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 19.3s
+[sink] 汇位置跨 prompt 余弦相似度 = 0.2533  位置4对照 = 0.0362
+[eval] FP32 ppl = 34.4876
+[fp-sink] ppl = 133045.1211
+[quant-sink] ppl = 163688.9565
+[sinkround] step 0: loss=34.5798
+[sinkround] step 5: loss=34.7417
+[sinkround] step 10: loss=35.1988
+[sinkround] step 15: loss=32.0523
+[sinkround] ppl = 9069.4313
+
+SinkRound 复现（Qwen3-0.6B，W3A3）
+  配置   | 汇处理             | ppl        
+  FP32 | -               | 34.4876    
+  W3A3 | 汇全精度            | 133045.1211
+  W3A3 | 汇量化(无偏移)        | 163688.9565
+  W3A3 | 汇量化+SinkRound偏移 | 9069.4313  
+
+[done]

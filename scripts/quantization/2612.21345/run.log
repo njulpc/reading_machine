@@ -1,0 +1,22 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 20.5s
+[eval] FP32 ppl = 34.4876
+[select] 多样性集: [8, 6, 17, 22, 20, 1]
+[select] 随机集:   [13, 25, 34, 14, 35, 18]
+[select] 平均最近邻距离 多样性=10.4533 随机=12.0757
+[rand] ppl = 38.2634 (61.8s)
+[div] ppl = 39.5860 (56.8s)
+[rand+KLrefine] ppl = 37.7696 (40.8s)
+[div+KLrefine] ppl = 41.7000 (162.5s)
+
+VLE-Quant 两阶段复现（Qwen3-0.6B，4-bit）
+  配置   | 校准集       | KL细化 | ppl    
+  FP32 | -         | -    | 34.4876
+  随机   | random-6  | 否    | 38.2634
+  多样性  | kcenter-6 | 否    | 39.5860
+  随机   | random-6  | 是    | 37.7696
+  多样性  | kcenter-6 | 是    | 41.7000
+
+[done]

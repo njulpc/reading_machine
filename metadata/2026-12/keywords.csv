@@ -1,0 +1,41 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.20204,Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models,quantization,精读,2026-12-13,quantization;quantize;low-bit;teacher;ISA
+2612.20436,What to Measure When Allocating Precision in MoE Models,quantization,精读,2026-12-13,quantization;quantize;FP8;MoE;memory;routing
+2612.20546,Fisher-Hessian Based Mixed-Format Quantization,quantization,精读,2026-12-13,quantization;INT4
+2612.20643,TanPPO: 4-Bit Reinforcement Learning for Diffusion Models,quantization,精读,2026-12-13,quantization;compress;round;rollout
+2612.20748,Digit-Budget Quantization: Cheap Weights for Hardwired Language Models,quantization,精读,2026-12-13,quantization;quantize;GPTQ;INT4;INT8;round;memory
+2612.21345,VLE-Quant: Accurate Quantization of Vision-Language Encoders via Diversity-Aware Calibration and Representation Preservation,quantization,精读,2026-12-14,quantization;quantize;compress;distill
+2612.21533,"Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization",quantization,精读,2026-12-14,quantization;quantize;low-bit;token;round;attention;memory
+2612.20510,"Prototype Quantisation for On-Device Open-Vocabulary Recognition: Protocols, Pitfalls, and Catalogue Capacity",quantization,精读,2026-12-13,quantization;teacher;embedding;vocabulary;ISA
+2612.20225,Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control,pruning,基础分析,2026-12-13,pruning;compress;binary;LoRA;world model;mask;deletion;rollout
+2612.20431,MIGPruner: Exploring Adaptive Visual Token Allocation via Marginal Information Gain for Efficient MLLMs,pruning,基础分析,2026-12-13,pruning;compress;token;attention;memory;visual token
+2612.20448,The Cost of Pruning Looped Language Models,pruning,基础分析,2026-12-13,pruning
+2612.20615,ResGraft: Two-Regime Residual-Write Attribution and Selective Grafting for Long-Video MLLMs,pruning,基础分析,2026-12-13,pruning;compress;token;memory;visual token
+2612.21007,"Closed-Gate Activations Carry One Bit: Binary-Gated Static Biases, Downstream Cascades, and Zero-Cost Sparsity Compensation in Gated MLPs",pruning,基础分析,2026-12-14,pruning;sparsity;token;binary;round;vocabulary;mask
+2612.21026,"One Set, Every Step: Horizon-Resolved Token Pruning for Vision-Language-Action Models",pruning,基础分析,2026-12-14,pruning;token;visual token
+2612.21270,SensitiveSplat: Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self Distillation,pruning,基础分析,2026-12-14,pruning;distill;memory
+2612.21645,RTP: Recall Then Prune for the Recall-Interference Paradox in High-Resolution MLLMs,pruning,基础分析,2026-12-14,pruning;attention
+2612.22363,CP-VLA: Coding Prior-Guided Visual Token Pruning for Efficient Vision-Language-Action Models,pruning,基础分析,2026-12-14,pruning;compress;token;attention;visual token
+2612.20324,Why Use Rollouts Only Once? Encore: Efficient On-Policy Distillation with Anchored Rollout Reuse,knowledge_distillation,基础分析,2026-12-13,knowledge_distillation;distill;teacher;student;token;on-policy;rollout
+2612.20878,DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks,knowledge_distillation,基础分析,2026-12-13,knowledge_distillation;distill;teacher;student;token;round;on-policy;rollout
+2612.21229,Does Better Rationale Generation Improve Classification? Context-Aware Fusion and Dual-Head Reasoning Distillation for Small Language Models,knowledge_distillation,基础分析,2026-12-14,knowledge_distillation;distill;teacher;binary
+2612.21380,DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models,knowledge_distillation,基础分析,2026-12-14,knowledge_distillation;distill;teacher;student
+2612.21381,Structured Category-wise Selective On-Policy Distillation,knowledge_distillation,基础分析,2026-12-14,knowledge_distillation;distill;teacher;student;token;on-policy;rollout;ISA
+2612.21617,Beyond Teacher Preference: Adapting On-Policy Distillation to Student Capability,knowledge_distillation,基础分析,2026-12-14,knowledge_distillation;distill;teacher;student;token;on-policy
+2612.21623,One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models,knowledge_distillation,基础分析,2026-12-14,knowledge_distillation;compress;distill;teacher;student;token;sparse;attention;cache;vocabulary;on-policy;rollout
+2612.22025,Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents,knowledge_distillation,基础分析,2026-12-14,knowledge_distillation;distill;teacher;student;token;embedding;on-policy
+2612.20134,ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches,other,基础分析,2026-12-13,other;quantization;KV cache;attention;cache;memory
+2612.20420,Cell Cache (C$^2$): Unlocking Updates in Compressed Memory,other,基础分析,2026-12-13,other;compress;token;cache;memory
+2612.20844,Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling,other,基础分析,2026-12-13,other;compress;distill;token;LoRA;attention;memory;page
+2612.21308,LatentJoin: Subspace RoPE-Phase Repair and Spectral Anomaly Governance for Fork-Join KV Reuse in Autonomous Network Agent Systems,other,基础分析,2026-12-14,other;compress;KV cache;token;embedding;attention;cache;memory
+2612.21489,Lease: Certified Reuse of Sparse Attention Routes for Long-Context Decoding,other,基础分析,2026-12-14,other;KV cache;token;sparse;attention;cache;memory;routing
+2612.21497,Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference,other,基础分析,2026-12-14,other;compress;FP8;outlier;round;cache;memory;page
+2612.21620,Can Sparse Attention Prove What It Keeps? Coarse-to-Fine Mass Bounds for Memory-Constrained Long-Context Inference,other,基础分析,2026-12-14,other;token;sparse;attention;memory;routing
+2612.21712,Reusing Sparse Attention Routes Across Depth and Position with Hashed Challengers,other,基础分析,2026-12-14,other;token;sparse;attention;routing
+2612.21735,Virtualizing Long-Context KV Caches with Multipole Far-Field Approximations: Zero-Sync GPU-LRU Offloading Beyond VRAM Limits,other,基础分析,2026-12-14,other;pruning;KV cache;token;attention;cache;memory
+2612.21969,Quantization-Aware Non-Linear Primitives: A Self-Contained RVV ISA Extension for AI Inference,other,基础分析,2026-12-14,other;quantization;quantize;ISA
+2612.22551,Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark,other,基础分析,2026-12-14,other;compress;token
+2612.22581,"Keep the Recent, Tier the Past: Bounded KV Memory for Streaming Video with Hybrid VLMs",other,基础分析,2026-12-15,other;compress;token;attention;memory
+2612.22645,Selective Partial Sum Reuse for Bit-Sliced Matrix Multiplication,other,基础分析,2026-12-15,other;quantize;sparsity;cache;routing;bit-slicing
+2612.22688,Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading,other,基础分析,2026-12-15,other;quantization;sparsity;KV cache;token;sparse;attention;cache;memory;speculative decoding;page
+2612.22714,DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving,other,基础分析,2026-12-15,other;quantization;low-bit;compress;KV cache;mixed precision;attention;cache;memory

@@ -1,0 +1,32 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] 85.1s
+[table] embed_tokens [151936, 1024]
+[energy] 最强坐标 dim=106: 能量占比 0.51%  Top-8 占比 2.94%  能量变异系数 0.31
+[2-bit row-scale(每类一个scale)] relL2=0.86868 cos=0.608326 acc=0.8398
+[2-bit coord-scale(每坐标一个scale)] relL2=0.96921 cos=0.335434 acc=0.1875
+[4-bit row-scale(每类一个scale)] relL2=0.14635 cos=0.988477 acc=0.9961
+[4-bit coord-scale(每坐标一个scale)] relL2=0.20297 cos=0.977141 acc=0.9980
+
+原型量化协议复现（Qwen3-0.6B embed_tokens）
+  bits | 协议                      | 相对L2误差  | 平均余弦     | 检索准确率 
+  2    | row-scale(每类一个scale)    | 0.86868 | 0.608326 | 0.8398
+  2    | coord-scale(每坐标一个scale) | 0.96921 | 0.335434 | 0.1875
+  4    | row-scale(每类一个scale)    | 0.14635 | 0.988477 | 0.9961
+  4    | coord-scale(每坐标一个scale) | 0.20297 | 0.977141 | 0.9980
+
+[capacity] 512KB 预算下可承载目录规模（d=1024）:
+  2-bit row-scale: 2032 rows
+  2-bit coord-scale: 2040 rows
+  4-bit row-scale: 1020 rows
+  4-bit coord-scale: 1020 rows
+
+等存储预算容量对比
+  bits | 协议          | 512KB 可承载行数
+  2    | row-scale   | 2032       
+  2    | coord-scale | 2040       
+  4    | row-scale   | 1020       
+  4    | coord-scale | 1020       
+
+[done]
