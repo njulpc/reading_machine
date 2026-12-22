@@ -1,0 +1,15 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[合成对偶网络] 实部 (3072, 1024), 对偶部 (3072, 1024), 对偶能量比 0.013
+
+TMT 复现结果（合成对偶网络，W3）
+  配置         | 实部相对误差 | 对偶部相对误差 | 综合(Avg)
+  FP32(参照)   | 0      | 0       | 0      
+  分支独立量化器    | 0.2841 | 0.2088  | 0.2464 
+  联合量化器      | 0.2841 | 1.0000  | 0.6420 
+  直接RTN(无结构) | 0.2841 | -       | 0.2841 
+
+[消融] 分支独立 vs 联合：Avg -0.3956 （独立优于联合）
+
+[done] results.json 已写入

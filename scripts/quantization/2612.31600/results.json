@@ -1,0 +1,19 @@
+{
+  "target_layer": "model.layers.0.mlp.up_proj",
+  "configs": {
+    "independent": {
+      "real": 0.28407374024391174,
+      "dual": 0.2087736576795578
+    },
+    "joint": {
+      "real": 0.28407374024391174,
+      "dual": 1.0
+    },
+    "direct_rtn": {
+      "real": 0.28407374024391174
+    }
+  },
+  "ablation_independent_minus_joint_avg": -0.3956131711602211,
+  "wall_seconds": 9.18884801864624,
+  "note": "对偶部为合成低秩扰动；联合量化器=共享组尺度；验证论文'分支独立量化器是最大单因素'的趋势方向。"
+}

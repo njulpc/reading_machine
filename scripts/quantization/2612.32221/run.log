@@ -1,0 +1,23 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+[目标层] ['model.layers.0.self_attn.q_proj', 'model.layers.1.self_attn.q_proj']
+[学习旋转] model.layers.0.self_attn.q_proj  in=1024
+    [learn] it=0 mse=0.00267
+    [learn] it=20 mse=0.00082
+    [learn] it=39 mse=0.00075
+    用时 1.9s, 存储比 稠密/HH = 128.0x
+[学习旋转] model.layers.1.self_attn.q_proj  in=1024
+    [learn] it=0 mse=0.00084
+    [learn] it=20 mse=0.00028
+    [learn] it=39 mse=0.00026
+    用时 1.9s, 存储比 稠密/HH = 128.0x
+
+MirrorQuant 复现结果（*未配对激活变换，见诚实声明）
+  配置                       | PPL     | 相对FP32
+  FP32                     | 34.4876 | 1.000 
+  W4 无旋转 RTN               | 58.7266 | 1.703 
+  W4 + Householder(K=8)旋转* | 57.8172 | 1.676 
+
+[done] results.json 已写入

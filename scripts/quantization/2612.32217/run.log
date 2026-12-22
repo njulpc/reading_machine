@@ -1,0 +1,16 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+MoE-Suika 残差编码结果
+  专家来源                         | 独立码率 b/w | NF4直接码 | 草稿边信息码率 b/w | 节省 vs 独立
+  model.layers.0.mlp.gate_proj | 2.97     | 4.12   | 2.42        | 0.55    
+  model.layers.0.mlp.up_proj   | 2.30     | 4.12   | 2.18        | 0.12    
+  model.layers.1.mlp.gate_proj | 2.85     | 4.12   | 2.19        | 0.65    
+  model.layers.1.mlp.up_proj   | 2.34     | 4.12   | 2.07        | 0.27    
+  加权平均                         | 3.25     | 4.12   | 2.70        | 0.55    
+
+[无损验证] 最大恢复误差 = 4.66e-10 (应为 0)
+[码率] 独立 3.25 vs 草稿边信息 2.70 vs 直接NF4 4.12 bits/权重
+
+[done] results.json 已写入

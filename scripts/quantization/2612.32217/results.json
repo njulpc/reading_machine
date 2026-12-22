@@ -1,0 +1,173 @@
+{
+  "experts": {
+    "model.layers.0.mlp.gate_proj#e0": {
+      "indep": 2.97186044006469,
+      "direct_nf4": 4.125,
+      "side_info": 2.417272883931101
+    },
+    "model.layers.0.mlp.gate_proj#e1": {
+      "indep": 3.2812685673496365,
+      "direct_nf4": 4.125,
+      "side_info": 2.781798688356548
+    },
+    "model.layers.0.mlp.gate_proj#e2": {
+      "indep": 3.159075452875155,
+      "direct_nf4": 4.125,
+      "side_info": 2.607229089659943
+    },
+    "model.layers.0.mlp.gate_proj#e3": {
+      "indep": 3.290503706547365,
+      "direct_nf4": 4.125,
+      "side_info": 2.7711508086359533
+    },
+    "model.layers.0.mlp.gate_proj#e4": {
+      "indep": 3.3349467253485887,
+      "direct_nf4": 4.125,
+      "side_info": 2.780019798164827
+    },
+    "model.layers.0.mlp.gate_proj#e5": {
+      "indep": 3.241706549998077,
+      "direct_nf4": 4.125,
+      "side_info": 2.7233713563024544
+    },
+    "model.layers.0.mlp.gate_proj#e6": {
+      "indep": 2.811179858416195,
+      "direct_nf4": 4.125,
+      "side_info": 2.5841186515576897
+    },
+    "model.layers.0.mlp.gate_proj#e7": {
+      "indep": 3.3306961263339208,
+      "direct_nf4": 4.125,
+      "side_info": 2.7749778497983923
+    },
+    "model.layers.0.mlp.up_proj#e0": {
+      "indep": 2.3024144753326876,
+      "direct_nf4": 4.125,
+      "side_info": 2.1811080249739128
+    },
+    "model.layers.0.mlp.up_proj#e1": {
+      "indep": 3.386395959725812,
+      "direct_nf4": 4.125,
+      "side_info": 2.8026139235160556
+    },
+    "model.layers.0.mlp.up_proj#e2": {
+      "indep": 3.626215693846392,
+      "direct_nf4": 4.125,
+      "side_info": 2.9806854304102863
+    },
+    "model.layers.0.mlp.up_proj#e3": {
+      "indep": 3.1009221303975183,
+      "direct_nf4": 4.125,
+      "side_info": 2.5829693847494077
+    },
+    "model.layers.0.mlp.up_proj#e4": {
+      "indep": 3.5971490363374423,
+      "direct_nf4": 4.125,
+      "side_info": 2.8719899189470466
+    },
+    "model.layers.0.mlp.up_proj#e5": {
+      "indep": 3.6638960007792543,
+      "direct_nf4": 4.125,
+      "side_info": 2.9785471277078046
+    },
+    "model.layers.0.mlp.up_proj#e6": {
+      "indep": 3.287612623945992,
+      "direct_nf4": 4.125,
+      "side_info": 2.651428221684948
+    },
+    "model.layers.0.mlp.up_proj#e7": {
+      "indep": 3.586475594653669,
+      "direct_nf4": 4.125,
+      "side_info": 2.856560284285793
+    },
+    "model.layers.1.mlp.gate_proj#e0": {
+      "indep": 2.8455848246593147,
+      "direct_nf4": 4.125,
+      "side_info": 2.193743784201096
+    },
+    "model.layers.1.mlp.gate_proj#e1": {
+      "indep": 3.130022836464604,
+      "direct_nf4": 4.125,
+      "side_info": 2.6145890778360936
+    },
+    "model.layers.1.mlp.gate_proj#e2": {
+      "indep": 3.4436296090480973,
+      "direct_nf4": 4.125,
+      "side_info": 2.942963657617785
+    },
+    "model.layers.1.mlp.gate_proj#e3": {
+      "indep": 3.600796050843167,
+      "direct_nf4": 4.125,
+      "side_info": 3.0214263653940168
+    },
+    "model.layers.1.mlp.gate_proj#e4": {
+      "indep": 3.5761215822543377,
+      "direct_nf4": 4.125,
+      "side_info": 2.953256709690976
+    },
+    "model.layers.1.mlp.gate_proj#e5": {
+      "indep": 3.6707293625285327,
+      "direct_nf4": 4.125,
+      "side_info": 2.9811036723094477
+    },
+    "model.layers.1.mlp.gate_proj#e6": {
+      "indep": 3.692112781859345,
+      "direct_nf4": 4.125,
+      "side_info": 3.051584396347968
+    },
+    "model.layers.1.mlp.gate_proj#e7": {
+      "indep": 3.761817830891666,
+      "direct_nf4": 4.125,
+      "side_info": 3.0525665235304187
+    },
+    "model.layers.1.mlp.up_proj#e0": {
+      "indep": 2.3407211502491316,
+      "direct_nf4": 4.125,
+      "side_info": 2.07358329437783
+    },
+    "model.layers.1.mlp.up_proj#e1": {
+      "indep": 2.6722127516751533,
+      "direct_nf4": 4.125,
+      "side_info": 2.215098939733043
+    },
+    "model.layers.1.mlp.up_proj#e2": {
+      "indep": 3.0792890872232235,
+      "direct_nf4": 4.125,
+      "side_info": 2.6652396967222813
+    },
+    "model.layers.1.mlp.up_proj#e3": {
+      "indep": 3.0569253262845666,
+      "direct_nf4": 4.125,
+      "side_info": 2.630674624039216
+    },
+    "model.layers.1.mlp.up_proj#e4": {
+      "indep": 3.342946185504271,
+      "direct_nf4": 4.125,
+      "side_info": 2.778712287645871
+    },
+    "model.layers.1.mlp.up_proj#e5": {
+      "indep": 3.5271725694955567,
+      "direct_nf4": 4.125,
+      "side_info": 2.8814256149126694
+    },
+    "model.layers.1.mlp.up_proj#e6": {
+      "indep": 3.186319715479907,
+      "direct_nf4": 4.125,
+      "side_info": 2.6125175927657143
+    },
+    "model.layers.1.mlp.up_proj#e7": {
+      "indep": 3.0480102853602955,
+      "direct_nf4": 4.125,
+      "side_info": 2.4211201788231103
+    }
+  },
+  "code_rates": {},
+  "avg": {
+    "indep": 3.2483353403679245,
+    "side_info": 2.701107745582178,
+    "direct_nf4": 4.125,
+    "max_rec_err": 4.656612873077393e-10
+  },
+  "wall_seconds": 5.005572080612183,
+  "note": "专家为合成切片；码率=直方图熵近似算术编码；草稿=NF4；验证边信息显著降低码率且无损恢复。"
+}

@@ -1,0 +1,14 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876   (n_params=596M)
+[敏感度估计] 覆盖 6 层, 用时 4.7s
+
+FisherQuant 复现结果
+  配置                 | PPL       | 相对FP32
+  W3 均匀块尺度           | 1539.6110 | 44.643
+  W3 敏感度加权块尺度(a=0.5) | 1473.5753 | 42.728
+  W4 均匀块尺度           | 58.7266   | 1.703 
+  W4 敏感度加权块尺度(a=0.5) | 57.4225   | 1.665 
+
+[done] results.json 已写入

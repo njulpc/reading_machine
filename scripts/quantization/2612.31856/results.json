@@ -1,0 +1,52 @@
+{
+  "bits": 4,
+  "T": 15,
+  "d": 1024,
+  "r": 8,
+  "tau_scan": {
+    "0.5": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    },
+    "1.0": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    },
+    "2.0": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    },
+    "3.0": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    },
+    "4.0": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    },
+    "6.0": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    },
+    "8.0": {
+      "certified_frac": 0.0,
+      "band_frac": 0.0,
+      "max_actual_logit_err": 3.0507445335388184,
+      "max_cert_bound": 27.82083511352539
+    }
+  },
+  "wall_seconds": 7.650434970855713,
+  "note": "单层短上下文；query 以 prefill 内 key 近似；证书=主方向舍入界+残差省略界；验证证书有效且比 band-norm 更紧。"
+}

@@ -1,0 +1,24 @@
+{
+  "fp32_ppl": 34.4875608167521,
+  "layers": {
+    "model.layers.0.self_attn.q_proj": {
+      "in_dim": 1024,
+      "householder_params": 8192,
+      "dense_rotation_params": 1048576,
+      "storage_ratio_dense_over_hh": 128.0
+    },
+    "model.layers.1.self_attn.q_proj": {
+      "in_dim": 1024,
+      "householder_params": 8192,
+      "dense_rotation_params": 1048576,
+      "storage_ratio_dense_over_hh": 128.0
+    }
+  },
+  "note": "K=8 Householder 链, 仅 q_proj 前2层",
+  "configs": {
+    "w4_no_rot": 58.72663033785362,
+    "w4_householder": 57.817189603073636
+  },
+  "wall_seconds": 44.855432748794556,
+  "honest_note": "假量化 CPU 评估中旋转未配对激活变换，PPL 仅作上界趋势参考；正确性是旋转学习降低输出 MSE（见日志）与线性存储优势。"
+}

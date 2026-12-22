@@ -1,0 +1,17 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[KV] shape=(15,1024)
+[量化] INT4 K 相对误差 0.1637
+
+KeyWi 证书认证结果
+  tau | KeyWi 认证比例 | 实际最大|Δlogit| | 证书上界(最大) | band-norm 认证比例
+  0.5 | 0.000      | 3.051        | 27.821   | 0.000         
+  1.0 | 0.000      | 3.051        | 27.821   | 0.000         
+  2.0 | 0.000      | 3.051        | 27.821   | 0.000         
+  3.0 | 0.000      | 3.051        | 27.821   | 0.000         
+  4.0 | 0.000      | 3.051        | 27.821   | 0.000         
+  6.0 | 0.000      | 3.051        | 27.821   | 0.000         
+  8.0 | 0.000      | 3.051        | 27.821   | 0.000         
+
+[done] results.json 已写入

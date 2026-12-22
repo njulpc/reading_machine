@@ -1,0 +1,943 @@
+{
+ "report_date": "2026-12-22",
+ "run_date": "2026-12-23",
+ "generated_at": "2026-12-23 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-20",
+  "R-2": "2026-12-21",
+  "R-1": "2026-12-22"
+ },
+ "dedup_source_branches": 71,
+ "historical_analyzed_ids_count": 1130,
+ "excluded_duplicate_ids": [
+  "2612.31063",
+  "2612.31084",
+  "2612.31103",
+  "2612.31117",
+  "2612.31146"
+ ],
+ "window_relevant_total": 60,
+ "new_papers_count": 55,
+ "new_per_day": {
+  "2026-12-21": 21,
+  "2026-12-19": 17,
+  "2026-12-20": 17
+ },
+ "window_candidates_per_day": {
+  "2026-12-19": 357,
+  "2026-12-20": 353,
+  "2026-12-21": 518,
+  "2026-12-22": 0
+ },
+ "total_papers": 55,
+ "categories": {
+  "quantization": 11,
+  "pruning": 12,
+  "knowledge_distillation": 10,
+  "other": 22
+ },
+ "analysis_levels": {
+  "精读": 11,
+  "基础分析": 44
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 67,
+  "abs_pages_fetched": 2062,
+  "window_candidates_reviewed": 1228,
+  "note_12_22": "R-1=2026-12-22 当日 v1 论文截至运行时未在公告批次中检出（公告批次仅覆盖至 12-22 批次，其 v1 多为 12-19~12-21）；窗口内 352 篇 v1=12-19 为上轮公告批次未覆盖的补漏论文，按规范一并分析。",
+  "dedup_method": "跨日期/分类/关键词按规范化 ID 去重后，与 71 个历史远端分支的 tech_analysis.md ID 集合（1130 个）比对，交集为空"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.33476",
+   "title": "FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 00:52",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 6,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "轨迹 Fisher 敏感度调块尺度，免标签免校准轨迹，3-bit 下 AIME +28.1pp"
+  },
+  {
+   "arxiv_id": "2612.32221",
+   "title": "MirrorQuant: Learnable Householder Rotations for Low-Bit LLM Quantization",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 22:35",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "Householder 短链参数化正交旋转，学习状态 O(d)，prefill 延迟 −29.6%"
+  },
+  {
+   "arxiv_id": "2612.32523",
+   "title": "Evaluating the Resilience of Quantized DNN Models under Microscaling Data Formats",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 03:19",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 8
+   },
+   "one_line": "MXEI 框架：MXFP6/MXINT8 软错误韧性强于 FP16/BF16/FP8，格式影响>规模"
+  },
+  {
+   "arxiv_id": "2612.32942",
+   "title": "Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 14:43",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 4
+   },
+   "one_line": "保相邻帧去噪响应差（切线）而非状态，W4A4 下 FVD −6.6%、时序一致性 +15.5%"
+  },
+  {
+   "arxiv_id": "2612.31600",
+   "title": "Two-Matrix Transformation: Post-Training Quantization for Dual-Valued Networks",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 04:21",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "对偶数网络 PTQ：分支独立量化器是最大单因素（+9.11 Avg-5），attention-only TMT 81.17"
+  },
+  {
+   "arxiv_id": "2612.31837",
+   "title": "Lower Bounds on Layerwise Calibration Error in Post-Training Neural-Network Weight Quantization",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 10:05",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "PTQ 校准误差下界：位宽/辅助参数/校准数据几何三元依赖，可比较近似类表达能力"
+  },
+  {
+   "arxiv_id": "2612.31856",
+   "title": "Loose Bounds Move Bytes: Certifying Quantized KV Cache Reads",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 10:41",
+   "primary_subject": "Cryptography and Security (cs.CR)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "KV 量化读证书：主方向舍入界+残差省略界，认证更多读取、取回更少原始 KV"
+  },
+  {
+   "arxiv_id": "2612.32217",
+   "title": "MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 22:32",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "MoE 专家卸载：量化草稿当边信息传残差，7.82 bits/权重，恢复 4.6× 提速"
+  },
+  {
+   "arxiv_id": "2612.32866",
+   "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 13:15",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "删 FP32 主副本的 4-bit AdamW：log 域量化二阶矩 + BF16 SR 主权重，3.10–3.70 B/p"
+  },
+  {
+   "arxiv_id": "2612.33574",
+   "title": "MxGemmini: Hardware-Software Co-design of Fused Multi-Format Microscaling for Mixed-Precision LLMs",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 03:05",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "融合 PE 支持 25 种 MXFP 格式对，混精能效 2.0–2.7× 均匀 MXFP8，等能量困惑度 −19%"
+  },
+  {
+   "arxiv_id": "2612.34098",
+   "title": "INT4 Is All You Need: A Unified Theory of Computing",
+   "category": "quantization",
+   "analysis_level": "精读",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 14:15",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 7
+   },
+   "one_line": "INT4+位平面切片+定点超累加作通用算术原子：无浮点漂移，跨推理/训练/科学计算"
+  },
+  {
+   "arxiv_id": "2612.32834",
+   "title": "LoopPrune: Evolutionary Module Selection with Iterative Execution for Efficient Large Language Model Compression",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 12:30",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "LoopPrune：把剪枝变成执行路径进化搜索，部分基准压缩模型反超稠密"
+  },
+  {
+   "arxiv_id": "2612.33368",
+   "title": "Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 23:10",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "SCOUT：on-policy 数据 + KL 信任域掩码更新，高稀疏度剪枝推理模型可用"
+  },
+  {
+   "arxiv_id": "2612.33774",
+   "title": "Fast and Accurate 2:4 Pruning with Per-Block Column Permutations",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 08:30",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "每块 64 行独立列置换的 2:4 剪枝，精度逼近非结构化、内核近 cuSPARSELt"
+  },
+  {
+   "arxiv_id": "2612.33895",
+   "title": "GeoPrune: Task-Aware Training-Free Structured Head Pruning for Visual Geometry Transformers",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 11:01",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "GeoPrune：冻结 VGGT 里藏任务专精子网，50% 头免微调位姿 +5.93 点"
+  },
+  {
+   "arxiv_id": "2612.32007",
+   "title": "Progressive Spatial-to-Semantic Visual Token Pruning for Efficient VLM Inference",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 14:32",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Ps²P：answer-loss 梯度打分的两阶段视觉 token 剪枝，88.9% 剪除保 95.8%"
+  },
+  {
+   "arxiv_id": "2612.32705",
+   "title": "PathMambaVLM: Mamba-Driven Token Compression for Whole-Slide Pathology Vision-Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 09:21",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "PathMambaVLM：Mamba 把万级 patch 压定长前缀，TCGA 78.05%、FLOPs 省 4×"
+  },
+  {
+   "arxiv_id": "2612.32775",
+   "title": "Keep What the Answer Needs: Visual Variational Token Compression for Vision-Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 11:03",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 4
+   },
+   "one_line": "VIVA：bits-back 视角答案感知变分压缩，88.9% 压缩保 98% 性能"
+  },
+  {
+   "arxiv_id": "2612.33695",
+   "title": "Encode, Mix, then Read: An Adapted Token-Pruning Strategy for Encoder-Free Omnimodal LLMs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 06:11",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "无编码器全模态剪枝要联合模态顺序与深度分配，半价算力保近稠密精度"
+  },
+  {
+   "arxiv_id": "2612.32566",
+   "title": "Weight-Space Model Pruning",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 04:34",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 3
+   },
+   "one_line": "LLM 智能体逐层闭式编辑剪枝，免梯度免重训，三模态一致优于传统方法"
+  },
+  {
+   "arxiv_id": "2612.34553",
+   "title": "The Relevance Trap: Self-Confirmation Drives Hallucination in Visual Token Pruning",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 19:20",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 9,
+    "reproducibility": 6
+   },
+   "one_line": "相关性剪枝\"自确认\"出幻觉：64 token 时 F1 持平但假阳性翻倍，SHARP 互补上下文救场"
+  },
+  {
+   "arxiv_id": "2612.33950",
+   "title": "BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 11:54",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "BlackHoleMerge：ViT K 范数当免费页面密度信号，近 70% 压缩且 OCR 近无损"
+  },
+  {
+   "arxiv_id": "2612.34850",
+   "title": "Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate VLMs",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 22:10",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "FlashPruner 无注意力图选 token + LoFT on-policy 蒸馏草稿，10% token 换 2× 解码"
+  },
+  {
+   "arxiv_id": "2612.33415",
+   "title": "Theoretical Analysis of On-Policy Distillation: Generalization and Pass@k",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 23:56",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "on-policy 蒸馏理论：Pass@1 与 Pass@k 可被同一 KL 更新此消彼长"
+  },
+  {
+   "arxiv_id": "2612.32418",
+   "title": "Equivalent Geometry Does Not Imply Equivalent Distillation Targets",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 01:19",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 9,
+    "reproducibility": 6
+   },
+   "one_line": "ORBIT-KD：闭式 Procrustes 旋转定蒸馏框架，9 任务 +2.25 分还快 1.7–3.2×"
+  },
+  {
+   "arxiv_id": "2612.33771",
+   "title": "Whether to Distill Across Modalities: An Exact Gain Identity and a Decision Rule",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 08:22",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "跨模态蒸馏精确增益恒等式：六个标量判据决定蒸不蒸、蒸多少"
+  },
+  {
+   "arxiv_id": "2612.34239",
+   "title": "Where Does Capability Go? Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 15:59",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "PFC：能力损失逐步归因（配方/容量/深度），折叠省 22.6% 参数但数学大损"
+  },
+  {
+   "arxiv_id": "2612.32009",
+   "title": "Student Anchoring for Few-Step Distillation of Unified Masked Diffusion Models",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 14:35",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "Student Anchoring：统计估计器锚在学生身上，少步统一蒸馏训练成本降"
+  },
+  {
+   "arxiv_id": "2612.32340",
+   "title": "Knowledge-Guided On-Policy Self Distillation for Medical MLLMs Continual Learning",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 23:57",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "MedKgSD：知识图谱当特权信号 + 熵校准，医学 MLLM 持续学习免奖励免外部教师"
+  },
+  {
+   "arxiv_id": "2612.32062",
+   "title": "Multi-Teacher On-Policy Distillation via Gated Meta-Learning",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 17:05",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "GMOPD：门控元学习化解教师增强悖论，20 教师合成一个不掉能力的学生"
+  },
+  {
+   "arxiv_id": "2612.31820",
+   "title": "Stronger, Yet Not Better: Demystifying Self-Distillation Initialization",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 09:23",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "OPSD 初始化应按下游蒸馏选而非精度：LD-SFT 低散度 token 加权"
+  },
+  {
+   "arxiv_id": "2612.34146",
+   "title": "REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 14:46",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "REPRISE：选择性重放让稀疏+cache 复用扩散学生 5.05× 加速还涨 8.59 分"
+  },
+  {
+   "arxiv_id": "2612.33447",
+   "title": "FPD-KG: LLM-Scored Frontier Posterior Distillation for Efficient Knowledge Graph Question Answering",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 00:20",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "FPD-KG：LLM 打分软标签蒸进小模型，KGQA 免在线大模型"
+  },
+  {
+   "arxiv_id": "2612.33424",
+   "title": "M$^3$MoE: Multi-Level Routing Capacity Allocation for Extremely Sparse Multimodal MoE Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 00:00",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "M3MoE：两级路由预算分配，跳过 91% 视觉专家激活还涨 5.57%"
+  },
+  {
+   "arxiv_id": "2612.31652",
+   "title": "CertK: Distributed Certified Indexing for Sharded Sparse Attention in Long-Context Language Models",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 05:11",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "CertK：下界认证让分片稀疏注意力免全量候选收集，128 GPU 流量降 39.3×"
+  },
+  {
+   "arxiv_id": "2612.32117",
+   "title": "Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 21:06",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "Loop.xpu：投机成本感知搬到移动端 NPU，循环 LM 无损解码最高 2.75×"
+  },
+  {
+   "arxiv_id": "2612.32271",
+   "title": "Lock Settled Tokens: Accelerating Continuous Diffusion Language Models by Decoupling State Evolution from Recomputation",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 23:17",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "LST：连续扩散模型锁定稳定 token 绕过 Transformer，5.26× 吞吐还涨质量"
+  },
+  {
+   "arxiv_id": "2612.32455",
+   "title": "MANTA: Information-Adaptive Context Compression via Matryoshka Tokens and Tolerance-Conditioned Allocation",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 01:54",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "MANTA：压缩率变连续推理期条件，信息密 context 多分 token，域内 +9.3% F1"
+  },
+  {
+   "arxiv_id": "2612.32638",
+   "title": "Construct Before You Repair: Surrogate Contexts for Non-Prefix KV Cache Reuse",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 06:47",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "SurroKV：固定代理上下文离线构建非前缀 KV，+2.1~12.7% 且零线上开销"
+  },
+  {
+   "arxiv_id": "2612.33015",
+   "title": "PRICE: Propagation-Risk-Informed Dynamic Diffusion Caching under Exact Compute Budgets",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 16:30",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "PRICE：局部误差×传播风险作缓存决策信号，三模型 3.5–6.9× 加速且更保真"
+  },
+  {
+   "arxiv_id": "2612.33266",
+   "title": "SSP: Self-Speculative Prefill",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 21:51",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "ACSSP：prefill 也投机，低秩草稿+注意力验证，TTFT 1.34× 且质量反超"
+  },
+  {
+   "arxiv_id": "2612.34279",
+   "title": "LinTree: Hierarchical Tree Compression and Phase-Synchronized Prefixing for Constant-Cost Long-Context Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 16:28",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "LinTree：256-token 前缀让冻结模型成本与长度无关，128K NIAH 不掉点快 15.1×"
+  },
+  {
+   "arxiv_id": "2612.34507",
+   "title": "Exploiting Token-Expert Affinity for Efficient Distributed DLM-MoE Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 18:52",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "DLM-MoE：token-专家亲和度调度，分布式扩散 MoE 提速 1.36×"
+  },
+  {
+   "arxiv_id": "2612.34558",
+   "title": "HoltSeer: Exponential Smoothing for Robust Cache-then-Forecast in Highly Accelerated Diffusion Sampling",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 19:24",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "HoltSeer：Holt 指数平滑预测扩散特征演化，大缓存间隔下保真更好"
+  },
+  {
+   "arxiv_id": "2612.34918",
+   "title": "Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 22:42",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "边缘循环 Transformer：一个共享 KV + 能感投机，能耗 2.0–3.5× 降、精度损失 ≤1.3%"
+  },
+  {
+   "arxiv_id": "2612.31723",
+   "title": "Big Model, Fixed GPUs: Multi-GPU LLM Inference That Fits, Runs Fast, and Stays Accurate",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 06:35",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 6,
+    "reproducibility": 7
+   },
+   "one_line": "大模型固定 GPU 实践指南：大 chunk+TP vLLM 是 15× 单一胜利，Int4 省 9.5% 时间却丢质量"
+  },
+  {
+   "arxiv_id": "2612.31797",
+   "title": "ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 08:43",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "ORAS：等待不如前进，部分 KV 起草+逐层验证，智能体任务完成最高 2.73×"
+  },
+  {
+   "arxiv_id": "2612.32186",
+   "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 22:02",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "ReSink：诊断\"保留状态破 sink\"根因，<0.7% 开销规则修好混合模型 1M token 生成"
+  },
+  {
+   "arxiv_id": "2612.34404",
+   "title": "ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 17:44",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "ZipBack：写回比写穿透省一半主机内存，无损压缩再乘 1.4× 容量"
+  },
+  {
+   "arxiv_id": "2612.33367",
+   "title": "ViFlow-KV: Visual-Flow Guided KV Eviction For Multimodal Reasoning",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 23:09",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "ViFlow-KV：视觉证据\"流\"进文本状态，驱逐跟住这个流，2K 预算持平且 3.74× 吞吐"
+  },
+  {
+   "arxiv_id": "2612.33628",
+   "title": "Cut Where Tokens Conflict, Keep What Will Be Read:Learned First-Stage KV Compression for Sparse Attention",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 04:31",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "第一阶段压缩也要学习：冲突边界+写时打分+定制 merger，8× 下 KL 低 35–71%"
+  },
+  {
+   "arxiv_id": "2612.31482",
+   "title": "Video KV Cache Compression via Coverage-Aware Selection",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-19",
+   "v1_local": "2026-12-19 03:00",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "CASK：注意力输出上界定替换代价做覆盖最大化贪心，视频 KV 压缩 +10.8%"
+  },
+  {
+   "arxiv_id": "2612.32443",
+   "title": "RAPID: Extreme KV Cache Compression At Near-Full Quality from the Context Alone",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 01:45",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "RAPID：二阶误差模型白嫖上下文信息，20× KV 压缩三模型差 1 分内"
+  },
+  {
+   "arxiv_id": "2612.32499",
+   "title": "Spend Bits Where the Renderer Looks: Observability-Guided Rate-Distortion Optimization for Dynamic Gaussian Splatting Compression",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-20",
+   "v1_local": "2026-12-20 02:48",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "ORDO-GS：渲染敏感度定量\"位置金贵外观可狠压\"，结构约减+属性专用压缩"
+  },
+  {
+   "arxiv_id": "2612.34513",
+   "title": "Sensitivity-Guided Knot Allocation for Compact 2D Gaussian Video",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-21",
+   "v1_local": "2026-12-21 18:55",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "敏感度高就多给 knots：2D 高斯视频低存储比下质量-存储权衡占优"
+  }
+ ]
+}

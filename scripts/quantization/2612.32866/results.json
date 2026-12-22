@@ -1,0 +1,15 @@
+{
+  "sr_unbias": -1.1640368065334115e-14,
+  "fp32_final_loss": 0.009220064617693424,
+  "zipsr_final_loss": 0.009040779434144497,
+  "loss_gap": 0.0001792851835489273,
+  "storage_est_b_per_p": {
+    "bf16_master": 2.0,
+    "m_bf16": 1.0,
+    "v_4bit": 0.5,
+    "misc_fp32_frac": 0.1
+  },
+  "storage_total": 3.6,
+  "wall_seconds": 0.6607961654663086,
+  "note": "CPU 小网络仿真；Triton kernel 提速不可复现；SR 无偏性/收敛一致性/存储核算已验证。"
+}

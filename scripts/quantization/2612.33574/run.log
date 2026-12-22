@@ -1,0 +1,13 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+
+MxGemmini 混精分配复现结果
+  配置                    | PPL      | 相对FP32 | 模拟能量(位宽均)
+  均匀 MXFP8(E4M3)        | 37.2323  | 1.080  | 8.0      
+  混精: attn=E4M3 其余=E3M2 | 258.8929 | 7.507  | ~7.0     
+  混精: mlp=E4M3 其余=E3M2  | 511.1022 | 14.820 | ~7.4     
+  均匀 MXFP6(E3M2)        | 333.5095 | 9.670  | 6.0      
+
+[done] results.json 已写入

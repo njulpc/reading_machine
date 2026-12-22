@@ -1,0 +1,33 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+  e2m1 BER=0: PPL=39.9696
+  e2m1 BER=0.0001: PPL=39.8971
+  e2m1 BER=0.001: PPL=40.0423
+  e2m1 BER=0.01: PPL=39.4895
+  e3m2 BER=0: PPL=34.4833
+  e3m2 BER=0.0001: PPL=34.4960
+  e3m2 BER=0.001: PPL=34.4810
+  e3m2 BER=0.01: PPL=34.4418
+  e4m3 BER=0: PPL=34.4399
+  e4m3 BER=0.0001: PPL=34.4530
+  e4m3 BER=0.001: PPL=34.4422
+  e4m3 BER=0.01: PPL=34.4271
+
+MXEI 复现结果（单层注入趋势）
+  格式   | BER    | PPL     | 相对FP32
+  e2m1 | 0      | 39.9696 | 1.159 
+  e2m1 | 0.0001 | 39.8971 | 1.157 
+  e2m1 | 0.001  | 40.0423 | 1.161 
+  e2m1 | 0.01   | 39.4895 | 1.145 
+  e3m2 | 0      | 34.4833 | 1.000 
+  e3m2 | 0.0001 | 34.4960 | 1.000 
+  e3m2 | 0.001  | 34.4810 | 1.000 
+  e3m2 | 0.01   | 34.4418 | 0.999 
+  e4m3 | 0      | 34.4399 | 0.999 
+  e4m3 | 0.0001 | 34.4530 | 0.999 
+  e4m3 | 0.001  | 34.4422 | 0.999 
+  e4m3 | 0.01   | 34.4271 | 0.998 
+
+[done] results.json 已写入

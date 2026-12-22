@@ -1,0 +1,17 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[位平面切片] 6 片重建最大误差 = 4.7684e-07（理论界=末片步长 9.5e-07）
+[超累加顺序无关] 差 = 0.000e+00（应精确为 0）
+[浮点直接和 vs 定点超累加] 差 = 0.000e+00
+
+INT4 统一算术复现结果
+  项目                          | 数值        
+  位平面重建最大误差                   | 4.7684e-07
+  超累加顺序无关性(差)                 | 0.000e+00 
+  浮点直接和 vs 定点超累加(差)           | 0.000e+00 
+  位平面整数matmul vs INT4浮点matmul | 0.00000   
+  位平面路径 vs FP32原始(=INT4量化误差)  | 0.16469   
+  INT4量化本身相对误差                | 0.16469   
+
+[done] results.json 已写入

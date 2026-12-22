@@ -1,0 +1,33 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[目标层] ['model.layers.0.mlp.down_proj', 'model.layers.1.mlp.down_proj', 'model.layers.2.mlp.down_proj']
+  bit=2: 0.49107
+  bit=3: 0.19253
+  bit=4: 0.08511
+  bit=8: 0.00564
+
+位宽标度律
+  位宽 | 组128 平均相对误差
+  2  | 0.49107    
+  3  | 0.19253    
+  4  | 0.08511    
+  8  | 0.00564    
+
+组大小（辅助参数）标度律
+  组大小         | W3 平均相对误差
+  per-channel | 0.27427  
+  32          | 0.15278  
+  64          | 0.17104  
+  128         | 0.19253  
+
+低秩校正标度律
+  低秩 rank | W3 校正后平均相对误差
+  0(无校正)  | 0.19253     
+  4       | 0.16031     
+  16      | 0.14079     
+  64      | 0.09500     
+
+[校准几何敏感性] 三子集误差波动 = 0.00184 (min=0.19075, max=0.19259)
+
+[done] results.json 已写入

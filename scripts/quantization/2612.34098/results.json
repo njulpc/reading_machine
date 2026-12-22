@@ -1,0 +1,12 @@
+{
+  "n_planes": 6,
+  "bitplane_recon_err": 4.76837158203125e-07,
+  "superaccum_order_diff": 0.0,
+  "fp_vs_superaccum": 0.0,
+  "bp_intmatmul_vs_int4_fp": 1.8863080098562972e-07,
+  "bp_vs_fp32": 0.16469073767727674,
+  "int4_quant_err": 0.16469073851431318,
+  "target_layer": "model.layers.0.self_attn.q_proj",
+  "wall_seconds": 4.273855924606323,
+  "note": "CPU 单元级验证；整数码行量化；位平面激活切片；论文全集 claim 超出本机能力，仅验证算术构件正确性。"
+}
