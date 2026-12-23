@@ -1,0 +1,20 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[数据] 合成聚类 torch.Size([400, 256]) + 词嵌入 torch.Size([1000, 256])
+[参照] 原始向量簇分配一致率 = 1.0000
+  2B: RK RMSE=0.0337 NN=0.173 语义=0.952 | PQ RMSE=0.0330 NN=0.103 语义=0.962
+  4B: RK RMSE=0.0183 NN=0.170 语义=0.985 | PQ RMSE=0.0316 NN=0.057 语义=0.980
+  8B: RK RMSE=0.0054 NN=0.037 语义=1.000 | PQ RMSE=0.0284 NN=0.157 语义=0.995
+  16B: RK RMSE=0.0000 NN=1.000 语义=1.000 | PQ RMSE=0.0237 NN=0.253 语义=1.000
+
+残差 k-means vs PQ 极端压缩 小规模复现
+  2B 残差k-means  | RMSE 0.0337 NN 0.173 语义 0.952 | 1 码本×256  
+  2B PQ         | RMSE 0.0330 NN 0.103 语义 0.962 | 2 子码本×256 
+  4B 残差k-means  | RMSE 0.0183 NN 0.170 语义 0.985 | 2 码本×256  
+  4B PQ         | RMSE 0.0316 NN 0.057 语义 0.980 | 4 子码本×256 
+  8B 残差k-means  | RMSE 0.0054 NN 0.037 语义 1.000 | 4 码本×256  
+  8B PQ         | RMSE 0.0284 NN 0.157 语义 0.995 | 8 子码本×256 
+  16B 残差k-means | RMSE 0.0000 NN 1.000 语义 1.000 | 8 码本×256  
+  16B PQ        | RMSE 0.0237 NN 0.253 语义 1.000 | 16 子码本×256
+[done] results.json 已写入

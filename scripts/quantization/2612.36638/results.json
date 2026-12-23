@@ -1,0 +1,17 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "toy_meta": {
+  "hyper_final_loss": 1.3059120178222656,
+  "static_final_loss": 1.3107134103775024,
+  "iters": 200
+ },
+ "qwen": {
+  "fp32_ppl": 34.4875608167521,
+  "hyper_policy_ppl": 3929174.5027791145,
+  "static_ppl": 2009767.2293350887,
+  "hyper_rel_err": 0.4868188467291219,
+  "static_rel_err": 0.5571354277140852
+ },
+ "limit": "B 部分迁移策略形式而非训练权重；统计用权重代理（未跑激活钩子）",
+ "elapsed_sec": 6.73793888092041
+}

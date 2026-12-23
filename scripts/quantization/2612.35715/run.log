@@ -1,0 +1,13 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+[敏感度] 前 12 层校准损失增量范围 0.0000 ~ 0.0233（基线 loss=3.0922）
+
+HAMP Hessian 感知自动混合精度 小规模复现
+  FP32 基准               | 34.488      | -  
+  HAMP 贪心混合精度(平均8.0bit) | 34.431      | 12层
+  HAMP 贪心混合精度(平均2.0bit) | 1758615.633 | 12层
+  均匀 4-bit              | 36.227      | 12层
+  均匀 2-bit              | 1758615.633 | 12层
+[done] results.json 已写入

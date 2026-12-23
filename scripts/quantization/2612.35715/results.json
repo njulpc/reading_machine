@@ -1,0 +1,61 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "fp32_ppl": 34.4875608167521,
+ "base_calib_loss": 3.092160701751709,
+ "hamp_avg8.0": {
+  "ppl": 34.430947405230064,
+  "bits": {
+   "model.layers.0.self_attn.q_proj": 8,
+   "model.layers.0.self_attn.k_proj": 8,
+   "model.layers.0.self_attn.v_proj": 8,
+   "model.layers.0.self_attn.o_proj": 8,
+   "model.layers.0.mlp.gate_proj": 8,
+   "model.layers.0.mlp.up_proj": 8,
+   "model.layers.0.mlp.down_proj": 8,
+   "model.layers.1.self_attn.q_proj": 8,
+   "model.layers.1.self_attn.k_proj": 8,
+   "model.layers.1.self_attn.v_proj": 8,
+   "model.layers.1.self_attn.o_proj": 8,
+   "model.layers.1.mlp.gate_proj": 8
+  }
+ },
+ "hamp_avg2.0": {
+  "ppl": 1758615.632686942,
+  "bits": {
+   "model.layers.0.self_attn.q_proj": 2,
+   "model.layers.0.self_attn.k_proj": 2,
+   "model.layers.0.self_attn.v_proj": 2,
+   "model.layers.0.self_attn.o_proj": 2,
+   "model.layers.0.mlp.gate_proj": 2,
+   "model.layers.0.mlp.up_proj": 2,
+   "model.layers.0.mlp.down_proj": 2,
+   "model.layers.1.self_attn.q_proj": 2,
+   "model.layers.1.self_attn.k_proj": 2,
+   "model.layers.1.self_attn.v_proj": 2,
+   "model.layers.1.self_attn.o_proj": 2,
+   "model.layers.1.mlp.gate_proj": 2
+  }
+ },
+ "uniform4": {
+  "ppl": 36.22740301261291
+ },
+ "uniform2": {
+  "ppl": 1758615.632686942
+ },
+ "sensitivities": {
+  "model.layers.0.self_attn.q_proj": 0.0,
+  "model.layers.0.self_attn.k_proj": 0.010936,
+  "model.layers.0.self_attn.v_proj": 0.0,
+  "model.layers.0.self_attn.o_proj": 0.0,
+  "model.layers.0.mlp.gate_proj": 0.0,
+  "model.layers.0.mlp.up_proj": 0.009021,
+  "model.layers.0.mlp.down_proj": 0.0,
+  "model.layers.1.self_attn.q_proj": 0.00254,
+  "model.layers.1.self_attn.k_proj": 0.00242,
+  "model.layers.1.self_attn.v_proj": 0.00766,
+  "model.layers.1.self_attn.o_proj": 0.006885,
+  "model.layers.1.mlp.gate_proj": 0.023271
+ },
+ "limit": "敏感度为标量近似；QAT 以 PTQ 评估代替；层数限 12",
+ "elapsed_sec": 15.037301063537598
+}

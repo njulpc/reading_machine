@@ -1,0 +1,15 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+[信号] 单层范围 0.0109~0.9088; 深度范围 3.52e-06~3.55e+05
+  uniform3: PPL=37.698
+  greedy_single: PPL=60.984
+  greedy_depth: PPL=66.471
+
+DepthQuant 深度误差传播位分配 小规模复现
+  FP32 基准              | 34.488 | -  
+  平均3bit uniform3      | 37.698 | 10层
+  平均3bit greedy_single | 60.984 | 10层
+  平均3bit greedy_depth  | 66.471 | 10层
+[done] results.json 已写入

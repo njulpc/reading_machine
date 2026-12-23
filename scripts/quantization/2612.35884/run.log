@@ -1,0 +1,12 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32] PPL=34.4876, 校准 loss=3.0922
+[层隔离] 损伤 Top3: [('mlp', 0.0278), ('self_attn', 0.0166), ('mlp', 0.0126)]
+
+VLA 层隔离+条件恢复协议（LLM 迁移）小规模复现
+  FP32 基准                | 3.0922 (calib)     | PPL 34.488 
+  全部 12 层 W4 per-channel | 3.1802 (Δ=+0.0880) | PPL 33.970 
+  保护隔离Top1层 mlp          | 3.1422 (Δ=+0.0500) | 恢复 43.2% 损伤
+  保护隔离Top末层 mlp          | 3.1842 (Δ=+0.0921) | 恢复 -4.6% 损伤
+[done] results.json 已写入

@@ -1,0 +1,14 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+[全域预言机] 共测量 24 个策略, 最优 = W8/KV1.0/keep1.0 PPL=35.441
+[ACO 式方向搜索] 评估 7 个策略, 选中 = W8/KV1.0/keep1.0 PPL=35.441
+[随机搜索 同预算=6] 评估 5 个策略, 最优 = W8/KV0.5/keep1.0 PPL=35.441
+
+ACO 联合压缩策略搜索 小规模复现
+  FP32 基准   | 34.488 | -     
+  全域网格(预言机) | 35.441 | 24 次测量
+  ACO 方向搜索  | 35.441 | 7 次测量 
+  随机搜索(同预算) | 35.441 | 5 次测量 
+[done] results.json 已写入

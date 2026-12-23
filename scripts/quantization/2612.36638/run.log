@@ -1,0 +1,12 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+== A. 玩具任务双层元优化 ==
+  元训练 200 iters: 末轮量化损失 超网络=1.3059 vs 静态阈值=1.3107
+== B. Qwen3-0.6B 三值策略迁移 ==
+
+超网络层专属三值阈值 小规模复现
+  FP32 基准        | 34.488      | -            
+  三值 超网络策略(前8层)  | 3929174.503 | 层均相对误差 0.4868
+  三值 静态全局阈值(前8层) | 2009767.229 | 层均相对误差 0.5571
+[done] results.json 已写入

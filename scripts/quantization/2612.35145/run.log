@@ -1,0 +1,20 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+  W4 rtn: PPL=35.026
+  W4 csr+gpr: PPL=33.697
+  W4 gpr_only: PPL=33.697
+  W3 rtn: PPL=37.368
+  W3 csr+gpr: PPL=36.003
+  W3 gpr_only: PPL=36.003
+
+PTQ4SAM3D 思想迁移（CSR+GPR）小规模复现
+  FP32 基准        | 34.488 | -  
+  W4 朴素RTN       | 35.026 | 前6层
+  W4 GPR特征对比度加权  | 33.697 | 前6层
+  W4 CSR均衡+GPR加权 | 33.697 | 前6层
+  W3 朴素RTN       | 37.368 | 前6层
+  W3 GPR特征对比度加权  | 36.003 | 前6层
+  W3 CSR均衡+GPR加权 | 36.003 | 前6层
+[done] results.json 已写入

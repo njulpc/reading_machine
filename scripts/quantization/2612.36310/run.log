@@ -1,0 +1,18 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+[诊断] 逐层精度扫描（选择 vs 质量分离）
+  W8: top-1 一致率 0.9972, top-5 重叠 0.9998
+  W4: top-1 一致率 0.9627, top-5 重叠 0.9805
+  W2: top-1 一致率 0.8221, top-5 重叠 0.8495
+  uniform: PPL=37.698, top-1=0.8201
+  regret: PPL=38.302, top-1=0.8069
+  mse: PPL=46.354, top-1=0.7556
+
+选择后悔目标 小规模复现
+  FP32 基准        | 34.488 | top-1 一致率 1.000（参考）
+  平均3bit uniform | 37.698 | top-1 一致率 0.8201   
+  平均3bit regret  | 38.302 | top-1 一致率 0.8069   
+  平均3bit mse     | 46.354 | top-1 一致率 0.7556   
+[done] results.json 已写入

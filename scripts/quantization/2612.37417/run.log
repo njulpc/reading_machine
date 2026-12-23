@@ -1,0 +1,26 @@
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[FP32 基准] PPL = 34.4876
+[校准] 采集 6 层 Hessian
+  W3 rtn: PPL=38.906 层均相对误差=0.21862
+  W3 gptq_static: PPL=36.417 层均相对误差=0.22455
+  W3 gptq_2ptc: PPL=36.515 层均相对误差=0.22434
+  [机制核验] W3 轨迹平均相对偏移 = 0.22455
+
+2PTC 两遍轨迹校准 小规模复现（W3，前 6 层）
+  FP32 基准            | 34.488 | -           
+  W3 RTN+静态码本        | 38.906 | 层均误差 0.21862
+  W3 GPTQ+静态码本(失配)   | 36.417 | 层均误差 0.22455
+  W3 GPTQ+轨迹码本(2PTC) | 36.515 | 层均误差 0.22434
+  W2 rtn: PPL=149.542 层均相对误差=0.54650
+  W2 gptq_static: PPL=195.137 层均相对误差=0.55942
+  W2 gptq_2ptc: PPL=195.137 层均相对误差=0.55942
+  [机制核验] W2 轨迹平均相对偏移 = 0.55942
+
+2PTC 两遍轨迹校准 小规模复现（W2，前 6 层）
+  FP32 基准            | 34.488  | -           
+  W2 RTN+静态码本        | 149.542 | 层均误差 0.54650
+  W2 GPTQ+静态码本(失配)   | 195.137 | 层均误差 0.55942
+  W2 GPTQ+轨迹码本(2PTC) | 195.137 | 层均误差 0.55942
+[done] results.json 已写入

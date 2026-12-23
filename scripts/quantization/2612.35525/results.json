@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "fp32_ppl": 34.4875608167521,
+ "sens_max_min_ratio": 1.2990354299545288,
+ "no_comp_rel_err": 1.0,
+ "uniform_lowrank_rel_err": 0.5168304443359375,
+ "sens_weighted_lowrank_rel_err": 0.5169795155525208,
+ "layer": 2,
+ "rank": 8,
+ "limit": "单层、V 通道敏感度近似、加权误差矩阵替代完整轨迹校准",
+ "elapsed_sec": 6.113393068313599
+}

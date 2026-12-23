@@ -1,0 +1,31 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "fp32_ppl": 34.4875608167521,
+ "base_calib_loss": 3.092160701751709,
+ "isolation_deltas": {
+  "model.layers.0.self_attn.q_proj": 0.007838288942972671,
+  "model.layers.0.self_attn.k_proj": -0.001808007558186997,
+  "model.layers.0.self_attn.v_proj": 0.010585745175679673,
+  "model.layers.0.self_attn.o_proj": 0.0068856080373129736,
+  "model.layers.0.mlp.gate_proj": -0.0069275697072348486,
+  "model.layers.0.mlp.up_proj": 0.027844826380411636,
+  "model.layers.0.mlp.down_proj": 0.012591044108072769,
+  "model.layers.1.self_attn.q_proj": 0.0016622543334960938,
+  "model.layers.1.self_attn.k_proj": 0.00322115421295166,
+  "model.layers.1.self_attn.v_proj": -0.003978292147318374,
+  "model.layers.1.self_attn.o_proj": 0.016597668329874526,
+  "model.layers.1.mlp.gate_proj": -0.018283923467000474
+ },
+ "all_w4_calib_loss": 3.18019171555837,
+ "all_w4_ppl": 33.969561383429074,
+ "protect_top1": {
+  "layer": "model.layers.0.mlp.up_proj",
+  "calib_loss": 3.142159183820089
+ },
+ "protect_last": {
+  "layer": "model.layers.1.mlp.gate_proj",
+  "calib_loss": 3.184213121732076
+ },
+ "limit": "LLM 文本损失替代闭环成功率；固定校准集替代配对 episode",
+ "elapsed_sec": 13.251214027404785
+}

@@ -1,0 +1,68 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "fp32_ppl": 34.4875608167521,
+ "diag": {
+  "8": {
+   "top1_agree": 0.9972222228844959,
+   "top5_overlap": 0.9997619047619046
+  },
+  "4": {
+   "top1_agree": 0.9627136756976447,
+   "top5_overlap": 0.9804761904761904
+  },
+  "2": {
+   "top1_agree": 0.8220604429642361,
+   "top5_overlap": 0.8495238095238091
+  }
+ },
+ "uniform": {
+  "ppl": 37.69756868579878,
+  "top1_agree": 0.8201465209325155,
+  "bits": {
+   "model.layers.0.self_attn.q_proj": 3,
+   "model.layers.0.self_attn.k_proj": 3,
+   "model.layers.0.self_attn.v_proj": 3,
+   "model.layers.0.self_attn.o_proj": 3,
+   "model.layers.0.mlp.gate_proj": 3,
+   "model.layers.0.mlp.up_proj": 3,
+   "model.layers.0.mlp.down_proj": 3,
+   "model.layers.1.self_attn.q_proj": 3,
+   "model.layers.1.self_attn.k_proj": 3,
+   "model.layers.1.self_attn.v_proj": 3
+  }
+ },
+ "regret": {
+  "ppl": 38.301600476278246,
+  "top1_agree": 0.8068986634413401,
+  "bits": {
+   "model.layers.0.self_attn.q_proj": 2,
+   "model.layers.0.self_attn.k_proj": 3,
+   "model.layers.0.self_attn.v_proj": 8,
+   "model.layers.0.self_attn.o_proj": 3,
+   "model.layers.0.mlp.gate_proj": 4,
+   "model.layers.0.mlp.up_proj": 3,
+   "model.layers.0.mlp.down_proj": 3,
+   "model.layers.1.self_attn.q_proj": 2,
+   "model.layers.1.self_attn.k_proj": 2,
+   "model.layers.1.self_attn.v_proj": 3
+  }
+ },
+ "mse": {
+  "ppl": 46.35433893225386,
+  "top1_agree": 0.7555860877037048,
+  "bits": {
+   "model.layers.0.self_attn.q_proj": 2,
+   "model.layers.0.self_attn.k_proj": 2,
+   "model.layers.0.self_attn.v_proj": 8,
+   "model.layers.0.self_attn.o_proj": 8,
+   "model.layers.0.mlp.gate_proj": 4,
+   "model.layers.0.mlp.up_proj": 3,
+   "model.layers.0.mlp.down_proj": 3,
+   "model.layers.1.self_attn.q_proj": 2,
+   "model.layers.1.self_attn.k_proj": 2,
+   "model.layers.1.self_attn.v_proj": 2
+  }
+ },
+ "limit": "LLM top-1 选择类比 SAM2 选择头；位宽联合学习→敏感度贪心",
+ "elapsed_sec": 27.438289165496826
+}

@@ -1,0 +1,48 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.36110,Agentic Optimization for Hardware-Aware Large Language Model Compression,quantization,精读,2026-12-22,quantization;model compression;compress;token;sparse;attention;low-rank
+2612.36638,Learning Layer-Specific Ternary Thresholds via Hypernetwork Meta-Optimization,quantization,精读,2026-12-22,quantization;quantize;compress;sparsity;ternary;memory;hypernetwork
+2612.35715,HAMP: Hessian Aware Automatic Mixed Precision QAT for Resource Constrained AI Systems,quantization,精读,2026-12-22,quantization;model compression;compress;mixed precision;binary;Hessian;calibration
+2612.35525,TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models,quantization,精读,2026-12-22,quantization;quantize;KV cache;attention;cache;memory;world model;rollout;low-rank;calibration
+2612.37417,Two-pass Trajectory Calibration for Post-training Quantization,quantization,精读,2026-12-23,quantization;GPTQ;LDLQ;round;memory;codebook;calibration
+2612.35145,PTQ4SAM3D: Post-Training Quantization for 3Dfying Anything Model,quantization,精读,2026-12-22,quantization
+2612.36316,AquaPIC: Boosting On-device LLM Quantization via Prefetching Input-wise Compensation,quantization,精读,2026-12-22,quantization;memory;low-rank
+2612.36908,DepthQuant: Depth Error Propagation for Mixed-Precision Bit Allocation,quantization,精读,2026-12-22,quantization
+2612.36310,Where Precision Matters: Selection-Regret Learning for Quantized SAM 2,quantization,精读,2026-12-22,quantization;quantize;teacher;round;mask
+2612.35884,Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial,quantization,精读,2026-12-22,quantization;low-bit;round;memory
+2612.33490,Vision at the Edge of Compression,quantization,精读,2026-12-21,quantization;quantize;compress;round;embedding;k-means;codebook
+2612.36580,OmniZPD: Token Compression via Policy Optimization and Self-Distillation for Omni-Modal Reasoning,pruning,基础分析,2026-12-22,pruning;compress;distill;token;sparse;visual token
+2612.37744,Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE,pruning,基础分析,2026-12-23,pruning;distill;teacher;token;MoE;memory
+2612.35343,ADP: Activation-Driven Neuron Pruning,pruning,基础分析,2026-12-22,pruning;compress;sparsity
+2612.35161,On Validation-Guided Control of Activation-Aware Iterative Unstructured Pruning: An Empirical Study,pruning,基础分析,2026-12-22,pruning;sparsity;mask
+2612.37219,InfoGainVLA: Maximizing Visual Information Gain through Action Guided Multi-View Sparsification,pruning,基础分析,2026-12-22,pruning;teacher;token;round;attention;visual token
+2612.36953,FuturePS: Source-Level Causal Patch Sampler for Efficient Active Video Perception,pruning,基础分析,2026-12-22,pruning;token;sparse;memory
+2612.35508,What Matters in Query-Agnostic Visual Token Compression,pruning,基础分析,2026-12-22,pruning;compress;token;attention;cache;visual token
+2612.35462,Where to Look: Gradient-Guided Visual Token Allocation in Vision-Language Models,pruning,基础分析,2026-12-22,pruning;token;attention;visual token
+2612.33969,Let Tokens Compete Across Frames: Event-Structured Visual Memory Compression for VLN,pruning,基础分析,2026-12-21,pruning;compress;token;sparse;attention;memory;visual token
+2612.35162,What Dice Misses: Small-Lesion Loss in Compressed Whole-Body PET/CT Segmentation,pruning,基础分析,2026-12-22,pruning;compress;knowledge distillation;distill;teacher;student;memory
+2612.36722,CS-OPD: On-Policy Distillation with Calibrated Set Supervision,knowledge_distillation,基础分析,2026-12-21,knowledge_distillation;distill;teacher;student;token;on-policy
+2612.37194,HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent,knowledge_distillation,基础分析,2026-12-22,knowledge_distillation;distill;teacher;student;token;LoRA;on-policy
+2612.33946,WorldOPD: On-Policy Distillation for Agents in Teacher-Simulated Worlds,knowledge_distillation,基础分析,2026-12-21,knowledge_distillation;distill;teacher;student;token;on-policy
+2612.35151,Contrastive Self-Distillation from User Feedback,knowledge_distillation,基础分析,2026-12-22,knowledge_distillation;distill;token
+2612.34439,SelfSCRIBE: Self-Distillation Policy Optimization from Verified Teacher Rollouts,knowledge_distillation,基础分析,2026-12-21,knowledge_distillation;distill;teacher;student;token;rollout
+2612.36522,Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation,knowledge_distillation,基础分析,2026-12-22,knowledge_distillation;distill;teacher;student;attention;mask;on-policy;rollout
+2612.35009,Analyzing and Stabilizing Classifier Score Distillation for Text-to-Image Synthesis,knowledge_distillation,基础分析,2026-12-21,knowledge_distillation;compress;distill;teacher;student
+2612.36228,STA: Stage-Turn-Anchor Scheduling for Knowledge Distillation in Multi-Turn Domain-Specific Dialogue,knowledge_distillation,基础分析,2026-12-22,knowledge_distillation;knowledge distillation;distill;teacher;student
+2612.36074,BridgeChain: Online Bridge-Evidence Recovery for Constant-Budget KV Cache Compression,other,基础分析,2026-12-22,other;compress;KV cache;token;attention;cache;memory
+2612.35756,DemandKV: Learned Sparse Attention with Tiered KV Caching for LLM Serving,other,基础分析,2026-12-22,other;token;sparse;round;MoE;attention;cache;routing
+2612.35527,StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache,other,基础分析,2026-12-22,other;KV cache;token;cache;memory
+2612.34721,FolioKV: State-Complete Prefix Reuse for Disaggregated Sparse-Attention Serving,other,基础分析,2026-12-21,other;token;sparse;attention
+2612.34363,Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents,other,基础分析,2026-12-21,other;KV cache;token;cache;memory
+2612.37542,GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing,other,基础分析,2026-12-23,other;token;sparse;attention;cache
+2612.35758,Just-in-Time Speculative Decoding,other,基础分析,2026-12-22,other;speculative decoding
+2612.37709,FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding,other,基础分析,2026-12-23,other;token;round;LoRA;speculative decoding
+2612.33910,Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B,other,基础分析,2026-12-21,other;token;round;LoRA;attention;mask;speculative decoding;low-rank
+2612.36890,RAPID: Relaxed Acceptance for KL-Bounded Speculative Decoding with Target-Trajectory Distillation in Text-to-Speech,other,基础分析,2026-12-22,other;distill;token;speculative decoding
+2612.33740,SPADE: Sparse Attention for Video Diffusion Transformers Without the Knee,other,基础分析,2026-12-21,other;sparsity;sparse;attention
+2612.36450,SFFS: Sparse FlashAttention with FP8 Softmax,other,基础分析,2026-12-22,other;token;sparse;FP8;attention
+2612.37363,Info-Store: Multimodal Information Stores for Long Context Compression,other,基础分析,2026-12-23,other;compress;distill;memory
+2612.34056,Super-Mem: A Structure-Preserving Agent Memory Framework for Long-Term Large Language Model Agents,other,基础分析,2026-12-21,other;compress;memory
+2612.34425,Reinforcing Memory-Based Search Agents via Retained-State Credit Assignment,other,基础分析,2026-12-21,other;compress;memory
+2612.37426,Beyond the Smoothness-Recall Paradox: Dual-Regime Composable NTK Memory for Long-Context Transformers,other,基础分析,2026-12-23,other;compress;token;sparse;embedding;attention;cache;memory;routing;NTK
+2612.33815,Progressive 4D Gaussian Splatting for Dynamic Scene Rendering,other,基础分析,2026-12-21,other;compress;distill
+2612.37607,AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference,other,基础分析,2026-12-23,other;token;attention;cache;memory

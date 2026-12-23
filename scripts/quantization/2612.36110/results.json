@@ -1,0 +1,22 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "device": "cpu",
+ "fp32_ppl": 34.4875608167521,
+ "oracle": {
+  "n_measured": 24,
+  "best": "W8/KV1.0/keep1.0",
+  "best_ppl": 35.44056246637924
+ },
+ "aco": {
+  "n_measured": 7,
+  "selected": "W8/KV1.0/keep1.0",
+  "ppl": 35.44056246637924
+ },
+ "random": {
+  "n_measured": 5,
+  "best": "W8/KV0.5/keep1.0",
+  "ppl": 35.44056246637924
+ },
+ "note": "方向式搜索以远少于全域的测量次数逼近最优；KV 低秩/稀疏为 hook 近似",
+ "elapsed_sec": 50.458327770233154
+}
