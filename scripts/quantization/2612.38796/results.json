@@ -1,0 +1,16 @@
+{
+ "model": "Qwen3-0.6B",
+ "layers": 28,
+ "kl_full_fp8": 3.936982155127945e-07,
+ "kl_keepl0": 3.8981037109701565e-07,
+ "kl_last_layer": 3.639392945617578e-07,
+ "kl_centered": 2.7580730612737e-07,
+ "top1_full_fp8": 0.875,
+ "top1_keepl0": 0.875,
+ "dir_layer0": {
+  "mu_energy_share": 0.06691511552830041,
+  "err_energy_parallel": 0.033465701214523684,
+  "err_energy_perp": 0.7292329174471004,
+  "rel_err": 0.07012664779709724
+ }
+}

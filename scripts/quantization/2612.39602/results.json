@@ -1,0 +1,18 @@
+{
+ "lr": 5e-05,
+ "steps": 16,
+ "ppl_before": 34.4875608167521,
+ "task_acc_before": 0.5,
+ "fp32": {
+  "weight_change_ratio": 0.840734,
+  "ppl_after": 151.3931,
+  "ppl_drift": 116.9055,
+  "task_acc_after": 1.0
+ },
+ "bf16": {
+  "weight_change_ratio": 0.418127,
+  "ppl_after": 69.2073,
+  "ppl_drift": 34.7197,
+  "task_acc_after": 1.0
+ }
+}

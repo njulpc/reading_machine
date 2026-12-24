@@ -1,0 +1,17 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[setup] 任务: 12 训练 QA / 4 留出 QA, lr=5e-05, steps=16
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[before] ppl=34.488  task_acc=50%
+[arm] storage=fp32
+    step 4/16 loss=1.8227 (26s)
+    step 8/16 loss=1.3980 (50s)
+    step 12/16 loss=1.7715 (70s)
+    step 16/16 loss=1.2574 (95s)
+  -> 权重变化比例 84.07%  ppl 34.488->151.393 (漂移 +116.906)  任务准确率 50%->100%
+[arm] storage=bf16
+    step 4/16 loss=1.7850 (33s)
+    step 8/16 loss=1.3886 (69s)
+    step 12/16 loss=1.0827 (104s)
+    step 16/16 loss=0.5437 (147s)
+  -> 权重变化比例 41.81%  ppl 34.488->69.207 (漂移 +34.720)  任务准确率 50%->100%
+[done] 272s

@@ -1,0 +1,8 @@
+[setup] Qwen3-0.6B 加载完成 8.6s
+[eval] FP16(实际 fp32 计算) 困惑度: 34.4876
+[ACI] 完成 197 层活跃通道识别 (rho=0.05, r_S=0.98)
+[W4A4] baseline=2809393.1587  TRPQuant=1277158.9723  相对下降 54.54%  分组占比 dense/inter/sparse = 97.4/1.9/0.7%
+[W4A8] baseline=85.3981  TRPQuant=87.8791  相对下降 -2.91%  分组占比 dense/inter/sparse = 89.6/5.7/4.7%
+[W3A3] baseline=9414334.7538  TRPQuant=32497834.0023  相对下降 -245.20%  分组占比 dense/inter/sparse = 99.1/0.6/0.3%
+W4A4 逐层输出 NMSE（基线 vs TRPQuant 路由）
+[done] 72.1s -> /Volumes/mac_data/workspace/kimi_论文/worktrees/arxiv-2026-12-25/scripts/quantization/2612.38659/results.json

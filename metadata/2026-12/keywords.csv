@@ -1,0 +1,24 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.38659,TRPQuant: Token Rearrangement and Channel Pruning for Quantizing Large Vision-Language Models,quantization,精读,2026-12-23,quantization;low-bit;pruning;token;sparse;memory
+2612.38796,Locating the Errors That Matter in a Quantized KV Cache,quantization,精读,2026-12-23,quantization;quantize;KV cache;token;FP8;round;attention;cache
+2612.39602,"Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning",quantization,精读,2026-12-24,quantization;distill;round;low-rank
+2612.38260,Threshold Kernels: How Discrete Jumps Govern Dense Low-Bit Training,quantization,精读,2026-12-23,quantization;low-bit;binary;round;straight-through;threshold;cross-entropy
+2612.39014,Tapering Neural Networks with Temporally Aggregated First-Order Importance,pruning,基础分析,2026-12-23,pruning;compress
+2612.38845,"SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",pruning,基础分析,2026-12-23,pruning;sparsity;token;sparse;INT8;embedding;attention;memory;calibration
+2612.38488,CONTRA-KD: Continuous Trajectory Alignment for Knowledge Distillation,knowledge_distillation,基础分析,2026-12-23,knowledge_distillation;compress;knowledge distillation;distill;teacher;student
+2612.38695,CacheFlow: Unifying Step Distillation and Feature Caching for Few-Step Generation,knowledge_distillation,基础分析,2026-12-23,knowledge_distillation;distill;teacher;student;sparse;cache
+2612.38596,KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration,other,基础分析,2026-12-23,other;quantize;distill;KV cache;token;sparse;attention;cache;routing
+2612.38937,Beyond Fixed Budgets: Efficient KV Cache Eviction via Adaptive Top-p (ATP),other,基础分析,2026-12-23,other;KV cache;token;attention;cache;memory;eviction
+2612.39343,FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving,other,基础分析,2026-12-23,other;compress;distill;KV cache;token;sparse;INT4;attention;cache;SSD;flash
+2612.38535,ProFiMoE: Promotion-Aware Multi-Fidelity Inference for Mixture-of-Experts Models,other,基础分析,2026-12-23,other;compress;pruning;token;sparse;binary;MoE;routing
+2612.39026,TES-Attn: Sparse Attention via Spatial Tessellation and Moment Matching,other,基础分析,2026-12-23,other;token;sparse;attention
+2612.39449,BatonKV: Full-FOV Visual KV Group Selection for Unseen Multi-Turn Queries in Vision-Language Models,other,基础分析,2026-12-24,other;compress;sparse;binary;INT8;round;attention;cache;mask
+2612.38485,PASTree: Pairwise-Scored Tree-Based Speculative Decoding for Block-Parallel Drafters,other,基础分析,2026-12-23,other;token;attention;speculative decoding
+2612.39043,SERESA: Selective Recurrence Restriction for State Space Duality Acceleration,other,基础分析,2026-12-23,other;quantization;SSD;state space
+2612.38347,Skipped Tokens Are Not a Random Sample: A One-Token Correction for Sparse Attention,other,基础分析,2026-12-23,other;token;sparse;attention;memory
+2612.39087,Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding,other,基础分析,2026-12-23,other;token;speculative decoding;calibration;flash
+2612.38729,Event-ReHead: Event-Aware Head Retrieval and Memory-Augmented Streaming Video Understanding,other,基础分析,2026-12-23,other;token;round;attention;cache;memory;visual token
+2612.39466,Before the Question Arrives: Causal Evidence Budgeting for Streaming Video Understanding,other,基础分析,2026-12-24,other;compress;token;cache;memory
+2612.38637,Pushing the Capacity-Throughput Frontier of High-bandwidth Flash via Sparse Attention in LLM,other,基础分析,2026-12-23,other;sparse;attention;cache;flash
+2612.38367,Reading More from the Kept Tokens: Receiver-Side Adaptation for Visual Token Compression,other,基础分析,2026-12-23,other;compress;token;LoRA;visual token
+2612.38694,Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention,other,基础分析,2026-12-23,other;token;sparse;attention;flash

@@ -1,0 +1,22 @@
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[setup] Qwen3-0.6B，28 层
+  [BF16（参考）] mean KL=-0.00000  top1一致率=100.0%
+  [Full-FP8(K+V)] mean KL=0.00000  top1一致率=87.5%
+  [KeepL0（第一层key保BF16）] mean KL=0.00000  top1一致率=87.5%
+  [保最后一层key] mean KL=0.00000  top1一致率=87.5%
+  [减均值居中] mean KL=0.00000  top1一致率=75.0%
+[方向分解] 第一层 post-RoPE key（注意：past 中 key 已含 RoPE）
+  共享偏移 μ 能量占比: 6.69%（论文 Qwen2.5-7B: 99.87%）
+  舍入误差能量: 平行分量 3.35% / 垂直分量 72.92%
+  整体相对误差 ||E||/||K||: 0.0701
+
+下一 token 分布偏移（8 句评估语料）
+  缓存策略                | mean KL(BF16→策略) | top-1 一致率
+  BF16（参考）            | -0.00000         | 100.0%   
+  Full-FP8(K+V)       | 0.00000          | 87.5%    
+  KeepL0（第一层key保BF16） | 0.00000          | 87.5%    
+  保最后一层key            | 0.00000          | 87.5%    
+  减均值居中               | 0.00000          | 75.0%    
+
+[done] 16.8s -> /Volumes/mac_data/workspace/kimi_论文/worktrees/arxiv-2026-12-25/scripts/quantization/2612.38796/results.json
