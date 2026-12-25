@@ -1,0 +1,14 @@
+$ cd scripts/quantization/2612.41358 && /usr/bin/python3 demo.py
+[软特征（无约束基线）] purity=0.477 RI=0.762 spread=15.881 blend_acc=0.220
+[仅量化（commit 到原型）] purity=0.277 RI=0.684 spread=3.149 blend_acc=0.168
+[量化+正交约束] purity=0.267 RI=0.685 spread=1.813 blend_acc=0.193
+[量化+正交+视图一致（≈Group-Splat）] purity=0.245 RI=0.654 spread=2.599 blend_acc=0.185
+
+== 对照（伪标签冲突率 45%，6 类；spread=类内特征散布↓好，blend_acc=α混合后判别准确率↑好） ==
+  配置 | 纯度 | RI | 类内散布 | 混合判别
+  软特征（无约束基线） | 0.477 | 0.762 | 15.881 | 0.220
+  仅量化（commit 到原型） | 0.277 | 0.684 | 3.149 | 0.168
+  量化+正交约束 | 0.267 | 0.685 | 1.813 | 0.193
+  量化+正交+视图一致（≈Group-Splat） | 0.245 | 0.654 | 2.599 | 0.185
+
+[done] 1s

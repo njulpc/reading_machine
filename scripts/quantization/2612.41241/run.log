@@ -1,0 +1,20 @@
+$ cd scripts/quantization/2612.41241 && /usr/bin/python3 demo.py
+加载 Qwen3-0.6B（fp32, CPU）...
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+目标层：model.layers.10.self_attn.q_proj（2-bit 非均匀码本 + 分配交替优化）
+权重 (2048, 1024)，校准激活 (84, 1024)，h 动态范围 [2.96e+00, 1.83e+04]（175× 于均值）
+
+================ 结果（Qwen3-0.6B q_proj，2-bit）================
+RTN 2-bit          : 加权损失 87973.9453  输出NMSE 0.6754
+朴素 k-means 码本    : 加权损失 24301.0938  输出NMSE 0.1521  收敛率 0.892
+DuetQ(Hessian 加权) : 加权损失 21631.7031  输出NMSE 0.1476  收敛率 0.899
+
+DuetQ vs RTN 加权损失改善: 75.4%
+DuetQ vs 朴素 k-means 加权损失改善: 11.0%
+DuetQ 逐轮损失（前 5 + 最后 3）: [107006.5625, 101378.7031, 45064.3711, 34782.2695, 28049.8047] ... [21631.7031, 21631.7031, 21631.7031]
+码本（DuetQ）: [-0.0092, -0.0453, 0.0088, 0.0443]
+码本（k-means）: [-0.0131, -0.0473, 0.0132, 0.0474]
+
+结果已写入 /Volumes/mac_data/workspace/kimi_论文/worktrees/arxiv-2026-12-26/scripts/quantization/2612.41241/results.json，总耗时 8s

@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "group_size": 32,
+  "hessian_block": 128,
+  "n_candidates": 16,
+  "quantized_linears": 196,
+  "mechanism": {
+    "agree_weight_vs_output": 0.99993896484375,
+    "agree_diag_vs_output": 0.9556816965341568,
+    "agree_block128_vs_output": 0.9115397135416666,
+    "nmse_mean": {
+      "rtn": 0.008217697550365619,
+      "mbs": 0.00821582526259009,
+      "macrofit_diag": 0.008151873875601946,
+      "macrofit_block128": 0.008040720961023344
+    }
+  },
+  "row_factor_changed_frac": {
+    "mbs": 2.9064360119047617e-05,
+    "mfd": 0.022059849330357144,
+    "mfb": 0.07313464936755952
+  },
+  "perplexity": {
+    "fp32": 33.82095352794036,
+    "rtn": 44.08259896523587,
+    "mbs": 44.19094734239089,
+    "mfd": 49.09230391490344,
+    "mfb": 46.81055125382613
+  },
+  "seconds": 76.54143190383911,
+  "note": "MacroFit-block128 \u4e3a\u8bba\u6587\u4e3b\u65b9\u6cd5\u8fd1\u4f3c\uff08H \u7531 fp32 \u6821\u51c6\u6fc0\u6d3b\u6784\u5efa\uff0c\u672a\u542b\u91cf\u5316\u6fc0\u6d3b\uff09\uff1b\u5047\u91cf\u5316\u6570\u503c\u7b49\u4ef7 packed MXFP4 kernel\u3002"
+}

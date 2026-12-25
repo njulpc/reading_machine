@@ -1,0 +1,14 @@
+{
+ "gate_overlap": 0.7070499021898616,
+ "down_overlap": 0.39509300300569244,
+ "random_overlap": 0.030815307643603195,
+ "layers": {
+  "L0.gate_proj": 0.12863,
+  "L0.down_proj": 0.13625,
+  "L4.gate_proj": 0.12669,
+  "L4.down_proj": 0.1421,
+  "L8.gate_proj": 0.12863,
+  "L8.down_proj": 0.13978
+ },
+ "elapsed_s": 51.818320989608765
+}

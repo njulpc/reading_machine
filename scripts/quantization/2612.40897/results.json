@@ -1,0 +1,62 @@
+{
+ "accumulation": {
+  "ref_dot": 146984326029.0,
+  "rows": [
+   {
+    "nsplit": 1,
+    "float32_abs_err": 54157.0
+   },
+   {
+    "nsplit": 2,
+    "float32_abs_err": 54157.0
+   },
+   {
+    "nsplit": 4,
+    "float32_abs_err": 37773.0
+   },
+   {
+    "nsplit": 8,
+    "float32_abs_err": 60531.0
+   },
+   {
+    "nsplit": "Q32-int",
+    "float32_abs_err": 0.0
+   }
+  ]
+ },
+ "slice": {
+  "nmse_1slice": 0.981554590289061,
+  "nmse_2slice": 0.5616592744668746
+ },
+ "waterfilling": {
+  "nmse_uniform": 0.14932213723659515,
+  "nmse_waterfill": 0.2934778034687042,
+  "bit_mean": 3.0
+ },
+ "scaling": {
+  "loglog_slope": 0.4338732085618346,
+  "points": [
+   {
+    "bits": 8,
+    "KL": 1.2758391688538778e-05,
+    "flip_rate": 0.015625
+   },
+   {
+    "bits": 4,
+    "KL": 0.0042848743486752685,
+    "flip_rate": 0.3046875
+   },
+   {
+    "bits": 3,
+    "KL": 0.024123895883123823,
+    "flip_rate": 0.53515625
+   },
+   {
+    "bits": 2,
+    "KL": 0.11504722494771437,
+    "flip_rate": 0.8125
+   }
+  ]
+ },
+ "elapsed_s": 6.5738019943237305
+}

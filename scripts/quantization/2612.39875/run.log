@@ -1,0 +1,10 @@
+$ cd scripts/quantization/2612.39875 && /usr/bin/python3 demo.py
+QTT 复现（合成 3D FNO 谱权重 16x16x64，full params=16384）
+  方法         | 参数量  | 压缩率    | 重建 NMSE
+  TT rank=4  | 576  | 28.4x  | 0.15653
+  TT rank=8  | 1664 | 9.8x   | 0.00003
+  QTT rank=2 | 104  | 157.5x | 0.94871
+  QTT rank=4 | 360  | 45.5x  | 0.64680
+  平凡预报(=0)   | 0    | inf    | 1.00000
+
+[done] 对照论文：STFNO-TT 41× 压缩误差降 35%；STFNO-QTT ~85×；ST-NO-QTT ~400×（均仍优于平凡预报）

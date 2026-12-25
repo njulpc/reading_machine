@@ -1,0 +1,38 @@
+$ cd scripts/quantization/2612.40738 && /usr/bin/python3 demo.py
+加载 Qwen3-0.6B（fp32, CPU）...
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+共 196 个待量化线性层（lm_head 除外）
+
+[1] 校准：4 条语料收集 diag(H)、Block-128(H) 与采样层激活 ...
+  校准完成：196 层 diag(H)，196 层 Block-128(H)，24 个采样层激活 (7s)
+
+[2] 机制验证（采样层）：16 候选下四种准则的行级最优因子一致性 ...
+  行级最优因子与真实输出最优因子的一致率：权重准则 100.0%  diag(H) 95.6%  Block-128 91.2%
+  采样层真实输出 NMSE：RTN 0.008218  MBS 0.008216  MacroFit-diag 0.008152  MacroFit-block128 0.008041
+
+[3] 端到端：196 层生成四套量化权重 ...
+  1/196 层 (17s)
+  41/196 层 (26s)
+  81/196 层 (35s)
+  121/196 层 (44s)
+  161/196 层 (53s)
+  行因子偏离 b=0 的比例：mbs 0.0%  mfd 2.2%  mfb 7.3%
+
+[4] 全模型困惑度（4 条评估语料，teacher-forcing）...
+  fp32 基线: ppl = 33.821
+  RTN: ppl = 44.083
+  MBS(权重误差): ppl = 44.191
+  MacroFit-diag: ppl = 49.092
+  MacroFit-block128: ppl = 46.811
+
+MXFP4 宏观因子选择策略对比（Qwen3-0.6B，Group-32）
+  方法                | 采样层NMSE  | 全模型ppl | 相对RTN的ppl改善
+  fp32 基线           | -        | 33.821 | -          
+  RTN (b=0)         | 0.008218 | 44.083 | -          
+  MBS (权重重建)        | 0.008216 | 44.191 | -0.25%     
+  MacroFit-diag     | 0.008152 | 49.092 | -11.36%    
+  MacroFit-block128 | 0.008041 | 46.811 | -6.19%     
+
+结果已写入 /Volumes/mac_data/workspace/kimi_论文/worktrees/arxiv-2026-12-26/scripts/quantization/2612.40738/results.json，总耗时 77s

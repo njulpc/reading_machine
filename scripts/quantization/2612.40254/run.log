@@ -1,0 +1,15 @@
+$ cd scripts/quantization/2612.40254 && /usr/bin/python3 demo.py
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+层 | W4输出NMSE | +补偿后NMSE | KL降幅
+  layer0: base=0.00411 comp=0.00283 KL-31.0%
+  layer4: base=0.02011 comp=0.00935 KL-54.3%
+  layer8: base=0.01500 comp=0.00868 KL-43.3%
+
+== 对照论文：VECD-MoE 报告草稿-目标 KL 降 48-50% ==
+  layer0.gate_proj | 0.00411 | 0.00283 | 31.0%
+  layer4.gate_proj | 0.02011 | 0.00935 | 54.3%
+  layer8.gate_proj | 0.01500 | 0.00868 | 43.3%
+
+[done] 6s

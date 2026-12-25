@@ -1,0 +1,28 @@
+$ cd scripts/quantization/2612.40897 && /usr/bin/python3 demo.py
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+== A. 累加漂移（1000000 维点积，参考=fp64） ==
+   1: |Δ| = 5.416e+04
+   2: |Δ| = 5.416e+04
+   4: |Δ| = 3.777e+04
+   8: |Δ| = 6.053e+04
+   Q32-int: |Δ| = 0.000e+00
+   结论：浮点 split 最大漂移 6.05e+04（相对量级 4.12e-07），Q32 整数累加 0.00e+00（=0，无漂移）—— 论文 KL_compute=0 机制成立
+
+== B. 1-slice vs 2-slice INT4（层输出 NMSE） ==
+   1-slice: 0.98155   2-slice: 0.56166
+   结论：2-slice 显著优于 1-slice（比值 1.7×），与论文方向一致
+
+== C. Fisher 注水 vs 均匀 3-bit（输出 NMSE） ==
+   均匀: 0.14932   注水: 0.29348
+   结论：注水后误差 未降低（论文报告 KL 降 4.7-22×）
+
+== D. flips-KL^{1/2} 标度 ==
+   8-bit: KL=1.2758e-05  flip=0.016
+   4-bit: KL=4.2849e-03  flip=0.305
+   3-bit: KL=2.4124e-02  flip=0.535
+   2-bit: KL=1.1505e-01  flip=0.812
+   log-log 斜率 ≈ 0.43（平方根律预测 0.5；样本点少，仅方向性验证）
+
+[done] 7s

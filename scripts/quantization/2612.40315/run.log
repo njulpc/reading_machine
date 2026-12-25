@@ -1,0 +1,20 @@
+$ cd scripts/quantization/2612.40315 && /usr/bin/python3 demo.py
+/Users/lipengcheng/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+== A. 子空间共享性（top-8 主子空间重叠度；1.0=完全共享） ==
+   gate_up 输入子空间跨层平均重叠: 0.707
+   down_proj 输入子空间跨层平均重叠: 0.395
+   随机对照: 0.031
+   结论: 论文发现方向成立：gate_up 子空间显著更共享
+
+== B. 2-bit 码本量化（NMSE = ||Wq-W||²/||W||²） ==
+   L0.gate_proj: 私有码本 2-bit NMSE=0.12863
+   L0.down_proj: 私有码本 2-bit NMSE=0.13625
+   L4.gate_proj: 私有码本 2-bit NMSE=0.12669
+   L4.down_proj: 私有码本 2-bit NMSE=0.14210
+   L8.gate_proj: 私有码本 2-bit NMSE=0.12863
+   L8.down_proj: 私有码本 2-bit NMSE=0.13978
+
+[done] 52s
+对照论文：2.02 bit 专家 7.91× 压缩、8 任务全胜 2-bit GPTQ、GSM8K 差 ≤0.9%
