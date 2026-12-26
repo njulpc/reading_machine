@@ -1,0 +1,8 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.39699,Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings,other,基础分析,2026-12-24,other;token;mask
+2612.40183,LiveDraft: Speculative Revision for Streaming Vision-Language Inference,other,基础分析,2026-12-24,other;token
+2612.40687,Compact and Unified Feed-Forward 4D Gaussian Splatting,other,基础分析,2026-12-24,other;compress;attention;cache
+2612.40857,Adaptive Multi-Primitive Splatting for 3D Scene Reconstruction,other,基础分析,2026-12-24,other;routing
+2612.40952,"Omega Tide on Tranquillitatis II: Digit Recall Across 4,096 Tokens with 512 Bytes of State",other,基础分析,2026-12-24,other;token
+2612.41130,FORA: Allocating Gaussians Across Time for Feed-Forward Driving Scene Reconstruction,other,基础分析,2026-12-24,other;round
+2612.40488,DeCache: Decoupled and Damped Memory Purification for Robust Streaming Video Enhancement,other,基础分析,2026-12-24,other;round;cache;memory;routing

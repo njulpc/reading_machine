@@ -1,0 +1,215 @@
+{
+ "report_date": "2026-12-26",
+ "run_date": "2026-12-27",
+ "generated_at": "2026-12-27 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-24",
+  "R-2": "2026-12-25",
+  "R-1": "2026-12-26"
+ },
+ "dedup_source_branches": 75,
+ "historical_analyzed_ids_count": 1297,
+ "excluded_duplicate_ids": [
+  "2612.39449",
+  "2612.39466",
+  "2612.39602",
+  "2612.39875",
+  "2612.39947",
+  "2612.40067",
+  "2612.40182",
+  "2612.40216",
+  "2612.40254",
+  "2612.40267",
+  "2612.40296",
+  "2612.40315",
+  "2612.40324",
+  "2612.40326",
+  "2612.40394",
+  "2612.40399",
+  "2612.40441",
+  "2612.40458",
+  "2612.40477",
+  "2612.40502",
+  "2612.40503",
+  "2612.40521",
+  "2612.40534",
+  "2612.40580",
+  "2612.40677",
+  "2612.40712",
+  "2612.40731",
+  "2612.40738",
+  "2612.40749",
+  "2612.40897",
+  "2612.40980",
+  "2612.40988",
+  "2612.41022",
+  "2612.41054",
+  "2612.41137",
+  "2612.41143",
+  "2612.41170",
+  "2612.41241",
+  "2612.41318",
+  "2612.41358"
+ ],
+ "window_relevant_total": 130,
+ "new_papers_count": 7,
+ "new_per_day": {
+  "2026-12-24": 7
+ },
+ "window_candidates_per_day": {
+  "2026-12-24": 489,
+  "2026-12-25": 82,
+  "2026-12-26": 0
+ },
+ "total_papers": 7,
+ "categories": {
+  "other": 7
+ },
+ "analysis_levels": {
+  "基础分析": 7
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 43,
+  "abs_pages_fetched": 1519,
+  "abs_pages_failed": 0,
+  "window_candidates_reviewed": 571,
+  "keyword_prefilter_hits": 130,
+  "keyword_hits_per_day": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "dups_per_day": {
+    "2026-12-24": 37,
+    "2026-12-25": 3
+   }
+  },
+  "title_review_no_keyword_hits": 441,
+  "title_review_extra_admitted": 7,
+  "window_note": "R-1=2026-12-26 为周六，arXiv 无公告（五个分类 /new 页最新公告日均为 2026-12-25）；v1=12-26 的提交将在周一公告后被下一轮三天窗口自动回查，不构成零结果声明",
+  "dedup_method": "窗口内（v1∈2026-12-24~26）跨日期/分类/关键词按规范化 ID 去重后，与 75 个历史远端 feature/arxiv-daily-* 分支 papers 树中的 tech_analysis.md ID 集合（1297 个）比对；窗口关键词命中 130 篇中与历史重复 40 篇（主要来自昨日分支 2026-12-26 已分析集合），排除后新增 90 篇全部经语义复核（其中 90 篇复用昨日 DROP 判定），另 441 篇零命中标题逐条复核补录 7 篇，最终入选 7 篇；metadata 仅记录 tech_analysis.md 真实存在的分支"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.39699",
+   "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 02:34",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "iEEG 基础模型的时空摘要 token：信息瓶颈强迫重构经过时间/空间摘要表示，跨多数据集多任务超过已有 iEEG 基础模型"
+  },
+  {
+   "arxiv_id": "2612.40183",
+   "title": "LiveDraft: Speculative Revision for Streaming Vision-Language Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 10:16",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "LiveDraft：流式 VLM 的投机式修正，verify-then-revise 免训练加速 2.7-4.4×、GUI agent 推理 −48~56%"
+  },
+  {
+   "arxiv_id": "2612.40687",
+   "title": "Compact and Unified Feed-Forward 4D Gaussian Splatting",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 17:47",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "紧凑前馈 4DGS：借视频压缩\"预测-修正\"复用高斯，比 NoPo4D 少 93-95% 高斯且 PSNR 更高"
+  },
+  {
+   "arxiv_id": "2612.40857",
+   "title": "Adaptive Multi-Primitive Splatting for 3D Scene Reconstruction",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 19:58",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "AMPS：高斯/Beta/三角形异构原语按局部代价自适应路由，更少原语达 SOTA——容量效率机制"
+  },
+  {
+   "arxiv_id": "2612.40952",
+   "title": "Omega Tide on Tranquillitatis II: Digit Recall Across 4,096 Tokens with 512 Bytes of State",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 21:11",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "512 字节状态 4096 token 后数字回忆 120/120，但 LAMBADA 开放续写 27/3849——极端状态压缩下检索与生成能力不对称"
+  },
+  {
+   "arxiv_id": "2612.41130",
+   "title": "FORA: Allocating Gaussians Across Time for Feed-Forward Driving Scene Reconstruction",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 23:31",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "FORA：驾驶场景前景高斯预算按时序边际效用分配，Waymo 重建 +0.80~3.57 dB、nuScenes 插值 +4.41 dB"
+  },
+  {
+   "arxiv_id": "2612.40488",
+   "title": "DeCache: Decoupled and Damped Memory Purification for Robust Streaming Video Enhancement",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-24",
+   "v1_local": "2026-12-24 15:33",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "DeCache：流式 VSR 的 KV 缓存读写解耦防污染，在线/离线同因果不动点有证明，感知质量 SOTA"
+  }
+ ]
+}
