@@ -1,0 +1,5 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.41252,Mixture of Earths: A Layer-Selection Framework for Fusing Geospatial Foundation Models,other,基础分析,2026-12-25,other;MoE
+2612.41283,HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models,other,基础分析,2026-12-25,other;compress;distill;teacher;KV cache;token;sparse;attention;cache;memory;calibration
+2612.41284,AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion,other,基础分析,2026-12-25,other;sparsity;distill;teacher;student;sparse;attention;rollout;low-rank
+2612.41405,Discriminative Flow Matching: A Teacher-Guided Feature Regularize,knowledge_distillation,基础分析,2026-12-25,knowledge_distillation;quantization;compress;pruning;teacher;student;embedding;calibration

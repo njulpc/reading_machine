@@ -1,0 +1,123 @@
+{
+ "report_date": "2026-12-27",
+ "run_date": "2026-12-28",
+ "generated_at": "2026-12-28 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-25",
+  "R-2": "2026-12-26",
+  "R-1": "2026-12-27"
+ },
+ "dedup_source_branches": 76,
+ "historical_analyzed_ids_count": 1304,
+ "excluded_duplicate_ids": [
+  "2612.41241",
+  "2612.41318",
+  "2612.41358"
+ ],
+ "window_relevant_total": 16,
+ "new_papers_count": 4,
+ "new_per_day": {
+  "2026-12-25": 4
+ },
+ "window_candidates_per_day": {
+  "2026-12-25": 82,
+  "2026-12-26": 0,
+  "2026-12-27": 0
+ },
+ "total_papers": 4,
+ "categories": {
+  "other": 3,
+  "knowledge_distillation": 1
+ },
+ "analysis_levels": {
+  "基础分析": 4
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 27,
+  "abs_pages_fetched": 922,
+  "abs_pages_failed": 0,
+  "window_candidates_reviewed": 82,
+  "keyword_prefilter_hits": 16,
+  "title_review_no_keyword_hits": 66,
+  "title_review_extra_admitted": 4,
+  "window_note": "R-2=2026-12-26（周六）、R-1=2026-12-27（周日）arXiv 无公告；运行时五分类 /new 页最新公告日均为 2026-12-25（周一公告尚未发布，美东周一 8:00 对应本地晚间）。v1=12-26/12-27 的提交将在今日公告后由下一轮三天窗口（12-26~28）自动回查；本窗口实际可检出候选仅为 v1=12-25 的 82 篇",
+  "dedup_method": "窗口内（v1∈2026-12-25~27）与 76 个历史远端 feature/arxiv-daily-* 分支 papers 树中的 tech_analysis.md ID 集合（1304 个）比对；82 篇候选中 4 篇已在历史分支（12-25 当日由 2026-12-26 分支分析），关键词命中 16 篇中与历史重复 3 篇，78 篇逐条语义复核（含 13 篇关键词新命中）补录 4 篇，最终入选 4 篇"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.41252",
+   "title": "Mixture of Earths: A Layer-Selection Framework for Fusing Geospatial Foundation Models",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-25",
+   "v1_local": "2026-12-25 00:54",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "MoEarths：冻结地理空间基础模型逐层成员池，任务驱动选择融合哪些层及数量，最佳实例 +7.6 mIoU 且自动退化为单模型"
+  },
+  {
+   "arxiv_id": "2612.41283",
+   "title": "HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-25",
+   "v1_local": "2026-12-25 01:16",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "HyLin：模态感知混合注意力——视觉走线性全局压缩、文本保留精确检索，64K 下 prefill 2.1×/decode 3.6×/显存 −3.4×"
+  },
+  {
+   "arxiv_id": "2612.41284",
+   "title": "AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-25",
+   "v1_local": "2026-12-25 01:16",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "AXEL：视频扩散轴向注意力+Centered Linear 低秩补偿，端到端最高 92× 去噪加速，单 H800 5 秒完成 14B-480p"
+  },
+  {
+   "arxiv_id": "2612.41405",
+   "title": "Discriminative Flow Matching: A Teacher-Guided Feature Regularize",
+   "category": "knowledge_distillation",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-25",
+   "v1_local": "2026-12-25 02:42",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "DFM：教师引导流匹配特征正则器，推理零开销，量化+剪枝后免重索引检索 W4A8 达 67.00±0.79%"
+  }
+ ]
+}
