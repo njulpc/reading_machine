@@ -1,0 +1,47 @@
+{
+ "report_date": "2026-12-28",
+ "run_date": "2026-12-29",
+ "generated_at": "2026-12-29 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-26",
+  "R-2": "2026-12-27",
+  "R-1": "2026-12-28"
+ },
+ "dedup_source_branches": 77,
+ "historical_analyzed_ids_count": 1308,
+ "excluded_duplicate_ids": [],
+ "window_relevant_total": 0,
+ "new_papers_count": 0,
+ "new_per_day": {},
+ "window_candidates_per_day": {
+  "2026-12-26": 0,
+  "2026-12-27": 0,
+  "2026-12-28": 0
+ },
+ "total_papers": 0,
+ "categories": {},
+ "analysis_levels": {},
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 10,
+  "abs_pages_fetched": 0,
+  "abs_pages_failed": 0,
+  "window_candidates_reviewed": 0,
+  "keyword_prefilter_hits": 0,
+  "title_review_no_keyword_hits": 0,
+  "title_review_extra_admitted": 0,
+  "window_note": "截至运行时（本地 2026-12-29 00:10，Asia/Shanghai）arXiv 官方网页未检出 v1∈2026-12-26~28 的候选：五分类 /new 页最新公告日均为 2026-12-25（R-3=12-26 周六、R-2=12-27 周日无公告；R-1=12-28 的周一公告按 arXiv 美东时间约 20:00 发布，对应本地 12-29 早 9 时许，运行时未到）。已完整扫描的分类页：cs.LG/cs.CL/cs.CV/cs.AI/cs.AR 的 /list/<cat>/new 与 recent（含 cross-lists，recent 已分页至 12-25 阳性对照组为止，共 10 页快照、561 条目，公告日仅 12-24/12-25）。v1=12-26/27/28 的提交将在公告后由下一轮三天窗口（12-27~29）自动回查。此为零检出声明（公开渠道尚不可得），非'相关为 0'断言。",
+  "dedup_method": "窗口（v1∈2026-12-26~28）候选为 0，与 77 个历史远端 feature/arxiv-daily-* 分支 tech_analysis.md ID 集合（1308 个，含 2026-12-28 分支昨日新增 4 篇）交集为空（空集断言成立）。历史分支含 15 个无 tech_analysis 的零新增分支，仅作存在性核验"
+ },
+ "papers": []
+}
