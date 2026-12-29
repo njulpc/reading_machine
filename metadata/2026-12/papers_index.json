@@ -1,0 +1,491 @@
+{
+ "report_date": "2026-12-29",
+ "run_date": "2026-12-30",
+ "generated_at": "2026-12-30 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-27",
+  "R-2": "2026-12-28",
+  "R-1": "2026-12-29"
+ },
+ "dedup_source_branches": 78,
+ "historical_analyzed_ids_count": 1308,
+ "excluded_duplicate_ids": [],
+ "window_relevant_total": 27,
+ "new_papers_count": 27,
+ "new_per_day": {
+  "2026-12-27": 11,
+  "2026-12-28": 11,
+  "2026-12-29": 5
+ },
+ "window_candidates_per_day": {
+  "2026-12-27": 210,
+  "2026-12-28": 392,
+  "2026-12-29": 100
+ },
+ "total_papers": 27,
+ "categories": {
+  "quantization": 6,
+  "pruning": 1,
+  "other": 20
+ },
+ "analysis_levels": {
+  "深度精读": 6,
+  "基础分析": 21
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "list_page_files": 44,
+  "abs_pages_fetched": 1530,
+  "abs_pages_failed": 0,
+  "window_candidates_reviewed": 702,
+  "keyword_prefilter_hits": 134,
+  "title_review_no_keyword_hits": 568,
+  "title_review_extra_admitted": 0,
+  "window_note": "运行日五分类 /new 页最新公告日为 2026-12-29（周一公告，对应美东 12-29 8:00）；12-28（周一）与 12-29（周二）的公告覆盖 v1=12-26/27/28 的提交，故窗口候选集中于 v1=12-27（210）与 v1=12-28（392）；v1=12-29 的 100 篇为 12-29 公告中的美东下午提交（本地时间 12-29 晚间后）。",
+  "dedup_method": "窗口内（v1∈2026-12-27~29）702 篇候选经语义复核入选 27 篇，与 78 个历史远端 feature/arxiv-daily-* 分支 papers 树中的 tech_analysis.md 规范化 ID 集合（1308 个）比对，交集为 0，无历史重复；关键词预筛命中 134 篇全部人工复核，另有 568 篇零命中标题逐条复核未新增入选"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.43177",
+   "title": "Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 11:37",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 7
+   },
+   "one_line": "Bits Are Cheap, Dimensions Are Not：把压缩误差正交分解为信号擦除与不相关噪声，LM 对噪声耐受、对擦除极敏感（460 设置上合成扰动 96% 情况复现输出 KL≤1.5×），据此修复亚 2-bit KV cache，1-bit 下 GSM8K+HumanEval 28.3%→48.4%"
+  },
+  {
+   "arxiv_id": "2612.44317",
+   "title": "PaceKV: Progressive Coding of Shared Activations for Autoregressive Video Diffusion",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 14:19",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "PaceKV：自回归视频扩散共享 K/V 的渐进式编码——越靠前 token 分配越多比特，固定峰值 cache 预算下 84 帧 LPIPS 较 BF16 降 43.8%，比 XQuant-2 匹配峰值下 LPIPS 降 56.4–62.8%"
+  },
+  {
+   "arxiv_id": "2612.44512",
+   "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 16:56",
+   "primary_subject": "Machine Learning (cs.LG) ; Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "QUESO：W4 残差驻留存储层、在投机解码/块扩散的内存空档预取做误差补偿，配合自适应精度选择与 GPU GEMM kernel，平均约 5% 吞吐损失下显著降量化误差"
+  },
+  {
+   "arxiv_id": "2612.44586",
+   "title": "QRPE: Taming Quantization Errors via Quantization-guided Relative Prompt Evolution",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 18:07",
+   "primary_subject": "Machine Learning (cs.LG) ; Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "QRPE：以量化输出 KL 为奖励（无 ground-truth 标签的相对比较）进化校准 prompt，Qwen3-8B INT4 下五个常识/科学基准平均较 GPTQ +1.19 分、较 FAQ +0.62 分，随机奖励对照全面落败"
+  },
+  {
+   "arxiv_id": "2612.44913",
+   "title": "KV-Kashin: Codebook-Free Two-Bit KV-Cache Compression",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 22:27",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "KV-Kashin：免码本 Kashin 表示（2 符号向量×正交基+标量增益，2.125 bits/element）+ 查询加权符号精化，H200 上 KV 容量较 BF16 扩 6.9×、端到端吞吐最高 1.3×"
+  },
+  {
+   "arxiv_id": "2612.45276",
+   "title": "Extracting a Bit More from Microscaling Formats",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 02:04",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "MXpand(4,6)：MX 格式格点由高位宽指数位（E3M2）定义+有损映射+逐块共享码本索引，保持 MXFP4 的 4.25 BPV 却按 MXFP6 执行，Llama 3.1 405B 单 GPU 可运行、单卡吞吐达双卡 FP8 的 1.74×"
+  },
+  {
+   "arxiv_id": "2612.45159",
+   "title": "SPARSE: Training-Free Splat Pruning And Merging with Ray and Spatial Error Bounds",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 01:05",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "SPARSE：混合权重覆盖导出 3DGS 剪枝数量 + KL 形状项矩匹配做基元合并，10% 预算下较各数据集最强免训练基线 PSNR +1.3/1.1/1.6 dB"
+  },
+  {
+   "arxiv_id": "2612.42997",
+   "title": "HAPC: History-Aware Probe Correction for Query-Agnostic KV Cache Compression",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 03:22",
+   "primary_subject": "Machine Learning (cs.LG) ; Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 8
+   },
+   "one_line": "HAPC：免训练 KV cache 重分配——KVzip 内存集中于少数复制文本 head、其余近乎空置，按 5 个通用问题注意力修正后 20% 内存下 3B–12B 四基准平均性能大幅回升"
+  },
+  {
+   "arxiv_id": "2612.43014",
+   "title": "Small Vectors, Lost Meaning: Why Embedding Compression Reverses Fine-Grained Decisions that Benchmarks Miss",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 04:08",
+   "primary_subject": "Information Retrieval (cs.IR) ; Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 7
+   },
+   "one_line": "嵌入压缩的否定脆弱性：57 设置×10 编码器上二进制码保 97% 基准性能却翻转 30% query–document 否定决策（对照至多 7%），几何结构解释失效模式"
+  },
+  {
+   "arxiv_id": "2612.43237",
+   "title": "WIDE: In-Cache Decompression for High-Bandwidth Weight Delivery in LLM Decoding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 12:47",
+   "primary_subject": "Hardware Architecture (cs.AR)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 3
+   },
+   "one_line": "WIDE：解码器每周期持续重建 64 个 FP16 权重（2× Vortex）的片上权重生成 SRAM 架构，batch 16/1024 prompt token 下建模 decode"
+  },
+  {
+   "arxiv_id": "2612.43245",
+   "title": "Rethinking Forward Noising: Calibrating Perturbation Directions for Training-Free Diffusion-Based Dataset Distillation",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 13:01",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "FoNC：潜质心锚定+定向扰动对齐+预览引导块过滤三步校准前向加噪，三种反向去噪基线在 ImageNette/Woof/IN-100 平均 Top-1 +2.4/+1.8"
+  },
+  {
+   "arxiv_id": "2612.43246",
+   "title": "Mind the Covariance: Symmetric Positive Definite Manifold Recovery for Dataset Distillation",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 13:02",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "SPDMR：代表性协方差邻域初始化+log-Euclidean 对齐+切空间散布匹配的数据集蒸馏，多基准平均超亚军 2.3 分，首次把 SPD 流形引入数据集蒸馏"
+  },
+  {
+   "arxiv_id": "2612.43259",
+   "title": "You Cannot Distill What You Cannot See: Fast Pre-LLM Visual Token Routing for Multimodal LLMs",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 13:43",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "ForeRoute：离线蒸馏中层注意力训路由器（无需在线 rollout），推理融合预测相关性与视觉显著性做并行 top-K 选择+局部合并，三 MLLM 35% 保留率保持 96.5–98.8%"
+  },
+  {
+   "arxiv_id": "2612.43334",
+   "title": "ResKV-Tree: Residual KV-Caching Tree For Streaming Video Understanding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 15:44",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "ResKV-Tree：构建期 KV-NMS 去冗+残差提升到父节点，问答期 best-first 按需检索，流式+离线基准兼顾压缩与全历史可用性"
+  },
+  {
+   "arxiv_id": "2612.43371",
+   "title": "Knock! Knock! Nobody Home: KV Pages Evicted for Good, Revealing Only Length",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 16:51",
+   "primary_subject": "Hardware Architecture (cs.AR) ; Cryptography and Security (cs.CR); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 7
+   },
+   "one_line": "EvictOnce：证明 KV 驱逐的查询独立最优性并分类 14 种驱逐分数（查询依赖型在线决策损失高达 46.15 点），368 行 Python 接入 vLLM 即提速"
+  },
+  {
+   "arxiv_id": "2612.43485",
+   "title": "Learning Progressive Frame Compression in Speech Encoders",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 20:08",
+   "primary_subject": "Machine Learning (cs.LG) ; Sound (cs.SD); Audio and Speech Processing (eess.AS)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 6,
+    "reproducibility": 6
+   },
+   "one_line": "语音 LLM 帧合并/剪枝：Whisper-small 与 Qwen3-ASR 上两种学习策略同改善任务性能与延迟，合并策略普遍优于相似度合并"
+  },
+  {
+   "arxiv_id": "2612.43487",
+   "title": "Learning to Correct Attention Output for Key-Value Cache Merging",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-27",
+   "v1_local": "2026-12-27 20:11",
+   "primary_subject": "Machine Learning (cs.LG) ; Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "KV 合并闭式解修正：score 端学习残差+value 端低秩协方差修正项，slot 增量更新，cache 压缩下保注意力输出"
+  },
+  {
+   "arxiv_id": "2612.43732",
+   "title": "CacheAdapter: Accelerating Diffusion Transformers via Step-Level Feature Distillation",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 00:05",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "CacheAdapter：少量文本 prompt、无需真值、每 backbone 一次性几 GPU 小时训练特征缓存，FLUX.1-dev 12B 上 5.82× 加速且 GenEval 61.4→64.8"
+  },
+  {
+   "arxiv_id": "2612.43859",
+   "title": "Venice: Universal Spectral Rate-Distortion Quantization Framework for Vector Search",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 02:29",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI); Databases (cs.DB); Information Theory (cs.IT)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "Venice：Shannon 率失真闭环——谱解相关、注水 bit 预算、敏感度均衡并修正内积失真收缩，五基准×六 codec 上 4/2/1-bit 全制度提升"
+  },
+  {
+   "arxiv_id": "2612.43935",
+   "title": "YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 04:20",
+   "primary_subject": "Computation and Language (cs.CL) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 6,
+    "reproducibility": 4
+   },
+   "one_line": "YuLan-Hybrid：2.42B dense 经约 1T token 三阶段改造为 hybrid 模型，数学/编码/agentic 基准有竞争力的技术报告"
+  },
+  {
+   "arxiv_id": "2612.44438",
+   "title": "Fixed-Group Temporal Compression Breaks Cross-Shot Binding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 16:08",
+   "primary_subject": "Computation and Language (cs.CL) ; Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "MiniCPM-V-4.5 Post-ViT key-only 时间嵌入致近对称池化（cos=0.997）跨镜头绑定掉 14.7 分，最优连续划分 1× token 恢复 75%"
+  },
+  {
+   "arxiv_id": "2612.44502",
+   "title": "TAC-4DGS: Trajectory-Aware Compression for Rate-Distortion Optimized 4D Gaussian Splatting",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 16:46",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "TAC-4DGS：数据自适应对数压扩+帧间 delta 旋转编码+参考帧位置减法的 4DGS 码流，N3V/Technicolor 上较 SOTA 4DGS 大幅压缩"
+  },
+  {
+   "arxiv_id": "2612.44671",
+   "title": "ModuleFit: Preserving Module Composition in Model Merge",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 19:25",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "ModuleFit：逐层闭式拟合+组件级拟合的免训练专家合并，每专家仅几百条无标注 prompt，六个 Qwen3.5-9B 专家合并达专门化平均性能"
+  },
+  {
+   "arxiv_id": "2612.44916",
+   "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 22:28",
+   "primary_subject": "Operating Systems (cs.OS) ; Computation and Language (cs.CL); Distributed, Parallel, and Cluster Computing (cs.DC); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 6,
+    "compression": 7,
+    "innovation": 6,
+    "reproducibility": 7
+   },
+   "one_line": "KV 干预分析：删除至多 81.4% 上下文使 agent 下一步动作改变量较删全部历史少至少 83.7%，被低估的 cache 压缩安全空间"
+  },
+  {
+   "arxiv_id": "2612.45180",
+   "title": "Learn from Your Better Self: On-Policy Recovery for Sparse Language Models",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 01:19",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "SparseOPD：on-policy 蒸馏恢复稀疏 LLM，超交叉熵恢复与固定轨迹蒸馏，AIME 2026 上 Qwen3-14B 反超稠密，1.73× 请求级加速"
+  },
+  {
+   "arxiv_id": "2612.45341",
+   "title": "VAMANA4D: Compact 4D Gaussian Splatting from Casual Videos",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 02:40",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 4
+   },
+   "one_line": "VAMANA4D：bbox 对齐动态 triplane 使标准视频 codec 高效压缩 4D 表示，较最强基线小至少 113× 且质量持平，发布 Everyday4D 基准"
+  },
+  {
+   "arxiv_id": "2612.45354",
+   "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 02:48",
+   "primary_subject": "Computation and Language (cs.CL) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "DSparse：检索 key 旋转对齐 draft 槽位+每 draft 层至多 attend 32 条目，三 target 上 greedy 平均接受长度较 DFlash 2 提升 14.9–21.2%"
+  }
+ ]
+}

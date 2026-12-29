@@ -1,0 +1,28 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.43177,"Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal",quantization,深度精读,2026-12-27,quantization;low-bit;KV cache;erasure;noise decomposition;Lloyd-Max
+2612.44317,PaceKV: Progressive Coding of Shared Activations for Autoregressive Video Diffusion,quantization,深度精读,2026-12-28,quantization;KV cache;progressive coding;video diffusion;mixed precision
+2612.44512,QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference,quantization,深度精读,2026-12-28,quantization;residual compensation;storage;W4;adaptive precision;GEMM
+2612.44586,QRPE: Taming Quantization Errors via Quantization-guided Relative Prompt Evolution,quantization,深度精读,2026-12-28,quantization;calibration;evolution;prompt selection;GPTQ;INT4
+2612.44913,KV-Kashin: Codebook-Free Two-Bit KV-Cache Compression,quantization,深度精读,2026-12-28,quantization;KV cache;2-bit;Kashin representation;sign coding;codebook-free
+2612.45276,Extracting a Bit More from Microscaling Formats,quantization,深度精读,2026-12-29,quantization;microscaling;MXFP4;MXFP6;codebook;format
+2612.45159,SPARSE: Training-Free Splat Pruning And Merging with Ray and Spatial Error Bounds,pruning,基础分析,2026-12-29,pruning;3DGS;Gaussian splatting;merging;moment matching
+2612.42997,HAPC: History-Aware Probe Correction for Query-Agnostic KV Cache Compression,other,基础分析,2026-12-27,KV cache;memory reallocation;training-free;head imbalance
+2612.43014,"Small Vectors, Lost Meaning: Why Embedding Compression Reverses Fine-Grained Decisions that Benchmarks Miss",other,基础分析,2026-12-27,embedding compression;binary code;retrieval;negation;failure mode
+2612.43237,WIDE: In-Cache Decompression for High-Bandwidth Weight Delivery in LLM Decoding,other,基础分析,2026-12-27,hardware;weight generation;SRAM;decoder;on-chip
+2612.43245,Rethinking Forward Noising: Calibrating Perturbation Directions for Training-Free Diffusion-Based Dataset Distillation,other,基础分析,2026-12-27,diffusion;forward noising;calibration;distortion correction
+2612.43246,Mind the Covariance: Symmetric Positive Definite Manifold Recovery for Dataset Distillation,other,基础分析,2026-12-27,dataset distillation;SPD manifold;Riemannian;second-order
+2612.43259,You Cannot Distill What You Cannot See: Fast Pre-LLM Visual Token Routing for Multimodal LLMs,other,基础分析,2026-12-27,token pruning;router;distillation;visual saliency;MLLM
+2612.43334,ResKV-Tree: Residual KV-Caching Tree For Streaming Video Understanding,other,基础分析,2026-12-27,KV cache;tree;residual;streaming;retrieval
+2612.43371,"Knock! Knock! Nobody Home: KV Pages Evicted for Good, Revealing Only Length",other,基础分析,2026-12-27,KV cache;eviction;query-independent;vLLM;streaming
+2612.43485,Learning Progressive Frame Compression in Speech Encoders,other,基础分析,2026-12-27,speech;frame merging;pruning;latency
+2612.43487,Learning to Correct Attention Output for Key-Value Cache Merging,other,基础分析,2026-12-27,KV cache;token merging;low-rank;closed-form
+2612.43732,CacheAdapter: Accelerating Diffusion Transformers via Step-Level Feature Distillation,other,基础分析,2026-12-28,diffusion cache;adapter;training efficiency;FLUX
+2612.43859,Venice: Universal Spectral Rate-Distortion Quantization Framework for Vector Search,other,基础分析,2026-12-28,vector quantization;rate-distortion;water-filling;recall
+2612.43935,YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention,other,基础分析,2026-12-28,hybrid model;technical report;architecture;data strategy
+2612.44438,Fixed-Group Temporal Compression Breaks Cross-Shot Binding,other,基础分析,2026-12-28,VLM;temporal compression;token binding;video
+2612.44502,TAC-4DGS: Trajectory-Aware Compression for Rate-Distortion Optimized 4D Gaussian Splatting,other,基础分析,2026-12-28,4DGS;video codec;wavelet;delta coding
+2612.44671,ModuleFit: Preserving Module Composition in Model Merge,other,基础分析,2026-12-28,model merging;experts;closed-form;MoE
+2612.44916,"Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",other,基础分析,2026-12-28,KV cache;agent;intervention;cache sensitivity
+2612.45180,Learn from Your Better Self: On-Policy Recovery for Sparse Language Models,other,基础分析,2026-12-29,sparsity;on-policy distillation;recovery;pruning LLM
+2612.45341,VAMANA4D: Compact 4D Gaussian Splatting from Casual Videos,other,基础分析,2026-12-29,4D representation;video codec;triplane;benchmark
+2612.45354,DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding,other,基础分析,2026-12-29,speculative decoding;sparse attention;draft;retrieval
