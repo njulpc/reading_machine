@@ -1,0 +1,36 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.46551,"SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",quantization,深度精读,2026-12-29,quantization;vocabulary pruning;tied embedding;asymmetric quantization;edge SLM;BPE closure
+2612.45839,TetraBack: Identifying and Correcting Optimization Bias in Microscaled 4-bit Training,quantization,深度精读,2026-12-29,quantization;W4A4;QAT;MXFP4;STE;optimization bias;activation drift
+2612.46383,DiTQ: Timestep-Aware Rotation-Efficient Diffusion Transformers Quantization,quantization,深度精读,2026-12-29,quantization;diffusion transformer;timestep-aware;rotation;W4A4;KV cache
+2612.46042,FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding,quantization,深度精读,2026-12-29,quantization;speculative decoding;low-bit verification;draft rotation;prefix coupling
+2612.45446,Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation,quantization,深度精读,2026-12-29,quantization;attention sparsification;NVFP4;softmax;KV cache;video generation
+2612.45999,Model-Specific Selection of Key and Value Codebooks for 2-Bit KV-Cache Quantization,quantization,深度精读,2026-12-29,quantization;KV cache;2-bit;codebook selection;KIVI;calibration NLL
+2612.46560,Non-Orthogonal Binary Hypercube Quantization for Discrete Visual Tokenization,quantization,深度精读,2026-12-29,quantization;vector quantization;hypercube;Ising solver;visual tokenizer;rate-distortion
+2612.45643,PRISM: Precision Recovery through Importance and Sensitivity Mapping in Quantized DINOv3 Vision Models,quantization,深度精读,2026-12-29,quantization;precision recovery;mixed precision;channel restoration;NVFP4;sensitivity mapping
+2612.45785,BaseQuant: High-Fidelity Quantisation for Local LLM Inference,quantization,深度精读,2026-12-29,quantization;mixed-format;K-quants;imatrix;GPTQ;local inference
+2612.45583,CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference,quantization,深度精读,2026-12-29,quantization;KV cache;dual-phase quantization;self-speculative;residual bits;long context
+2612.46404,Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models,pruning,基础分析,2026-12-29,pruning;MoE;channel pruning;capacity allocation;structured sparsity
+2612.46192,TROPICS: Tropical Geometry for Structured Neural Network Compression through Zonotope Approximation,pruning,基础分析,2026-12-29,pruning;neuron merging;tropical geometry;zonotope;structured compression
+2612.43735,SHED: Decoupling Parametric Knowledge from Agentic Capabilities in Large Language Models,pruning,基础分析,2026-12-28,pruning;expert pruning;agentic LLM;knowledge decoupling;training-free scoring
+2612.46319,Towards Green JPEG AI Decoding via Dual-Stage Mixed-Norm Clipping,pruning,基础分析,2026-12-29,pruning;JPEG AI;attention sparsity;mixed-norm clipping;variational framework
+2612.46189,Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion,other,基础分析,2026-12-29,KV cache;head stability;token sparsity;video diffusion;training-free
+2612.46412,BlockFit: Fitting Block Summaries for Sparse Video Attention,other,基础分析,2026-12-29,KV cache;token summarization;video attention;closed-form factorization
+2612.45079,LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader,other,基础分析,2026-12-29,speculative decoding;long context;draft model;attention head;length extrapolation
+2612.47059,Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding,other,基础分析,2026-12-30,KV cache;self-speculative;draft;MLA;GQA;long context
+2612.46492,When Faster Tokens Slow Down Reasoning: Exact-Decode Early Stopping Beyond Per-Token Approximation,other,基础分析,2026-12-29,early stopping;speculative decoding;reasoning;conformal calibration;exact decode
+2612.45573,BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression,other,基础分析,2026-12-29,KV cache;budget selection;risk control;streaming;calibration
+2612.46198,Weight approximation error is a poor guide to image quality in diffusion U-Nets,other,基础分析,2026-12-29,diffusion;weight approximation;error analysis;image quality;low-dimensional subspace
+2612.45547,False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment,other,基础分析,2026-12-29,generative compression;rate-distortion-risk;conformal risk control;uncertainty
+2612.44283,Native Spatio-temporal 4D Variational AutoEncoder,other,基础分析,2026-12-28,4D VAE;spatio-temporal;latent compression;4D reconstruction;diffusion
+2612.44564,RT-B: Bidirectional Neural Video Compression Towards Real-Time Decoding,other,基础分析,2026-12-28,neural video compression;bidirectional;real-time decoding;motion search
+2612.44113,1080p Video Transmission at 1 kbps,other,基础分析,2026-12-28,video transmission;extreme compression;generative model;depth sequence;1080p
+2612.45600,Learning Adaptive Metadata for Generative Space-Time Video Super-Resolution,other,基础分析,2026-12-29,video super-resolution;metadata;adaptive allocation;rate-distortion
+2612.46762,FasterOmni: Training-Free Codec-Aware and Pipeline-Accelerated Inference for Omnimodal Video Reasoning,other,基础分析,2026-12-29,video LLM;codec-aware inference;GOP domain;token pruning;caching
+2612.46915,"Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",other,基础分析,2026-12-30,reasoning model;KV cache;background dilution;context efficiency;attention attribution
+2612.46935,Diffusion Caching with Direct Displacement Calibration,other,基础分析,2026-12-30,diffusion caching;displacement calibration;trajectory;few-step generation
+2612.47016,"Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",other,基础分析,2026-12-30,streaming VLM;visual token memory;structural prior;event memory
+2612.46812,One BF16 Step Away: Why Model Merges Jump and Post-Training Updates Compress Well,other,基础分析,2026-12-29,model merging;BF16 quantization;step zip;post-training update;storage
+2612.45989,Tiny Chess Networks Without Explicit Search,other,基础分析,2026-12-28,network compression;policy distillation;iterative pruning;chess;tiny network
+2612.45835,Adaptive operator inference via transport of learned dynamics across evolving subspaces,other,基础分析,2026-12-29,operator inference;model reduction;online adaptation;transport of dynamics
+2612.47041,ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090,other,基础分析,2026-12-30,LLM inference;memory-constrained;MoE compression;sparse KV;single GPU
+2612.45252,"Secondtake: 20-fold compression of calcium and voltage imaging, judged against a second recording of the same activity",other,基础分析,2026-12-29,neural signal compression;calcium imaging;voltage imaging;fair benchmark

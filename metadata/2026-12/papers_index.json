@@ -1,0 +1,635 @@
+{
+ "report_date": "2026-12-30",
+ "run_date": "2026-12-31",
+ "generated_at": "2026-12-31 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-28",
+  "R-2": "2026-12-29",
+  "R-1": "2026-12-30"
+ },
+ "dedup_source_branches": 79,
+ "historical_analyzed_ids_count": 1335,
+ "excluded_duplicate_ids": [
+  "2612.43732",
+  "2612.43859",
+  "2612.43935",
+  "2612.44317",
+  "2612.44438",
+  "2612.44502",
+  "2612.44512",
+  "2612.44586",
+  "2612.44671",
+  "2612.44913",
+  "2612.44916",
+  "2612.45159",
+  "2612.45180",
+  "2612.45276",
+  "2612.45354"
+ ],
+ "window_relevant_total": 35,
+ "new_papers_count": 35,
+ "new_per_day": {
+  "2026-12-28": 5,
+  "2026-12-29": 25,
+  "2026-12-30": 5
+ },
+ "window_candidates_per_day": {
+  "2026-12-28": 398,
+  "2026-12-29": 523,
+  "2026-12-30": 84
+ },
+ "total_papers": 35,
+ "categories": {
+  "quantization": 10,
+  "pruning": 4,
+  "other": 21
+ },
+ "analysis_levels": {
+  "深度精读": 10,
+  "基础分析": 25
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "abs_pages_fetched": 1774,
+  "abs_pages_failed": 0,
+  "window_candidates_reviewed": 1005,
+  "keyword_prefilter_hits": 205,
+  "keyword_hits_excluded_as_historical_duplicates": 15,
+  "title_review_no_keyword_hits": 800,
+  "title_review_extra_admitted": 0,
+  "window_note": "运行日五分类 /new 页最新公告日为 2026-12-30；v1=2026-12-30 的提交（84 篇候选）多数尚在美东 12-30 当日，本次入选 5 篇；v1=2026-12-29（523 篇候选）入选 25 篇；v1=2026-12-28（398 篇候选）入选 5 篇。",
+  "dedup_method": "窗口内（v1∈2026-12-28~30）1005 篇候选经语义复核入选 35 篇；关键词预筛 205 篇中 15 篇与 79 个历史远端 feature/arxiv-daily-* 分支的 tech_analysis.md 规范化 ID 集合（1335 个）重合而排除（昨日 2026-12-30 批次已分析）；零命中标题 800 篇逐条复核未新增。最终 35 篇与历史集合交集为 0。"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.46551",
+   "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 21:13",
+   "primary_subject": "Machine Learning (cs.LG) ; Hardware Architecture (cs.AR); Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 7
+   },
+   "one_line": "SLIM-Q 通过 ARM64 kernel 审计发现 Q2_K/TQ2_0 无 CPU_REPACK 内核造成的 decode/prefill 割裂，提出脚本域零反量化 BPE 闭包词表剪枝（248,320→182,528 token，−75.8 MiB，+0.0011 BPB 漂移、0/500 不一致项）与角色非对称混合量化（保护 full-attention/boundary/ffn_down，内部 DeltaNet/MoE gate-up 压到 Q2_K），在 Qwe"
+  },
+  {
+   "arxiv_id": "2612.45839",
+   "title": "TetraBack: Identifying and Correcting Optimization Bias in Microscaled 4-bit Training",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 11:11",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 6,
+    "innovation": 9,
+    "reproducibility": 6
+   },
+   "one_line": "清华/DeepSeek 团队发现 W4A4 QAT 中激活幅度与 Pre-FFN Norm 权重持续漂移（W4A4 相对 W4A16 的训练损失差距从 warmup 末 0.10% 扩大到训练末 0.97%），归因于 STE 忽略 group absmax scale 的梯度贡献，提出仅在反向恢复该 scale 路径的 TetraBack 修正（前向不变、零推理开销），在 3B–94B MoE 上一致降低训练损失、最高恢复激活量化引入损失差距的 41%，MoE-94B 21 "
+  },
+  {
+   "arxiv_id": "2612.46383",
+   "title": "DiTQ: Timestep-Aware Rotation-Efficient Diffusion Transformers Quantization",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 19:01",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "DiTQ 用时步感知重排分组（TAG）+ 动态尺寸局部旋转（DSPR）替代全量在线旋转，在 DiT-XL/2 的 ImageNet 256×256 W4A4、100 步采样下将 FID 较 ViDiT-Q 降低 2.42 点，而在线旋转计算量仅为全量旋转的 2.39%。"
+  },
+  {
+   "arxiv_id": "2612.46042",
+   "title": "FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 14:41",
+   "primary_subject": "Computation and Language (cs.CL) ; Hardware Architecture (cs.AR); Cryptography and Security (cs.CR); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "FLASHLight 提出\"量化诱导后缀衰减（QSD）\"现象与对应的前缀耦合重叠损失，先进行接口范围校准再以来自已部署 W4A4 验证器的分布为指导优化草稿旋转基，在 DFlash/DSpark 六个数据集上恢复 16 位草稿 99.0–100.2% 的接受长度（AL），批大小 1 下端到端吞吐较该参考高 36.2–36.7%。"
+  },
+  {
+   "arxiv_id": "2612.45446",
+   "title": "Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 03:04",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "Sol-Attn2 发现\"路由用的 token-to-block 质心分数\"与\"per-block key smoothing 需要的偏置\"是同一个量，提出 approximation-as-smoothing 统一执行与 Sol-Exp 直接 NVFP4 softmax，在 B300 上以 80% 稀疏度将 10 s MiniMax H3 视频生成的注意力加速 8.3 倍、端到端（免训练）加速 1.62–2.05 倍，全栈（Sol-Engine + W4A4 QAD）达 4"
+  },
+  {
+   "arxiv_id": "2612.45999",
+   "title": "Model-Specific Selection of Key and Value Codebooks for 2-Bit KV-Cache Quantization",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 02:26",
+   "primary_subject": "Artificial Intelligence (cs.AI) ; Computation and Language (cs.CL); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 7
+   },
+   "one_line": "论文将 KIVI 布局下 key/value 各配一个 2-bit 码本的选择问题化为 9 个候选配对的校准 NLL 最小化，在三款 ~3B 指令模型上使测试困惑度几何均值较 KIVI 降低 28.53%、较硬端点量化降低 21.30%、较全局统一的 S³/S³ 降低 6.34%，且推理零额外开销。"
+  },
+  {
+   "arxiv_id": "2612.46560",
+   "title": "Non-Orthogonal Binary Hypercube Quantization for Discrete Visual Tokenization",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 21:18",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI); Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "非正交二元超立方量化用可学习生成器 W∈R^{D×b} 合成 2^b 个各向异性码字，配合瞬态 Split-ADMM、共享耦合 GPU Ising 求解器（BlockExactGEMM）、谱锥 Projected-EMA 与平均场 Rényi-2 熵正则四项训练技术，在 CIFAR-10 20-bit 基准上以仅 1.6 KB 码本取得最优 4-seed rFID32（9.61±0.11）与严格离散 DiT-Flow gFID32（17.93±0.37，4/4 种子全胜 LF"
+  },
+  {
+   "arxiv_id": "2612.45643",
+   "title": "PRISM: Precision Recovery through Importance and Sensitivity Mapping in Quantized DINOv3 Vision Models",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 06:57",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "PRISM 在量化器/探针/数据集/预算严格受控的条件下系统比较 8 种选择方法 × 5 种恢复粒度，发现 5% 预算下梯度加权选择可恢复 88.0–90.6% 的精度损失；在 RTX 5080 Laptop 的 NVFP4 原生部署上，5%（ViT）/2%（ConvNeXt）通道恢复即把模型拉回 BF16 精度 0.14 个百分点以内，同时省 68% 常驻显存、批 32 吞吐高 32%。"
+  },
+  {
+   "arxiv_id": "2612.45785",
+   "title": "BaseQuant: High-Fidelity Quantisation for Local LLM Inference",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 10:18",
+   "primary_subject": "Computation and Language (cs.CL) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 6,
+    "reproducibility": 4
+   },
+   "one_line": "BaseQuant 把逐张量混合格式（K-quants/i-quants）、imatrix 校准感知取整与 GPTQ、以及匹配真实部署分布（agentic 工具调用、推理链、代码、数学、多语言）的校准数据组合起来，发布的 7 个 Medium 尺寸模型（dense 与 MoE，从 0.65B-active MoE 到 140 GB 文件）全部比同尺寸参考量化（Unsloth / Aleph Alpha）更接近 BF16，其中 Bienenelfe-Mini 的 KL 散度约为"
+  },
+  {
+   "arxiv_id": "2612.45583",
+   "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 05:32",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "CacheSplice 提出双相量化（GPU 存 2/4-bit 低位 KV 用于草稿、主机内存存互补残差位，合起来每元素一个 8-bit 码）与稀疏验证（只对注意力高分条目拼接残差位恢复 8-bit，其余用低位），在 A100 上 GPU 侧 KV 显存最多降低 5.5×、解码吞吐最高提升 3.3×（对 vLLM），同时 RULER/LongBench/NIAH 精度与 BF16 的差距在 1 个百分点以内。"
+  },
+  {
+   "arxiv_id": "2612.46404",
+   "title": "Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 19:16",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "HARP 把容量分配与通道选择解耦，用免校准的层次化容量分配器（HCA，从预训练权重集中度导出层/专家优先级、分三档硬件对齐宽度）在 50% 剪枝下把跨任务平均保留性能（MRP）提升 9.2–15.9 个百分点，单卡 H20 上省 27–30 GiB 并带来 1.13–1.26× prefill、1.02–1.21× 端到端加速。"
+  },
+  {
+   "arxiv_id": "2612.46192",
+   "title": "TROPICS: Tropical Geometry for Structured Neural Network Compression through Zonotope Approximation",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 16:29",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "TROPICS 把神经元映射为 zonotope 生成元，K-means 聚类合并（输入取均值、输出求和）+ 尺度因子恢复能量 + 尾部幅度剪枝，在 VGG16-BN/CIFAR-10 上以 84.7% 参数削减仅掉 0.58% 精度，且在 ≥87.6% 极端压缩率下明显优于 Neuron Merging。"
+  },
+  {
+   "arxiv_id": "2612.43735",
+   "title": "SHED: Decoupling Parametric Knowledge from Agentic Capabilities in Large Language Models",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 00:10",
+   "primary_subject": "Artificial Intelligence (cs.AI) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "SHED 用免训练的专家打分（按执行与证据使用引起的 post-normalization 偏移，并对短动作与 passages 辅助答案 token 做特异性加权）指导专家剪枝，50% 剪枝把闭卷回忆压到母模型 40% 以下，同时保住 89% 开卷精度与 88% 交互分数，8K KV 并发容量翻倍。"
+  },
+  {
+   "arxiv_id": "2612.46319",
+   "title": "Towards Green JPEG AI Decoding via Dual-Stage Mixed-Norm Clipping",
+   "category": "pruning",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 18:02",
+   "primary_subject": "Artificial Intelligence (cs.AI) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "双阶段变分框架在 Frobenius 距离目标下做列级 ℓ∞ 约束裁剪：第一阶段 F-MNC 以径向约束保 query-key 秩一结构（闭式解、复杂度 O(c²n)→O(cn)），第二阶段闭式逐元素裁剪诱导注意力列稀疏，Kodak 上五档工作点注意力 MACC 降 36.21%–48.18%、平均 PSNR 损失 <0.55 dB。"
+  },
+  {
+   "arxiv_id": "2612.46189",
+   "title": "Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 16:26",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "通过 1,000 条独立 prompt 追踪固定相对位置 KV tile 在长 rollout 中的注意力质量保持度，把头部分为稳定头（复用离线 tile 选择）与非稳定头（离线校准逐 query-tile 预算、在线只选位置），30 s LongLive 视频上相对全注意力取得 1.74× 扩散加速且保真度为各稀疏方法中最佳。"
+  },
+  {
+   "arxiv_id": "2612.46412",
+   "title": "BlockFit: Fitting Block Summaries for Sparse Video Attention",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 19:19",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "BlockFit 以采样的 query 为探针、按其注意力权重把输出残差分配到摘要更新中，联合优化代表 value 与每头共享的注意力权重乘子（二次上界给出闭式单因子分解解），并给出\"联合拟合不差于只拟合代表 value\"的理论保证，五个 Wan2.2 场景下同精确块比例（19.96%）对 Spark 平均 PSNR +1.169 dB。"
+  },
+  {
+   "arxiv_id": "2612.45079",
+   "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 00:05",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 5
+   },
+   "one_line": "观察到目标模型的一组注意力头在 4K–1M 范围内始终主要关注\"答案所在句\"，LEND 让草稿层就近读写、通过这组头的冻结副本直接读目标模型的 KV cache（草稿 KV 固定大小、训练完全不变），4K 训练的草稿零改动外推到 1M（200 倍），Qwen3.5-4B 上 32K–1M 平均接受长度 4.91（对 DSpark 1.87、长上下文训练 3.73）。"
+  },
+  {
+   "arxiv_id": "2612.47059",
+   "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-30",
+   "v1_local": "2026-12-30 01:56",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "BIFOCAL 草稿只保 O(1) 近端私有 ring，远端直接从目标 KV cache 读取（一个目标层做无参数选择器），MLA 目标上近远共享压缩布局；GQA 目标上近远子空间不齐会饿死末层远端注意力，故引入 BIFOCAL-ANCHOR（在目标 KV 基上学习局部残差对齐），128K 下私有草稿 KV 削减 >99.6% 且无需 host offload。"
+  },
+  {
+   "arxiv_id": "2612.46492",
+   "title": "When Faster Tokens Slow Down Reasoning: Exact-Decode Early Stopping Beyond Per-Token Approximation",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 20:21",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "论文证明\"步级误差 → 推导链变长 → 截断与精度损失 → 每正确答案耗时反而上升\"的几何级联公式，提出保持中间推导精确、只在\"何时停\"上做决策的 ContraStop（用竞争性答案替换测试停止是否稳健，在线校准停止点），五个基准四个模型固定设置下大幅减少 token 与截断且保精度，多倍加速。"
+  },
+  {
+   "arxiv_id": "2612.45573",
+   "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 05:18",
+   "primary_subject": "Computation and Language (cs.CL)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "BRACE-KV 把\"稳定预算需求\"定义为任务分首次进入 FullKV 容差带的最小预算，并证明分配不足由每请求单一临界分数刻画，可在 held-out 数据上校准决策阈值、以高概率保证未来欠分配风险不超用户目标；LongBench 上四个 8B 设置中临界分数校准策略平均仅用 FullKV 的 38.86% 预算，达到同风险限下固定策略 2.32 倍省。"
+  },
+  {
+   "arxiv_id": "2612.46198",
+   "title": "Weight approximation error is a poor guide to image quality in diffusion U-Nets",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 16:32",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 5,
+    "innovation": 8,
+    "reproducibility": 7
+   },
+   "one_line": "通过把 3×3 卷积核投影到低维子空间并免重训练生成图像的受控实验，证明权重逼近误差是糟糕的质量指南：同样误差下，保留卷积核中心权重的那一维虽误差更大，却使六个模型 FID 降 41–53%，而保留相邻权重反而使 FID 升 12–27%；同等总误差下只动高分辨率外层比只动低分辨率内层伤害大得多。"
+  },
+  {
+   "arxiv_id": "2612.45547",
+   "title": "False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 04:43",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "用编码端 K 次重编码轨道量化不稳定性（所有测试生成解码器均呈重尾；最低码率下 97% 图像的波动超过 MSE 参考的 95 分位，0.164 bpp），并以 conformal risk control（每档 α/M）给出\"有害生成输出概率 ≤α\"的分层部署保证，路由分数对 top-10% DINOv2 特征误差检出 AUROC ≥0.996。"
+  },
+  {
+   "arxiv_id": "2612.44283",
+   "title": "Native Spatio-temporal 4D Variational AutoEncoder",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 13:38",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "编码器与解码器全程保留显式时空坐标（部分/完整 4D 内容皆可编码），配合局部 4D 窗口注意力（灵活时间压缩比）与可微稀疏体素光栅化损失，4D 重建保真度与 latent 结构一致性均超过点图/光流式 VAE，并支持训练视频条件 4D 扩散模型。"
+  },
+  {
+   "arxiv_id": "2612.44564",
+   "title": "RT-B: Bidirectional Neural Video Compression Towards Real-Time Decoding",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 17:50",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "RT-B 借鉴传统编码器\"精确运动搜索 + 块级矢量\"原则，编码端用点轨迹（经中间帧改善长程对齐）+ 多追踪器/成对光流集成提供互补候选，native-pool 融合在粗网格上保留精确运动指引，1080p 完整码流对 VTM-17.0 RA 取得 −2.74% BD-rate（匹配 YUV-PSNR），解码 57.68 FPS、帧间解码 224.4 kMACs/像素。"
+  },
+  {
+   "arxiv_id": "2612.44113",
+   "title": "1080p Video Transmission at 1 kbps",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 10:12",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "在 AI Flow 框架中以 RGB 关键帧建立视觉状态、压缩单目深度序列作动作代理，冻结生成模型条件合成原生 1080p@24fps；108 条序列上 6 fps 深度 + 选择性 RGB 刷新均码率 6.44 kbps，单关键帧 + 1.5 fps 深度降至 2.33 kbps（DISTS 0.085→0.102），八条精选序列单关键帧配置平均 0.90 kbps。"
+  },
+  {
+   "arxiv_id": "2612.45600",
+   "title": "Learning Adaptive Metadata for Generative Space-Time Video Super-Resolution",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 05:59",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "MetaST 让像素锚点与结构元数据在同一字节预算内竞争，轻量 Metadata Value Predictor 从离线接收端响应学习各候选的重建价值并指导分配（无需发送端重建）；HC-Meta 基准上无损锚参考预算下比最强纯像素基线平均 PSNR +3.0 dB，学习估值回收 oracle 分配的 79.4% 增益、regret 较纯率预测器降 33%。"
+  },
+  {
+   "arxiv_id": "2612.46762",
+   "title": "FasterOmni: Training-Free Codec-Aware and Pipeline-Accelerated Inference for Omnimodal Video Reasoning",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 23:06",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV) ; Multimedia (cs.MM)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "FasterOmni 在压缩 GOP 域直接工作（免解码/编码），双阈值 I 帧供给门（N_min=4、N_floor=24）+ 均匀 I 帧采样（可证 minimax 最优时间覆盖）+ KL 校准的视觉 token 撤回（Qwen 第 19 层 VTW19）+ 异步预取与跨查询特征缓存，1,322 问 766 视频上端到端 3.32× 加速（后续问 5.64×）、峰值显存 −18.2%（30.05→24.58 GiB）、精度 76.85% vs 78.21%（p=0.063"
+  },
+  {
+   "arxiv_id": "2612.46915",
+   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-30",
+   "v1_local": "2026-12-30 00:44",
+   "primary_subject": "Artificial Intelligence (cs.AI) ; Computation and Language (cs.CL); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "四个推理模型上加入候选事实使多跳精度降 10.4–24.0 pp（长度/位置对照恢复 9.4–15.9 pp，确认元凶是候选数量而非长度）；注意力归因 + 高斯缩放律揭示\"背景稀释\"机制，只在推导中提到的 0.23% 行上刷新全层 key/value 即可修复 86.6% 的误读（缓存零增长），而无后缀重放的原地覆盖仅修 3.1%。"
+  },
+  {
+   "arxiv_id": "2612.46935",
+   "title": "Diffusion Caching with Direct Displacement Calibration",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-30",
+   "v1_local": "2026-12-30 00:51",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "DDC 用每网格 24 对轨迹为每个多步跳跃拟合一个位移系数（从记录的稀疏状态直接近似到下一完整采样状态），在 Qwen-Image 两个网格的固定学生状态上 12 个 held-out 场景-网格对比全部更准地复现教师运动，11–12 次模型评估下在线生成加速 2.65–4.06×，盲转录文本匹配保留 317/399（对照最佳缓存 256）。"
+  },
+  {
+   "arxiv_id": "2612.47016",
+   "title": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-30",
+   "v1_local": "2026-12-30 01:41",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 7,
+    "reproducibility": 5
+   },
+   "one_line": "SEU-Mem（未压缩近端 FIFO + 离散事件库 + 16 字节四标头 + [0,1]⁸ 集合特征 + 不混合 BoundaryKeep 连接）在 >28 万次评测上归纳三条经验定律：结构先验修复（去索引截断与 tanh 饱和：93.75%→0.00%）使零参数版达 43.75% Main-96；等字节空-时池化（64→16 token/槽、7→25 时间点）全面提升六策略族（EgoSchema +1.40~+3.60 pp）；存储翻倍因 softmax 稀释反降 QA（"
+  },
+  {
+   "arxiv_id": "2612.46812",
+   "title": "One BF16 Step Away: Why Model Merges Jump and Post-Training Updates Compress Well",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 23:38",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 9,
+    "reproducibility": 7
+   },
+   "one_line": "十个语言模型中 49–65% 的被改权重恰好相对母模型移动一个 BF16 步，无中间 BF16 值可取，份额跨过半点时这些权重一起翻转，导致合并行为跳变（安全模型份额 49%→51% 使拒答率 +19.6 pp，FP32 下仅 +1.6 pp）；同一性质使后训练更新可被 StepZip 以原大小 6–16% 无损存储（4–8% 即可运行版保留三个 RLVR 模型的大部分推理增益）。"
+  },
+  {
+   "arxiv_id": "2612.45989",
+   "title": "Tiny Chess Networks Without Explicit Search",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-28",
+   "v1_local": "2026-12-28 21:37",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "策略蒸馏 + transformer 块循环 + 带再生（regrowth）的剪枝 + 规则特征工程，把网络压到 5k–979k 参数：8,499 权重（fp16+1-bit mask 约 20.9 KB）即可与 Stockfish 最低档（1320 分）战平，16,498 权重的模型决定性击败 Stockfish 1320 并与 Maia 1900 战平。"
+  },
+  {
+   "arxiv_id": "2612.45835",
+   "title": "Adaptive operator inference via transport of learned dynamics across evolving subspaces",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 11:07",
+   "primary_subject": "Numerical Analysis (math.NA) ; Machine Learning (cs.LG); Computational Physics (physics.comp-ph); Machine Learning (stat.ML)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "自适应框架让降阶子空间与学习动力学随偶发校正信号在线共适配，核心挑战\"学习算子与回归记忆在演化子空间间的传输\"由两种传输规则解决（正交规则投影回归数据、斜投影规则投影动力学本身并随迁回归记忆，后者在大子空间变化下显著更鲁棒），配合平方根递归最小二乘，轨迹精度较静态 OpInf 提升一至两个数量级。"
+  },
+  {
+   "arxiv_id": "2612.47041",
+   "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-30",
+   "v1_local": "2026-12-30 01:50",
+   "primary_subject": "Neural and Evolutionary Computing (cs.NE) ; Computation and Language (cs.CL); Distributed, Parallel, and Cluster Computing (cs.DC)",
+   "scores": {
+    "accuracy": 9,
+    "compression": 9,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "ZeroLattice（C++20/CUDA 独立引擎）发现 MoE 权重的 4-bit 原生仍要 58 GB，且每 token 读写字节 87.7% 是非 MoE 部分，于是以混合精度压缩 + 双流执行 + 快速词表筛选 + 2-bit 稀疏 KV（hugepage/NVMe 分层）+ 压缩投机草稿与精确循环状态回滚，在 420 W 功耗锁定下把 95B 完整装进 32 GB VRAM（零权重 offload），320–333 tok/s 解码、10k tok/s pref"
+  },
+  {
+   "arxiv_id": "2612.45252",
+   "title": "Secondtake: 20-fold compression of calcium and voltage imaging, judged against a second recording of the same activity",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2026-12-29",
+   "v1_local": "2026-12-29 01:53",
+   "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 7,
+    "reproducibility": 6
+   },
+   "one_line": "48 条公开记录（12 个实验室）+ 公平验收规则（Suite2p/CaImAn 在解码影片上找到的细胞与原记录的距离，不得远于同一活动的第二次模拟记录）；保\"每个像素值 + 粗量化步\"的有损存储在 40 条 held-out 记录上满足全部十条条件、体积为原始 1/20；字段标准的 Anscombe codec 仅 4.5×、x265 在 20× 下五项不达标。"
+  }
+ ]
+}
