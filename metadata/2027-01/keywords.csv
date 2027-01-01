@@ -1,0 +1,7 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.50965,Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving,quantization,深度精读,2027-01-01,quantization;MoE serving;activation compression;bidirectional codec;adaptive precision
+2612.50850,The Gauge of Low-Precision Fast Matrix Multiplication,quantization,深度精读,2027-01-01,quantization;fast matrix multiplication;gauge freedom;numerical error;FP8 scaling
+2612.51084,Understanding the Principles and Techniques of Efficient LLM Inference,other,基础分析,2027-01-01,LLM inference;switching threshold;prefill GPU decode CPU;latency analysis;survey
+2612.51096,"Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",other,基础分析,2027-01-01,GRPO token squeezing;looped transformer;scaffolding compression;controlled study
+2612.50992,OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning,other,基础分析,2027-01-01,context compaction;omni-modal agentic RL;hypergraph memory;OmniPlex-RL
+2612.51042,Peacodec: Automatic Compressor Discovery with AI,other,基础分析,2027-01-01,compressor discovery;recursive self-improvement;agent;Peacodec

@@ -1,0 +1,68 @@
+arxiv_id,title,category,analysis_level,v1_date,keywords
+2612.47642,NeoNTT: Unifying Spatial and NTT-Based Convolution for Quantized CNNs,quantization,深度精读,2026-12-30,quantization;NTT;spatial convolution;INT8;FPGA;DSP sharing;packing
+2612.48743,"GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",quantization,深度精读,2026-12-31,quantization;GGUF;speculative decoding;lossless;inference engine;cache reuse
+2612.49790,What Does a Compressed AI Safeguard Miss? Counting the Detections Lost After Quantization,quantization,深度精读,2026-12-31,quantization;safety guardrail;compressed model audit;detection loss;measurement
+2612.50003,OARS-KV: Output-Aware Ranking with Query-Aware Static Allocation for Mixed-Precision KV Cache Quantization,quantization,深度精读,2026-12-31,quantization;KV cache;mixed precision;output-aware ranking;static allocation
+2612.50015,Does Calibration Data Matter for Static Key-Channel Selection in Mixed-Precision KV Cache Quantization?,quantization,深度精读,2026-12-31,quantization;KV cache;calibration data;key channel selection;cross-domain sharing
+2612.48034,WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention,quantization,深度精读,2026-12-30,quantization;INT4;KV cache;wave-aware split;decode attention;analytical model
+2612.49620,ReCast: Compressing Recurrent Checkpoints with Three Inputs,quantization,深度精读,2026-12-31,quantization;recurrent checkpoint;compression;three-input recurrence;total variation
+2612.47407,Neither Prefixes nor Expansions: Learning and Mixing Sparse Representations of Text Embeddings,quantization,深度精读,2026-12-30,quantization;text embedding;sparse representation;prefix-free coding;MORSE
+2612.48059,The Precision Trap in Continual Low-Precision Adaptation,quantization,深度精读,2026-12-30,quantization;continual adaptation;low precision;singular vector leakage;precision trap
+2612.50566,Low-Power GELU-Induced Dynamic Precision for Feed-Forward Networks in Transformers,quantization,深度精读,2026-12-31,quantization;GELU;dynamic precision;low power;FFN;error decay ratio
+2612.48228,Not Every Loop Needs Every Bit: Adaptive Low-Bit Reuse for Looped Language Models,quantization,深度精读,2026-12-30,quantization;looped language model;adaptive bit reuse;identical-scale folding;error correction
+2612.49014,Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache,quantization,深度精读,2026-12-31,quantization;KV cache;transform coding;3-bit;Hadamard;training-free
+2612.50180,AQSpike: Efficient FPGA Hardware Generation for Spiking Neural Networks,quantization,深度精读,2026-12-31,quantization;SNN;FPGA;integer pipeline;spiking;bit-exact
+2612.48579,MambaMolt: Low-Rank Recurrent State Truncation with Iterative SVD Update for Memory-Efficient Hybrid Mamba Inference,quantization,深度精读,2026-12-30,quantization;Mamba;low-rank truncation;iterative SVD;recurrent state;memory efficient
+2612.50328,EntroMCU: A Hardware-Algorithm Vision for LLM Inference on Microcontrollers,quantization,深度精读,2026-12-31,quantization;microcontroller;entropy coding;mixed precision;LLM inference
+2612.50297,Rounding Errors and Bit Allocation in Mamba Language Models,quantization,深度精读,2026-12-31,quantization;Mamba;rounding error;bit allocation;rotation;row grouping
+2612.47238,Precision-Aware Training of Binary-Weight Classifiers on Coupled-Oscillator Ising Chips,quantization,深度精读,2026-12-30,quantization;binary weight;Ising chip;coupled oscillator;precision-aware training
+2612.47715,"Quantisation Preserves Accuracy, Not Resistance to Pressure: A Four-Check Audit of Quantised Language Models",quantization,深度精读,2026-12-30,quantization;behavioral audit;sway drift;accuracy preservation;four-check audit
+2612.50342,MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs,quantization,深度精读,2026-12-31,quantization;MXFP4;bit-plane decomposition;Blackwell MoE;per-request precision
+2612.50598,"Serving π0.5 on One Intel Arc Pro B70: Accuracy, Latency and Moving Scenes",quantization,深度精读,2026-12-31,quantization;VLA;FoldQuant;low-power GPU;error folding;decomposition identity
+2612.48467,SphereRoute-Nano: Deploying a 63.5 MiB CPU-Native Hypersphere Router for Edge Routing and Local Wiki Retrieval,pruning,基础分析,2026-12-30,pruning;hypersphere router;CPU-native;edge deployment;extreme compression
+2612.50731,PURGE: Extreme MoE Pruning via Joint Reconstruction with Functional Token Weighting,pruning,基础分析,2026-12-31,pruning;MoE;joint reconstruction;functional token weighting;extreme pruning
+2612.47585,Recovering Pruned MoEs by Adapting Expert Outputs,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;MoE recovery;expert output adaptation;pruned model
+2612.47972,Learning from Reflection: On-Policy Self-Distillation for Text-to-Image Generation,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;self-distillation;text-to-image;on-policy;reflection
+2612.47028,Towards Efficient Consistency Models via Variance-Reduced Distillation,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;consistency model;variance-reduced;efficient sampling
+2612.49851,Fiber-wise Wasserstein Gradient Flow Distillation for One-step Generation with Concept Unlearning,knowledge_distillation,基础分析,2026-12-31,knowledge distillation;Wasserstein gradient flow;one-step generation;concept unlearning
+2612.49813,Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation,knowledge_distillation,基础分析,2026-12-31,knowledge distillation;Tikhonov adapters;backpropagation-free;self-distillation;LLM adaptation
+2612.47627,PA-Tree: Sparse CDF Distillation for Sampling-Aware Speculative Decoding,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;CDF distillation;sampling-aware;speculative decoding;PA-Tree
+2612.47858,ADAPTIVE: Geometry-Aware Compression for Offline Distillation,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;offline distillation;geometry-aware compression;ADAPTIVE
+2612.49651,How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R,knowledge_distillation,基础分析,2026-12-31,knowledge distillation;anti-spoofing;XLS-R;student capacity;transfer data
+2612.47240,Dory2.0 4B: A Looped Language Model That Teaches Itself,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;looped language model;self-taught;Dory2.0;self-improvement
+2612.47734,How Much Speedup Is Left for Speculative Decoding on MoE Models?,knowledge_distillation,基础分析,2026-12-30,knowledge distillation;speculative decoding;MoE;speedup upper bound;analysis
+2612.49951,DChord: Schema-Aware Speculative Decoding for Structured Generation,knowledge_distillation,基础分析,2026-12-31,knowledge distillation;schema-aware;speculative decoding;structured generation;DChord
+2612.49677,Overthinking Contagion Collapse: Finite-Budget Thinking-Mode Distillation Failure and Zero-Teacher RL Recovery,knowledge_distillation,基础分析,2026-12-31,knowledge distillation;thinking-mode distillation;finite budget;failure analysis;RL recovery
+2612.50068,Turning Disagreement Into Supervision: Clipped-Token Suppression in On-Policy Self-Distillation,knowledge_distillation,基础分析,2026-12-31,knowledge distillation;on-policy self-distillation;clipped-token suppression;disagreement
+2612.49553,"When to Resize, When to Prune? Training-Free Visual Token Compression via Rate-Distortion Routing and On-Manifold Selection",other,基础分析,2026-12-31,visual token compression;rate-distortion routing;on-manifold selection;training-free
+2612.48193,"Prune in Token Space, Recover in Logit Space: Residual Visual Compression for Efficient Diffusion VLMs",other,基础分析,2026-12-30,visual token compression;residual compression;logit recovery;diffusion VLM
+2612.50011,Blind Drift: Visual Token Compression Pushes Video-LLMs Toward Answering Without Seeing,other,基础分析,2026-12-31,visual token compression;blind drift;video LLM;failure mode;audit
+2612.47583,ClipForest: Exploiting Anatomical Continuity for Visual Token Compression in 3D Medical Images,other,基础分析,2026-12-30,visual token compression;3D medical image;anatomical continuity;ClipForest
+2612.48955,ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation,other,基础分析,2026-12-31,video generation;residual-centric inference;spacetime autoregressive;ResAR
+2612.48432,PhysCache: Training-Free Physics-Aware KV Cache Compression for Spatiotemporal Forecasting,other,基础分析,2026-12-30,KV cache compression;physics-aware;spatiotemporal forecasting;training-free;PhysCache
+2612.50393,"Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",other,基础分析,2026-12-31,KV cache;early-exit prefill;hybrid linear attention;state rewrite
+2612.48839,"InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",other,基础分析,2026-12-31,KV cache;bit-reproducible inference;long reasoning;invariance;InvariKV
+2612.50290,From Adjacency to Similarity: Mitigating Periodic Weak Spots in Compressed Sparse Attention Indexers,other,基础分析,2026-12-31,sparse attention indexer;periodic weak spots;similarity routing;mitigation
+2612.47797,BrowSA: Semantic Aware Sparse Attention for Web Agents with KV cache packing,other,基础分析,2026-12-30,sparse attention;web agent;semantic aware;KV cache packing;BrowSA
+2612.49771,Timetable: Serving LLM Agents with Efficiency Contexts,other,基础分析,2026-12-31,LLM agent serving;efficiency context;context management;Timetable
+2612.49335,"Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",other,基础分析,2026-12-31,edge LLM agent;tool use;aggressive compilation;conservative release;Assayer
+2612.48768,Simeron Recall pairs dual-plane retrieval with encrypted and one-bit memory,other,基础分析,2026-12-31,one-bit memory;dual-plane retrieval;encrypted memory;Simeron Recall
+2612.47674,Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets,other,基础分析,2026-12-30,unified memory;KV-sandbox slab swapping;local AI agent fleet;co-packing
+2612.48999,Reprise: Adapting Post-Trained Reasoning Language Models for Looping,other,基础分析,2026-12-31,looped reasoning model;post-trained adaptation;looping;Reprise
+2612.48144,Unified video compression for human and machine vision,other,基础分析,2026-12-30,video compression;human and machine vision;unified codec
+2612.47693,ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?,other,基础分析,2026-12-30,2D hand pose;byte budget;extreme compression;ByteHand
+2612.48925,Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts,other,基础分析,2026-12-31,context retention;online semantic;long-horizon LLM;what to keep
+2612.50232,Cache Complete Cone Prefill for Local-Attention Decoders,other,基础分析,2026-12-31,local attention decoder;complete cone prefill;caching
+2612.50343,Decoupling Time and State: Non-Autonomous Semi-Linear Caching for Diffusion and Flow Transformers,other,基础分析,2026-12-31,semi-linear caching;diffusion transformer;flow transformer;non-autonomous
+2612.50550,A 60.6 mW 0.386 mm^2 Automatic Speech Recognition Accelerator with K/V Local Token Merging and Phase-Aware Scheduling,other,基础分析,2026-12-31,ASR accelerator;K/V token merging;phase-aware scheduling;low power
+2612.49216,SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference,other,基础分析,2026-12-31,LM-head caching;cross-turn reuse;small language model;SLMCoach
+2612.48709,"Cache Once, Adapt Loops in Looped Diffusion Language Models",other,基础分析,2026-12-30,looped diffusion LM;cache once;loop adaptation
+2612.48623,CacheUp: Incremental Cache Transfer When Hybrid Language Models Take Turns,other,基础分析,2026-12-30,incremental cache transfer;hybrid language model;CacheUp
+2612.50670,"Smaller Classifiers, Same Decisions: When Does Compression Save Work?",other,基础分析,2026-12-31,classifier compression;decision preservation;work saving;theoretical analysis
+2612.48556,Binary Attention: Towards Computationally Efficient Large Language Models,other,基础分析,2026-12-30,binary attention;computation efficient LLM;1-bit attention
+2612.47859,Red-Teaming Reasoning Monitors by Compressing Hidden Scratchpads,other,基础分析,2026-12-30,reasoning monitor;red-teaming;hidden scratchpad compression;attack
+2612.48325,ProCal-Omni: Zero-Eviction Calibration for Duration-Driven Modality Starvation in Audio-Visual LLMs,other,基础分析,2026-12-30,audio-visual LLM;zero-eviction calibration;modality starvation;ProCal-Omni
+2612.48986,Letting LLMs' Own Predictions Guide Context Compression through Attention Write Projections,other,基础分析,2026-12-31,context compression;attention write projection;prediction guided
+2612.49230,TokenDSP: Training-Free Prompt Compression via Spectral Residual and Information-Theoretic Analysis of Token Embeddings,other,基础分析,2026-12-31,prompt compression;spectral residual;information-theoretic;TokenDSP;training-free
+2612.50036,Routing by Block Summaries Can Miss High-Scoring Keys in Compressed Sparse Attention,other,基础分析,2026-12-31,sparse attention;routing by block summaries;high-scoring keys miss;failure analysis
+2612.50540,BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression,other,基础分析,2026-12-30,chain-of-thought compression;uncentered brevity bonus;BB-GRPO;RL

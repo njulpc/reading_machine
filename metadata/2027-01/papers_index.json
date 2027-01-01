@@ -1,0 +1,162 @@
+{
+ "report_date": "2027-01-01",
+ "run_date": "2027-01-02",
+ "generated_at": "2027-01-02 Asia/Shanghai",
+ "query_window": {
+  "R-3": "2026-12-30",
+  "R-2": "2026-12-31",
+  "R-1": "2027-01-01"
+ },
+ "dedup_source_branches": 80,
+ "historical_analyzed_ids_count": 1370,
+ "excluded_duplicate_ids": [
+  "2612.46915",
+  "2612.46935",
+  "2612.47016",
+  "2612.47041",
+  "2612.47059"
+ ],
+ "window_relevant_total": 73,
+ "new_papers_count": 6,
+ "new_per_day": {
+  "2026-12-30": 29,
+  "2026-12-31": 38,
+  "2027-01-01": 6
+ },
+ "window_candidates_per_day": {
+  "2026-12-30": 515,
+  "2026-12-31": 527,
+  "2027-01-01": 103
+ },
+ "total_papers": 6,
+ "categories": {
+  "quantization": 2,
+  "pruning": 0,
+  "knowledge_distillation": 0,
+  "other": 4
+ },
+ "analysis_levels": {
+  "深度精读": 2,
+  "基础分析": 4
+ },
+ "scan_evidence": {
+  "categories_scanned": [
+   "cs.LG",
+   "cs.CL",
+   "cs.CV",
+   "cs.AI",
+   "cs.AR"
+  ],
+  "list_pages": [
+   "new",
+   "recent"
+  ],
+  "abs_pages_fetched": 1612,
+  "abs_pages_failed": 0,
+  "window_candidates_reviewed": 1145,
+  "keyword_prefilter_hits": 237,
+  "keyword_hits_excluded_as_historical_duplicates": 5,
+  "title_review_no_keyword_hits": 908,
+  "title_review_extra_admitted": 0,
+  "window_note": "运行日五分类 /new 页最新公告日覆盖 2026-12-30；窗口候选 1145 篇（v1=2026-12-30 共 515 篇、2026-12-31 共 527 篇、2027-01-01 共 103 篇），经语义复核入选 74 篇。",
+  "dedup_method": "窗口内（v1∈2026-12-30~2027-01-01）1145 篇候选经语义复核入选 73 篇；关键词预筛命中且与 80 个历史远端 feature/arxiv-daily-* 分支的 tech_analysis.md 规范化 ID 集合（1370 个）重合的 5 篇已排除（46915/46935/47016/47041/47059，其中 47041/47059 为昨日 2026-12-31 批次已分析）；零命中标题逐条复核未新增。最终 73 篇与历史集合交集为 0。"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2612.50965",
+   "title": "Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2027-01-01",
+   "v1_local": "2027-01-01 01:30",
+   "primary_subject": "Distributed, Parallel, and Cluster Computing (cs.DC) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 9,
+    "reproducibility": 4
+   },
+   "one_line": "Tangra 的 Riptide 双向边界编解码器（前向/返回独立配置精度、Hadamard 旋转逆变换折叠进 FFN 输入权重、精度切换零开销）+ 步分桶在线速率控制器，固定精度下中位 TPOT 比 BF16 最多降 2.2 倍、输出吞吐最多升 2.03 倍；在 DS-MoE-16B 生产对话 trace 上，控制器以固定 6-bit 延迟的 4% 之内把标定质量成本降低 7.8 倍。"
+  },
+  {
+   "arxiv_id": "2612.50850",
+   "title": "The Gauge of Low-Precision Fast Matrix Multiplication",
+   "category": "quantization",
+   "analysis_level": "深度精读",
+   "v1_date": "2027-01-01",
+   "v1_local": "2027-01-01 00:40",
+   "primary_subject": "Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 6,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "在舍入误差模型下证明该误差随行大小失配增长且被全矩阵平均误差掩盖；解法是先逐行归一化再混合、事后恢复尺度（不改变精确乘积），再离线校准每层的块混合系数；8 个 6B–14B 模型上把长上下文 FP8 相对 BF16 的 KL 散度比基线快矩阵乘法降低约 35%（34.81%），H20 上 FP8 预填充延迟再降约 5%，且 gauge 无需重拟合即可迁移到 MXFP8/NVFP4。"
+  },
+  {
+   "arxiv_id": "2612.51084",
+   "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2027-01-01",
+   "v1_local": "2027-01-01 02:28",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 6
+   },
+   "one_line": "论文建立\"切换阈值\"理论：当 prompt 长度落在特定区间时 prefill 用 GPU、decode 切 CPU 可降低端到端延迟，给出预测误差额外延迟界与 ±5% 吞吐不确定性下的最坏阈值；应用到已发表的 20 个模型-设备配置，19 个名义下阈值为止、16 个在 ±5% 变化下仍为正。"
+  },
+  {
+   "arxiv_id": "2612.51096",
+   "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2027-01-01",
+   "v1_local": "2027-01-01 02:32",
+   "primary_subject": "Computation and Language (cs.CL) ; Machine Learning (cs.LG)",
+   "scores": {
+    "accuracy": 7,
+    "compression": 7,
+    "innovation": 8,
+    "reproducibility": 5
+   },
+   "one_line": "在 TML 26.4B MoE 12 循环层模型上用程序生成的 d-hop 指针追踪做受控 GRPO：预算挤压的 L=3（R2）比同样挤压的 L=1（R1）token 少 30–37%（d=12 时 93.9 vs 148.5）且 320-token 上限下保持 95.8–100% 准确率，但双层逐循环线性探针显示模型学到的是\"脚手架压缩\"（更省 token 的文本推理模板）而非把计算移入隐空间组合。"
+  },
+  {
+   "arxiv_id": "2612.50992",
+   "title": "OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2027-01-01",
+   "v1_local": "2027-01-01 01:49",
+   "primary_subject": "Machine Learning (cs.LG) ; Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 8,
+    "innovation": 8,
+    "reproducibility": 4
+   },
+   "one_line": "OmniPlex-RL 在上下文填满前以 segment 形式压缩、把每条观测连同重开原始媒体的调用存入全模态超图记忆、每 segment 独立作为样本并以分模态移动批基线训练；12 个文本/多模态/全模态基准（5 个 held out）全部领先，平均 F1 27.0，超过 8 个基线中最强者 4.5 分。"
+  },
+  {
+   "arxiv_id": "2612.51042",
+   "title": "Peacodec: Automatic Compressor Discovery with AI",
+   "category": "other",
+   "analysis_level": "基础分析",
+   "v1_date": "2027-01-01",
+   "v1_local": "2027-01-01 02:08",
+   "primary_subject": "Artificial Intelligence (cs.AI)",
+   "scores": {
+    "accuracy": 8,
+    "compression": 9,
+    "innovation": 9,
+    "reproducibility": 3
+   },
+   "one_line": "Peacodec 用 Multi-Session Recursive Self-Improvement（MS-RSI）工作流积累知识且不膨胀输入上下文；9 个数据集、5 种规格、4 个 agent 的评测中，每次约 3 小时、成本约 10 美元的运行所产压缩器在每个任务上都超过最强基线：传感数据 NMSE 降低 6.5–27.9 dB、科学数据比特率降低 13.5–75.8%，并超过 JPEG XL 与 Opus 等专家设计媒体编解码器。"
+  }
+ ]
+}
